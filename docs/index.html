@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103c38"><title>BatchLens · Offline batch check</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<header><div><b class="brand"><i>✚</i> BatchLens</b><nav><button class="active">Scan</button><button>Stock</button><button>Alerts</button><button>Clinic</button></nav><select id="lang"><option>English</option><option>मराठी</option><option>हिन्दी</option></select></div></header>
+<main><aside><span id="status">Preparing offline files…</span><span id="version"></span></aside>
+<section><h1 id="title">Check a medicine batch</h1>
+<div class="grid"><article><div class="scan"><svg viewBox="0 0 340 175" width="100%" height="180" aria-hidden="true">
+<defs><linearGradient id="metal"><stop stop-color="#8db5af"/><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="#acccc6"/></linearGradient><radialGradient id="pill" cx=".35" cy=".3"><stop stop-color="white"/><stop offset=".72" stop-color="#dce9e6"/><stop offset="1" stop-color="#80a29f"/></radialGradient><g id="row" fill="url(#pill)"><circle r="18"/><circle cx="48" r="18"/><circle cx="96" r="18"/><circle cx="144" r="18"/></g></defs>
+<g transform="rotate(-9 170 86)"><rect x="62" y="25" width="216" height="130" rx="13" fill="#021f21" opacity=".45"/><rect x="62" y="19" width="216" height="130" rx="13" fill="url(#metal)"/><use href="#row" x="98" y="47"/><use href="#row" x="98" y="91"/><text x="87" y="134" font-family="monospace" font-size="15" fill="#26433d">BATCH  JDJS403</text></g>
+<path d="M28 52V25H55 M285 25H312V52 M28 121V148H55 M285 148H312V121" stroke="#8ef9cb" stroke-width="3" fill="none"/><path d="M18 84H322" stroke="#70ffc1" stroke-width="2" style="filter:drop-shadow(0 0 5px #00ff91)"/></svg>
+<img id="preview" hidden><h2 id="hint">Frame the batch and expiry</h2><p id="sub">Use a close-up in even light. Avoid glare.</p>
+<label class="cta" id="camera">Take photo<input hidden type="file" accept="image/*" capture="environment"></label><label class="upload" id="upload">Upload image<input hidden type="file" accept="image/*"></label></div>
+<div class="pad"><strong>Try a sample label</strong><p>Five synthetic images · real offline OCR</p><div id="samples"></div><button id="five">Run all five scans →</button><div id="times"></div></div></article>
+<article class="pad"><h2 id="formTitle">Label details</h2><p id="note">Enter manually or verify the scanned text.</p><form id="check"><label>Batch number<input id="code" placeholder="e.g. JDJS403" required maxlength="32" autocomplete="off"></label>
+<label>Expiry <small>optional</small><input id="expiry" placeholder="MM/YYYY"></label><label>Product <small>optional</small><input id="product" placeholder="Medicine name"></label><label>Manufacturer <small>optional</small><input id="maker" placeholder="Name on pack"></label>
+<button class="primary" id="submit">Check batch →</button></form><div id="result" aria-live="polite"></div></article></div></section>
+<section hidden><h1>Saved stock</h1><button id="csv">Export review log ↓</button><div id="stock"></div></section>
+<section hidden><h1>Alert ledger</h1><p>Selected historical entries only. Manufacturer names are label claims. Check the original notice for investigation status.</p><input id="search" placeholder="Search batch, product or manufacturer"><div id="list"></div></section>
+<section hidden><h1>Clinic updates</h1><article class="pad"><h2>Three-clinic simulation</h2><p>One browser simulates three sites. Choose a clinic to manage its stock. Start with June, save JDJS403, then apply July to trigger a review.</p><div id="clinics"></div><button id="next">Apply next month</button><button id="reset">Replay from June</button></article></section>
+<footer id="warning">Historical prototype · June–August 2024 · Incomplete data. Not listed does not establish safety or approval.</footer></main>
+<script src="vendor/tesseract.min.js"></script><script src="app.js"></script><script src="scan.js"></script></html>
+
