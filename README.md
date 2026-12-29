@@ -1,34 +1,143 @@
+<p align="center"><img src="media/banner.png" width="100%" alt="BatchLens — check medicine batches offline and revisit saved stock when the alert list changes"></p>
+
+<p align="center">
+<a href="https://ineedhelpseriously.github.io/BatchLens/"><img src="https://img.shields.io/badge/Open_live_demo-006B63?style=for-the-badge" alt="Open live demo"></a>
+<a href="https://ineedhelpseriously.github.io/BatchLens/BatchLens.mp4"><img src="https://img.shields.io/badge/Watch_demo_3m24s-123B54?style=for-the-badge" alt="Watch the demo"></a>
+</p>
+
+<p align="center"><a href="#try-it">Try it</a> · <a href="#the-recheck">Clinic replay</a> · <a href="#evidence">Results</a> · <a href="#data">Data</a> · <a href="#setup">Setup</a> · <a href="#limitations">Limits</a></p>
+
 # BatchLens
 
-[Open the offline demo](https://ineedhelpseriously.github.io/BatchLens/) · FH-2
+**Incursion 2027 · FH-2 · Last-Mile Recall**
 
-Historical screening prototype. Never rely on this to dispense medicine. A missing record cannot establish safety. A code hit alone cannot identify a product. Check the source notice and label with a pharmacist. Manufacturer names are label claims, including for suspected counterfeits.
+A pharmacist reads `JDJS4O3` on reflective foil. The [July CDSCO bulletin, page 1](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUly-2024.pdf#page=1) lists `JDJS403`. A literal search misses the entry. BatchLens highlights **character six** so the worker knows exactly where to look again.
 
-## Two-minute walkthrough
+There is a second way to miss the same batch. In June, the July notice had yet to appear. Save the label once and the app checks it again when the ledger changes.
 
-1. Open in Chrome while online. Wait for Offline ready, reload, switch to airplane mode and reload again. The original PDF links require connectivity.
-2. On Home, scroll down and choose Run five scans. Synthetic labels pass through the bundled OCR. Try Take photo with a close crop containing BATCH and EXP. Check the transcribed text and supply product and maker manually.
-3. Enter JDJS4O3 to flag character 6. Confirm JDJS403 from the label. Try JDJS43 for a missing digit.
-4. In Settings → Clinic simulation, replay from June. Check JDJS403 again and save it. Apply July. Confirm receipt and see the open review remain. Complete it in Stock and export CSV. Apply August to restore all entries before the five-scan test.
+> **Historical screening prototype.** “Not listed” only describes the records searched. It cannot establish safety or approval. A code match alone cannot identify a medicine. Check the pack, manufacturer, expiry and original notice with a pharmacist. Never use the demo to make dispensing decisions.
 
-## Run locally
+## Try it
 
-Use Python 3.12. Run python -m pip install -r requirements.txt then python server.py or Start.cmd. Open http://127.0.0.1:8792/ and /api/docs. FastAPI serves the app and SQLite ledger. GitHub Pages uses the same JSON snapshot without a live server. Stock stays in browser local storage on this origin. No patient information should be entered. Three clinics are simulated in one browser. Clearing site data erases local logs.
+[Open BatchLens](https://ineedhelpseriously.github.io/BatchLens/) in Chrome while online. No account or API key is required. Wait for **Offline ready**, reload, disconnect and reload again.
 
-Run python ledger.py to retrieve the three original bulletins listed in ledger.py and rebuild SQLite and docs/alerts.json. Review changes against PDFs, increment the cache version in docs/sw.js and restart the server before publication. Local cache PDFs and databases are ignored. This prototype has no signed updates or live clinic synchronization.
+| Try | What to look for |
+| --- | --- |
+| Home → Run five scans | Two matches and three unlisted synthetic labels, each timed through local OCR. Start with August selected. |
+| Enter batch manually → `JDJS4O3` | A near match highlights the O/0 difference. Try `JDJS43` to see a missing character. |
+| Enter `JDJS403` and `03/2026` | The app checks the date against the device calendar and shows the bulletin separately. |
+| Scan → Scan demo blister photo | Inspect a synthetic foil image and correct the read. The pictured product differs from the bulletin. Enter the product to see why a code alone is insufficient. |
+| Enter `JD` | An incomplete read asks for another check. |
 
-The dataset contains 31 June and 56 July 2024 NSQ records plus five August bulletin entries. OCR uses Tesseract.js 6, its LSTM WebAssembly core and English 4.0.0_best_int trained data from @tesseract.js-data/eng under Apache 2.0 (docs/vendor/LICENSE.md). Matching normalizes punctuation and case and allows one insertion, deletion or substitution. Optional conflicting fields downgrade exact hits. Invalid or unreadable codes need review. Marathi and Hindi cover core prompts and verdicts. Audio depends on installed voices.
+<p align="center"><img src="media/offline.png" width="31%" alt="Five synthetic OCR checks offline"> <img src="media/near.png" width="31%" alt="Character six highlighted in a near match"> <img src="media/inbox.png" width="31%" alt="Clinic reminder combining expiry and review"></p>
 
-## Evidence and remaining tests
+## The recheck
 
-- Install Playwright with npm install --no-save playwright and use installed Chrome. Run node test.cjs against the local server or pass the Pages URL. Desktop Chrome offline reload, five synthetic labels, two matches and three unlisted, 185 ms median in one hosted run. Includes first OCR initialization, excludes capture. No field accuracy claim.
-- Run python evaluate.py. Frozen April 2024 spurious bulletin check recovered 5/5 batch-expiry pairs against transcribed values. May 2024 central NSQ baseline recovered 17/39 pairs, then 39/39 after wrapped-code handling against a column-based extraction. May is development data. Other fields are unaudited.
-- For organizer images, keep them outside Git. Run node benchmark.cjs manifest.local.json with a JSON array of objects like {"file":"private/01.jpg","listed":true,"batch":"JDJS403"}. Match the ledger to the benchmark scope first. Reports exact and inclusive operating points with empirical false alarm rates, correct candidate recall and unresolved counts. Neither point is guaranteed to meet 1%. No organizer results yet.
-- On the target phone record two listed and three unlisted physical scans offline, times and unresolved reads. Time the same ten batches with original PDFs and camera separately, including manual corrections. These trials are pending.
+1. Choose **Settings → Clinic simulation → Replay from June**. This resets the active bulletin and receipt status across three simulated clinics.
+2. On Home, enter `JDJS403` without an expiry. It is absent in June. Select **Save to stock**.
+3. Return to the simulation and select **Apply next month**. The July record opens a review. Confirm receipt for Clinic A. Its review stays open.
+4. Tap the bell and open the review. Enter a quantity, mark the batch quarantined and add notes before recording the review. Export the stock log as CSV.
+5. Apply August to restore the full demo ledger.
 
-The local Desktop/Projects/BatchLens checkout tracks origin/main. Before publishing edits inspect git diff and git status, stage intended files, commit and push. GitHub Pages builds from main/docs.
+The bell groups open reviews, expired stock and expiry dates within 30 days. Each clinic sees its own saved items. These are in-app reminders computed on the device. There is no background push service.
 
+## Evidence
 
-## Expiry and phone demo
+### How often does a listed batch get through?
 
-At desktop widths the phone shell renders at 80% scale. Choose Scan → Scan demo blister photo for the illustrative Stitch strip. This is a simulated pack with a product that differs from the historical record. No result establishes product identity or safety. The gallery and camera use local OCR and editable confirmation. Check the printed EXP, especially with glare or small type. Month-only EXP uses the last calendar day, full numeric dates use day/month/year or ISO and two-digit years use the 2000s. The check uses the device calendar and does not account for opening, storage or use-before instructions. Run node expiry.test.cjs for calendar checks. The browser test uses a simulated camera stream.
+We ran the app offline in desktop Chrome on **140 synthetic pack images**. Forty images carry listed codes and 100 carry unlisted codes. All 40 listed images remain in the recall denominator, including unreadable cases. A true positive must point to the intended batch.
+
+| Operating rule | Listed detected | Missed or unresolved | False alerts | Recall |
+| --- | ---: | ---: | ---: | ---: |
+| Exact verdict only | 26/40 | 14/40 | 0/100 | **65%** |
+| Exact or near | 32/40 | 8/40 | 4/100 | **80%** |
+
+**At the requested 1% false-alert ceiling**, the exact rule achieved 65% recall with 0% observed false alerts. Neither tested rule produced exactly 1%. A sample of 100 negatives cannot establish a population rate below 1%. The app displays near matches as prompts for verification. Counting every prompt as an alarm exceeds the ceiling.
+
+| Image condition | Exact hits / 10 | Exact or near / 10 | Unresolved / 35 |
+| --- | ---: | ---: | ---: |
+| Clean | 10 | 10 | 0 |
+| Simulated glare | 2 | 4 | 16 |
+| Blur | 10 | 10 | 1 |
+| Dot matrix | 4 | 8 | 23 |
+
+The five-label offline demo took a median **314 ms** per label in one desktop Chrome test against the public deployment. The median across 140 reads was **628.5 ms** using the mean of the middle two times. The test excludes capture, manual correction and network setup. Of 40 unresolved reads, eight were listed and 32 unlisted. The initial pass had 24 unresolved reads, 25 exact detections and 30 inclusive detections. A local contrast retry increased detections while sending more ambiguous reads for a rescan. This is a development comparison on the same examples, with no independent field validation.
+
+[Baseline rows](synthetic/baseline.json) · [Final rows](synthetic/results.json) · [Ground truth](synthetic/manifest.json) · [Generator](synthetic.cjs)
+
+### Can the PDF parser recover the fields?
+
+| Evaluation | Result | Scope |
+| --- | --- | --- |
+| April 2024 spurious bulletin, held out | 5/5 | Manually transcribed batch and expiry pairs |
+| May 2024 central NSQ, development | 17/39 → 39/39 | Wrapped-code fix checked against separate column extraction |
+
+Only the two named fields were evaluated. The held-out bulletin is small. Product names, addresses and reasons still need review against the original PDFs.
+
+### What remains to measure
+
+The [ten-check trial](trial.html) is a local stopwatch and printable set of ten synthetic labels. Download the repository and open `trial.html`. Time a person checking the same labels against all three PDFs and with a camera. Record errors, unresolved cases and total time for each method. Human timing and physical-phone airplane-mode measurements are pending. The video and tests use desktop Chrome with its network disabled.
+
+## Data
+
+The ledger contains 92 extracted historical rows from three public Central Drugs Standard Control Organisation notices. Each result links to its page. Original PDF links require connectivity.
+
+| Bulletin | Rows |
+| --- | ---: |
+| [June 2024 central NSQ](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUNE-2024.pdf) | 31 |
+| [July 2024 central NSQ](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUly-2024.pdf) | 56 |
+| [August 2024 suspected spurious bulletin](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20Drugs%20%20declared%20as%20spurious.pdf) | 5 |
+
+NSQ means Not of Standard Quality. Manufacturer names reflect label claims. Consult the bulletin for investigation status. [April](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/SPURIOUS%20ALERTaprl24.pdf) and [May](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20may-2024%20CDSCO%20Labs.pdf) are evaluation sources only.
+
+**Synthetic data.** A deterministic browser canvas draws 780 × 275 label crops with batch and expiry text. Each condition has ten listed examples, one single-character negative and 24 generated negatives verified absent from the snapshot. There are 36 distinct positive codes across 40 images. The generator overlays a bright band, applies 2.5 px blur or masks ink on a four-pixel grid. Fonts may vary by system. Layout and expiry distributions are simplified. The five in-app samples are separate. The illustrated blister and demo profile come from the Stitch design. No patient data or physical pack photographs are part of the dataset.
+
+## Setup
+
+Use Python 3.12. The checked-in snapshot is sufficient for local startup.
+
+```sh
+git clone https://github.com/ineedhelpseriously/BatchLens.git
+cd BatchLens
+python -m venv .venv
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+# macOS or Linux use source .venv/bin/activate
+python -m pip install -r requirements.txt
+python server.py
+```
+
+Open [the local app](http://127.0.0.1:8792/) or [API explorer](http://127.0.0.1:8792/api/docs). GitHub Pages serves the same JSON snapshot from `docs/`. Camera access needs HTTPS or localhost. The hosted frontend works independently of the Python server.
+
+| Layer | Implementation |
+| --- | --- |
+| PDF ingestion | Python and PyMuPDF extract tables, rejoin split rows and export SQLite and JSON. |
+| Local API | FastAPI and SQLite provide searchable alerts and monthly counts. |
+| Device | HTML, CSS, JavaScript, a service worker and bundled Tesseract.js English LSTM OCR. |
+| Matching | Normalize case and punctuation. Check edit distance up to one and downgrade conflicting optional label fields. |
+| Follow-up | Browser local storage keeps history, clinic stock, quantities, receipts and review notes. |
+
+### Reproduce the checks
+
+With Chrome and Node.js installed, keep the local server running and use a second terminal.
+
+```sh
+npm install --no-save playwright
+node expiry.test.cjs
+node test.cjs
+node workflow.test.cjs
+node benchmark.cjs synthetic/manifest.json
+python evaluate.py
+```
+
+The browser tests cover offline reload, simulated camera and gallery input, five OCR scans, review transitions, clinic isolation, date boundaries and CSV export. The evaluation script downloads public PDFs on first use. Run `node synthetic.cjs` in a separate checkout to regenerate the pack images and overwrite benchmark output. Run `python ledger.py` to rebuild the historical ledger. Review the result against the source documents and increment the cache key in both `docs/sw.js` and `docs/ui.js` before publishing a revision.
+
+## Limitations
+
+- A cached historical list is incomplete. **Update** fetches the published snapshot. There is no automatic CDSCO feed, signed delta delivery or real cross-clinic synchronization.
+- OCR can lose digits under glare. Verify all fields. Month-only EXP uses month end, full numeric dates use day/month/year or ISO format and two-digit years use the 2000s. Storage and opening conditions are outside scope.
+- English, Marathi and Hindi cover core prompts and verdicts. Speech depends on installed voices. The demo does not authenticate pharmacist identity.
+- Images are processed locally. Browser data can be cleared and is not an encrypted patient record. Never enter personal health information.
+
+Built for [Incursion 2027 FH-2](https://www.incursion.tech/ps/Incursion2027_Track3_Final_Hour.pdf#page=10). Design references are in [Stitch exports](design/stitch). Bundled OCR, Lucide icons and font license notices are in [vendor](docs/vendor).
+

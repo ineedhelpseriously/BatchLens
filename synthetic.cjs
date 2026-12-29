@@ -67,7 +67,8 @@ function draw({batch,expiry,kind}){
  for(const kind of [...design,'all']){
   const group=results.filter(r=>kind==='all'||r.kind===kind)
   const success=r=>r.candidates.some(c=>norm(c)===norm(r.batch))
-  console.log(kind,'unresolved',group.filter(r=>r.verdict==='CHECK AGAIN').length,'median ms',group.map(r=>r.ms).sort((a,b)=>a-b)[Math.floor(group.length/2)])
+  const times=group.map(r=>r.ms).sort((a,b)=>a-b)
+  console.log(kind,'unresolved',group.filter(r=>r.verdict==='CHECK AGAIN').length,'median ms',(times[Math.floor((times.length-1)/2)]+times[Math.floor(times.length/2)])/2)
   for(const near of [false,true]){
    const flag=r=>r.verdict==='MATCH'||(near&&r.verdict==='NEAR MATCH')
    console.log(near?'inclusive':'exact','TP',group.filter(r=>r.listed&&flag(r)&&success(r)).length,'FP',group.filter(r=>!r.listed&&flag(r)).length)
