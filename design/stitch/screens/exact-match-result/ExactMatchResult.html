@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BatchLens — Exact Match Result</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700&family=Manrope:wght@400;600;700&family=Reddit+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen bg-light-background flex flex-col pb-gutter-xl">
+    <!-- Top Bar -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between gap-gutter-sm bg-critical-container text-on-critical-container">
+      <a
+        href="../home-dashboard/HomeDashboard.html"
+        aria-label="Back to home"
+        class="inline-flex items-center justify-center w-12 h-12 rounded-full text-on-critical-container hover:bg-light-surface/40"
+      >
+        <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+      </a>
+
+      <button
+        id="speak-btn"
+        type="button"
+        class="inline-flex items-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md"
+      >
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+        <span data-design-text-token="label-md">Read aloud (EN / हिं)</span>
+      </button>
+    </header>
+
+    <!-- Critical Alert Hero Banner -->
+    <section aria-label="Match found banner" class="bg-critical-container text-on-critical-container px-page-margin pb-gutter-lg pt-gutter-xs border-b border-light-outline-variant flex flex-col gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-12 h-12 rounded-full bg-critical text-on-critical flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">report</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider">MATCH FOUND</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-critical-container">Official quality alert</h1>
+        </div>
+      </div>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+        This batch appears in an official medicine quality alert.
+      </p>
+    </section>
+
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+      <!-- Medicine & Batch Details Card -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md shadow-sm"
+      >
+        <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-light-outline-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Medicine</span>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Ivermectin Tablets IP 6 mg</h2>
+          <div class="mt-gutter-xs inline-flex items-center gap-gutter-sm bg-light-surface-container-low px-gutter-md py-gutter-sm rounded-md self-start">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Batch</span>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">JDJS403</span>
+          </div>
+        </div>
+
+        <dl class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Manufacturer</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">J. Duncan Health Care</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Expiry date</dt>
+            <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">03/2026</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Alert category</dt>
+            <dd data-design-text-token="label-lg" class="font-label text-label-lg text-critical">Not of Standard Quality</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Reason for failure</dt>
+            <dd data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Dissolution</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Issuing authority</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">CDSCO — July 2024</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Source reference</dt>
+            <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">NSQ-2024-07 #14</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- Actionable Next Steps -->
+      <section aria-label="Recommended next steps" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Recommended next steps</h2>
+        <ol class="flex flex-col gap-gutter-sm">
+          <li class="flex items-start gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-critical-container text-on-critical-container font-label text-label-md flex items-center justify-center shrink-0">1</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Set the affected stock aside.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-critical-container text-on-critical-container font-label text-label-md flex items-center justify-center shrink-0">2</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Verify the original official notice.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-critical-container text-on-critical-container font-label text-label-md flex items-center justify-center shrink-0">3</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Contact the responsible pharmacist.</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Primary & Secondary Actions -->
+      <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+        <button
+          id="quarantine-btn"
+          type="button"
+          data-component-id="button-destructive"
+          data-component-type="button"
+          data-component-variant="destructive"
+          class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg rounded-md bg-critical text-on-critical font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span id="quarantine-label" data-design-text-token="label-lg">Add to quarantine log</span>
+        </button>
+
+        <button
+          type="button"
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+          <span data-design-text-token="label-lg">View official notice</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+            <span data-design-text-token="label-md">Share report</span>
+          </button>
+          <a href="../camera-scanner/LiveCameraScanner.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-md rounded-md bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="label-md">Scan another</span>
+          </a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const qBtn = document.getElementById('quarantine-btn');
+    const qLabel = document.getElementById('quarantine-label');
+    qBtn?.addEventListener('click', () => {
+      qLabel.textContent = 'Added to quarantine log';
+      qBtn.disabled = true;
+      qBtn.classList.add('opacity-75');
+    });
+  </script>
+</body>
+</html>

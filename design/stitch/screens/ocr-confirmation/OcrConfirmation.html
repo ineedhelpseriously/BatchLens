@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BatchLens — OCR Confirmation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700&family=Manrope:wght@400;600;700&family=Reddit+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen bg-light-background flex flex-col justify-between pb-gutter-lg">
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between gap-gutter-sm bg-light-surface border-b border-light-outline-variant">
+      <a
+        href="../camera-scanner/LiveCameraScanner.html"
+        aria-label="Back to camera"
+        class="inline-flex items-center justify-center w-12 h-12 rounded-full text-light-on-surface hover:bg-light-surface-container-low"
+      >
+        <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Confirm label details</h1>
+      <span
+        data-component-id="badge-success"
+        data-component-type="badge"
+        data-component-variant="success"
+        role="status"
+        class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-sync-container text-on-sync-container"
+      >
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">offline_pin</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Offline</span>
+      </span>
+    </header>
+
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+      <!-- Cropped Scanned Image -->
+      <section aria-label="Scanned label crop" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Captured label crop</span>
+          <a href="../camera-scanner/LiveCameraScanner.html" class="text-light-primary font-label text-label-md">Rescan highlighted area</a>
+        </div>
+        <img
+          src="../../images/ocr_crop_batch.jpg"
+          alt="Cropped medicine foil showing batch code JDJS4O3"
+          class="w-full h-24 object-cover rounded-md border border-light-outline-variant"
+        >
+      </section>
+
+      <!-- Character-level Uncertainty Confirmation -->
+      <section aria-label="Uncertain character confirmation" class="bg-warning-container text-on-warning-container border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">warning</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">Please confirm the highlighted character</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-balance">Character 6 may be the letter O or the number 0.</p>
+          </div>
+        </div>
+
+        <!-- Character Boxes -->
+        <div class="flex items-center justify-center gap-gutter-xs py-gutter-xs">
+          <span class="w-9 h-11 rounded-sm bg-light-surface border border-light-outline-variant flex items-center justify-center font-mono text-mono-md text-light-on-surface">J</span>
+          <span class="w-9 h-11 rounded-sm bg-light-surface border border-light-outline-variant flex items-center justify-center font-mono text-mono-md text-light-on-surface">D</span>
+          <span class="w-9 h-11 rounded-sm bg-light-surface border border-light-outline-variant flex items-center justify-center font-mono text-mono-md text-light-on-surface">J</span>
+          <span class="w-9 h-11 rounded-sm bg-light-surface border border-light-outline-variant flex items-center justify-center font-mono text-mono-md text-light-on-surface">S</span>
+          <span class="w-9 h-11 rounded-sm bg-light-surface border border-light-outline-variant flex items-center justify-center font-mono text-mono-md text-light-on-surface">4</span>
+          <span id="uncertain-char-box" class="w-10 h-12 rounded-sm bg-warning text-on-warning border-2 border-on-warning-container flex items-center justify-center font-mono text-mono-lg">O</span>
+          <span class="w-9 h-11 rounded-sm bg-light-surface border border-light-outline-variant flex items-center justify-center font-mono text-mono-md text-light-on-surface">3</span>
+        </div>
+
+        <!-- Large Selectable Character Alternatives -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button
+            type="button"
+            id="pick-o"
+            class="min-h-[48px] px-gutter-md rounded-md bg-light-surface border-2 border-warning text-light-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-xs"
+          >
+            <span class="font-mono text-mono-md">O</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">(Letter O)</span>
+          </button>
+          <button
+            type="button"
+            id="pick-zero"
+            class="min-h-[48px] px-gutter-md rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg flex items-center justify-center gap-gutter-xs hover:border-light-primary"
+          >
+            <span class="font-mono text-mono-md">0</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">(Number 0)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Editable Extracted Fields -->
+      <section aria-label="Extracted medicine details" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <label class="w-full flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Medicine name</span>
+          <input type="text" value="Ivermectin Tablets IP 6 mg" class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-background border border-light-outline-variant text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <label class="w-full flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Batch number</span>
+          <input id="batch-input" type="text" value="JDJS4O3" class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-background border border-warning text-light-on-surface font-mono text-mono-md tracking-wider uppercase focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Manufacturer</span>
+            <input type="text" value="J. Duncan Health Care" class="w-full min-h-[48px] px-gutter-sm rounded-md bg-light-background border border-light-outline-variant text-light-on-surface font-body text-body-md">
+          </label>
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Expiry</span>
+            <input type="text" value="03/2026" class="w-full min-h-[48px] px-gutter-sm rounded-md bg-light-background border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums">
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Actions -->
+    <footer class="px-page-margin pt-gutter-md flex flex-col gap-gutter-sm">
+      <a
+        id="confirm-btn"
+        href="../exact-match-result/ExactMatchResult.html"
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-primary-20 transition-colors duration-state-change"
+      >
+        <span data-design-text-token="label-lg">Confirm and check batch</span>
+      </a>
+      <a
+        href="../camera-scanner/LiveCameraScanner.html"
+        data-component-id="button-secondary"
+        data-component-type="button"
+        data-component-variant="secondary"
+        class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low"
+      >
+        <span data-design-text-token="label-lg">Rescan highlighted area</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    const charBox = document.getElementById('uncertain-char-box');
+    const batchInput = document.getElementById('batch-input');
+    const pickO = document.getElementById('pick-o');
+    const pickZero = document.getElementById('pick-zero');
+    const confirmBtn = document.getElementById('confirm-btn');
+
+    pickO?.addEventListener('click', () => {
+      charBox.textContent = 'O';
+      batchInput.value = 'JDJS4O3';
+      pickO.classList.add('border-2', 'border-warning');
+      pickZero.classList.remove('border-2', 'border-warning');
+      confirmBtn.href = '../near-match-result/NearMatchResult.html';
+    });
+
+    pickZero?.addEventListener('click', () => {
+      charBox.textContent = '0';
+      batchInput.value = 'JDJS403';
+      pickZero.classList.add('border-2', 'border-warning');
+      pickO.classList.remove('border-2', 'border-warning');
+      confirmBtn.href = '../exact-match-result/ExactMatchResult.html';
+    });
+  </script>
+</body>
+</html>

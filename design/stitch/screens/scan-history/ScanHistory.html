@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BatchLens — Scan History & Saved Stock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700&family=Manrope:wght@400;600;700&family=Reddit+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen bg-light-background flex flex-col pb-28">
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-sm bg-light-surface border-b border-light-outline-variant">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Scan history</h1>
+      <div class="grid grid-cols-2 gap-gutter-xs p-1 rounded-lg bg-light-surface-container-low">
+        <button type="button" class="min-h-[40px] rounded-md bg-light-surface text-light-on-surface font-label text-label-md shadow-sm">Recent timeline</button>
+        <button type="button" class="min-h-[40px] rounded-md text-light-on-surface font-label text-label-md">Saved stock (128)</button>
+      </div>
+    </header>
+
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+      <!-- Automatic Recheck Summary Card -->
+      <section aria-label="Recheck summary" class="bg-light-primary text-light-on-primary rounded-xl p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary-90">Automatic database recheck</span>
+          <span class="material-symbols-outlined text-[20px] text-primary-90" aria-hidden="true">autorenew</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums">128 saved batches rechecked</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-primary-90 tabular-nums">2 new matches found · 3 require confirmation</span>
+        </div>
+        <a href="../quarantine-review/QuarantineReview.html" class="inline-flex items-center justify-center min-h-[48px] px-gutter-md rounded-md bg-light-surface text-light-primary font-label text-label-lg self-start">
+          <span data-design-text-token="label-lg">Review now</span>
+        </a>
+      </section>
+
+      <!-- Search & Status Filters -->
+      <div class="flex flex-col gap-gutter-sm">
+        <label class="relative flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3" aria-hidden="true">search</span>
+          <input type="search" placeholder="Filter history by medicine or batch" class="w-full min-h-[48px] pl-10 pr-gutter-md rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+        <div class="flex items-center gap-gutter-xs overflow-x-auto pb-1">
+          <button type="button" class="min-h-[36px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0">All</button>
+          <button type="button" class="min-h-[36px] px-gutter-md rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md shrink-0">Match</button>
+          <button type="button" class="min-h-[36px] px-gutter-md rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md shrink-0">Near match</button>
+          <button type="button" class="min-h-[36px] px-gutter-md rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md shrink-0">Not listed</button>
+        </div>
+      </div>
+
+      <!-- Grouped Timeline: Today -->
+      <section aria-label="Today" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Today</h2>
+        <div class="bg-light-surface border border-light-outline-variant rounded-xl divide-y divide-light-outline-variant overflow-hidden">
+          <a href="../exact-match-result/ExactMatchResult.html" class="p-gutter-md flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ivermectin Tablets IP 6 mg</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">JDJS403 · 10:42 AM · 0.4s</span>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-critical-container text-on-critical-container font-label text-label-sm shrink-0">Match</span>
+          </a>
+          <a href="../near-match-result/NearMatchResult.html" class="p-gutter-md flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Paracetamol 500 mg</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">BL-O42 · 09:15 AM · 0.5s</span>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">Near match</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Grouped Timeline: Yesterday -->
+      <section aria-label="Yesterday" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">Yesterday</h2>
+        <a href="../not-listed-result/NotListedResult.html" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cetirizine 10 mg</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">CTZ8421 · 4:30 PM · 0.3s</span>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-info-container text-on-info-container font-label text-label-sm shrink-0">Not listed</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Fixed 5-Destination Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface border-t border-light-outline-variant">
+      <div class="max-w-md mx-auto px-gutter-sm h-20 grid grid-cols-5 items-center">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center min-h-[48px] text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="../alert-database/AlertDatabase.html" class="flex flex-col items-center justify-center min-h-[48px] text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">notifications_active</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Alerts</span>
+        </a>
+        <div class="flex flex-col items-center justify-center -mt-6">
+          <a href="../camera-scanner/LiveCameraScanner.html" aria-label="Scan medicine" class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg flex items-center justify-center border-4 border-light-surface hover:bg-primary-20">
+            <span class="material-symbols-outlined text-[28px]">photo_camera</span>
+          </a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary mt-1">Scan</span>
+        </div>
+        <a href="ScanHistory.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] text-light-primary">
+          <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">history</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">History</span>
+        </a>
+        <a href="../settings-offline/SettingsOffline.html" class="flex flex-col items-center justify-center min-h-[48px] text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">settings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</body>
+</html>

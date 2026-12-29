@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BatchLens — Settings & Offline Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700&family=Manrope:wght@400;600;700&family=Reddit+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen bg-light-background flex flex-col pb-28">
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm bg-light-surface border-b border-light-outline-variant">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Settings &amp; offline</h1>
+    </header>
+
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+      <!-- User & Clinic Identity -->
+      <section aria-label="Profile" class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex items-center gap-gutter-md">
+        <img src="../../images/avatar_priya.jpg" alt="Priya Sharma" class="w-14 h-14 rounded-full object-cover border border-light-outline-variant shrink-0">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Priya Sharma</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">ASHA Worker · Shivajinagar Health Centre</span>
+        </div>
+      </section>
+
+      <!-- Language & Accessibility -->
+      <section aria-label="Language and accessibility" class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Language &amp; accessibility</h2>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button type="button" class="min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-md">English</button>
+          <button type="button" class="min-h-[48px] rounded-md bg-light-background border border-light-outline-variant text-light-on-surface font-label text-label-md">हिन्दी</button>
+          <button type="button" class="min-h-[48px] rounded-md bg-light-background border border-light-outline-variant text-light-on-surface font-label text-label-md">मराठी</button>
+        </div>
+
+        <label class="flex items-center justify-between min-h-[48px]">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Voice guidance (read alerts aloud)</span>
+          <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-primary">
+        </label>
+
+        <label class="flex items-center justify-between min-h-[48px] border-t border-light-outline-variant pt-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Large high-contrast text</span>
+          <input type="checkbox" class="w-5 h-5 rounded text-light-primary focus:ring-light-primary">
+        </label>
+      </section>
+
+      <!-- Offline Models & Storage -->
+      <section aria-label="Offline models and database" class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Offline models &amp; storage</h2>
+        <div class="flex items-center justify-between py-gutter-xs">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">On-device OCR model</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-sync-container text-on-sync-container font-label text-label-sm">Ready (14 MB)</span>
+        </div>
+        <div class="flex items-center justify-between py-gutter-xs border-t border-light-outline-variant">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">CDSCO Alert Database</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1,284 records · 2h ago</span>
+        </div>
+        <label class="flex items-center justify-between min-h-[48px] border-t border-light-outline-variant pt-gutter-xs">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Auto-sync on Wi-Fi / mobile data</span>
+          <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-primary">
+        </label>
+        <button type="button" class="min-h-[48px] px-gutter-md rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg flex items-center justify-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sync</span>
+          <span data-design-text-token="label-lg">Update offline database</span>
+        </button>
+      </section>
+
+      <!-- Privacy & Export -->
+      <section aria-label="Data privacy and help" class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs">
+        <button type="button" class="min-h-[48px] flex items-center justify-between text-light-on-surface">
+          <span data-design-text-token="body-md" class="font-body text-body-md">On-device data privacy</span>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant">chevron_right</span>
+        </button>
+        <button type="button" class="min-h-[48px] flex items-center justify-between text-light-on-surface border-t border-light-outline-variant">
+          <span data-design-text-token="body-md" class="font-body text-body-md">Export clinic scan records</span>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant">chevron_right</span>
+        </button>
+        <button type="button" class="min-h-[48px] flex items-center justify-between text-light-on-surface border-t border-light-outline-variant">
+          <span data-design-text-token="body-md" class="font-body text-body-md">Help &amp; About BatchLens v1.0</span>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant">chevron_right</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Fixed 5-Destination Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface border-t border-light-outline-variant">
+      <div class="max-w-md mx-auto px-gutter-sm h-20 grid grid-cols-5 items-center">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center min-h-[48px] text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="../alert-database/AlertDatabase.html" class="flex flex-col items-center justify-center min-h-[48px] text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">notifications_active</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Alerts</span>
+        </a>
+        <div class="flex flex-col items-center justify-center -mt-6">
+          <a href="../camera-scanner/LiveCameraScanner.html" aria-label="Scan medicine" class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg flex items-center justify-center border-4 border-light-surface hover:bg-primary-20">
+            <span class="material-symbols-outlined text-[28px]">photo_camera</span>
+          </a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary mt-1">Scan</span>
+        </div>
+        <a href="../scan-history/ScanHistory.html" class="flex flex-col items-center justify-center min-h-[48px] text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">history</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">History</span>
+        </a>
+        <a href="SettingsOffline.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] text-light-primary">
+          <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">settings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</body>
+</html>

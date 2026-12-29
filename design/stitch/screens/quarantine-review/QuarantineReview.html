@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BatchLens — Quarantine & Pharmacist Review</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700&family=Manrope:wght@400;600;700&family=Reddit+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen bg-light-background flex flex-col pb-gutter-xl">
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between bg-light-surface border-b border-light-outline-variant">
+      <a href="../home-dashboard/HomeDashboard.html" aria-label="Back to home" class="inline-flex items-center justify-center w-12 h-12 rounded-full text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Quarantine &amp; review</h1>
+      <span class="w-12" aria-hidden="true"></span>
+    </header>
+
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+      <!-- Workflow Status Tabs -->
+      <div class="flex items-center gap-gutter-xs overflow-x-auto pb-1">
+        <button type="button" class="min-h-[40px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0">Pending review (2)</button>
+        <button type="button" class="min-h-[40px] px-gutter-md rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md shrink-0">Quarantined (1)</button>
+        <button type="button" class="min-h-[40px] px-gutter-md rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md shrink-0">Reviewed</button>
+        <button type="button" class="min-h-[40px] px-gutter-md rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md shrink-0">Resolved</button>
+      </div>
+
+      <!-- Review Governance Note -->
+      <div class="bg-info-container text-on-info-container border border-light-outline-variant rounded-lg p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md">
+          Receiving an alert logs the batch as pending. Pharmacist sign-off is required to complete a review.
+        </span>
+      </div>
+
+      <!-- Stock Review Card -->
+      <article class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-md shadow-sm">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface text-balance">Ivermectin Tablets IP 6 mg</h2>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Batch: JDJS403</span>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-critical-container text-on-critical-container font-label text-label-sm shrink-0">Alert received</span>
+        </div>
+
+        <dl class="grid grid-cols-2 gap-gutter-sm text-body-md">
+          <div class="flex flex-col">
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Location</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Shivajinagar HC · Shelf B2</dd>
+          </div>
+          <div class="flex flex-col">
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Source alert</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">CDSCO NSQ Jul 2024</dd>
+          </div>
+          <div class="flex flex-col">
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Reason</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Dissolution failure</dd>
+          </div>
+          <div class="flex flex-col">
+            <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Assigned to</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Dr. R. Kulkarni (Pharm)</dd>
+          </div>
+        </dl>
+
+        <!-- Quantity & Notes Inputs -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Stock quantity set aside (strips)</span>
+            <input type="number" value="14" class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-background border border-light-outline-variant text-light-on-surface font-mono text-mono-md tabular-nums">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Pharmacist notes</span>
+            <textarea rows="2" class="w-full p-gutter-sm rounded-md bg-light-background border border-light-outline-variant text-light-on-surface font-body text-body-md">Sealed in red quarantine bin pending district officer pickup.</textarea>
+          </label>
+        </div>
+
+        <!-- Primary & Secondary Actions -->
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" id="mark-quarantined" class="min-h-[48px] px-gutter-md rounded-md bg-critical text-on-critical font-label text-label-lg flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            <span id="quarantine-txt" data-design-text-token="label-lg">Mark as quarantined</span>
+          </button>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" class="min-h-[48px] px-gutter-sm rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md">Export CSV</button>
+            <button type="button" class="min-h-[48px] px-gutter-sm rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md">Export PDF report</button>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const qBtn = document.getElementById('mark-quarantined');
+    const qTxt = document.getElementById('quarantine-txt');
+    qBtn?.addEventListener('click', () => {
+      qTxt.textContent = 'Stock marked quarantined';
+      qBtn.disabled = true;
+      qBtn.classList.add('opacity-75');
+    });
+  </script>
+</body>
+</html>

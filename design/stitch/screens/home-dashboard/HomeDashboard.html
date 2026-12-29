@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BatchLens — Home Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700&family=Manrope:wght@400;600;700&family=Reddit+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen bg-light-background flex flex-col pb-28">
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <!-- BatchLens Logo: Camera frame + Capsule + Magnifying lens -->
+          <div class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 8V6C4 4.89543 4.89543 4 6 4H8M16 4H18C19.1046 4 20 4.89543 20 6V8M20 16V18C20 19.1046 19.1046 20 18 20H16M8 20H6C4.89543 20 4 19.1046 4 18V16" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+              <rect x="8.5" y="9.5" width="7" height="4" rx="2" transform="rotate(-35 8.5 9.5)" stroke="#9FF1E7" stroke-width="1.75"/>
+              <circle cx="13.5" cy="13.5" r="3" stroke="#FFFFFF" stroke-width="1.75"/>
+              <path d="M15.8 15.8L17.5 17.5" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface tracking-tight">BatchLens</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span
+            data-component-id="badge-success"
+            data-component-type="badge"
+            data-component-variant="success"
+            role="status"
+            class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-sync-container text-on-sync-container"
+          >
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">offline_pin</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Offline ready</span>
+          </span>
+
+          <button
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Notifications, 1 unread"
+            class="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low"
+          >
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span
+              aria-hidden="true"
+              class="absolute top-3 right-3 w-2 h-2 rounded-full bg-critical"
+            ></span>
+          </button>
+
+          <img
+            src="../../images/avatar_priya.jpg"
+            alt="Priya Sharma"
+            class="w-10 h-10 rounded-full object-cover border border-light-outline-variant"
+          >
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Good morning, Priya</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Shivajinagar Health Centre</p>
+      </div>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+      <!-- Hero Action Card -->
+      <section aria-label="Primary scan action" class="relative overflow-hidden rounded-xl bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+        <div class="grid grid-cols-12 gap-gutter-md items-center">
+          <div class="col-span-7 flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary">Check medicine</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-primary-90 text-pretty">Scan a batch number against official medicine alerts.</p>
+          </div>
+          <div class="col-span-5 relative">
+            <div class="relative rounded-lg overflow-hidden border border-secondary-teal">
+              <img
+                src="../../images/hero_blister_scan_v2.jpg"
+                alt="Medicine blister strip inside scanning frame"
+                class="w-full h-24 object-cover"
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <a
+            href="../camera-scanner/LiveCameraScanner.html"
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded-md bg-light-surface text-light-primary font-label text-label-lg transition-colors duration-state-change hover:bg-primary-99"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="label-lg">Scan medicine</span>
+          </a>
+          <a
+            href="../manual-batch-entry/ManualBatchEntry.html"
+            class="inline-flex items-center justify-center min-h-[48px] px-gutter-md rounded-md text-light-on-primary font-label text-label-lg hover:bg-primary-20 transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Enter batch manually</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Compact Offline Database Status -->
+      <section aria-label="Offline database status" class="bg-light-surface border border-light-outline-variant rounded-xl px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-sync shrink-0" aria-hidden="true">database</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Database available offline</span>
+            <span id="db-meta" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">1,284 alert records · Updated 2h ago</span>
+          </div>
+        </div>
+        <button
+          id="sync-btn"
+          type="button"
+          class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-sm rounded-md text-light-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change"
+        >
+          <span id="sync-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">sync</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Update</span>
+        </button>
+      </section>
+
+      <!-- Attention Required Alert -->
+      <section aria-label="Attention required" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Attention required</h2>
+        <a
+          href="../exact-match-result/ExactMatchResult.html"
+          data-component-id="alert-error"
+          data-component-type="alert"
+          data-component-variant="error"
+          class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-xl bg-critical-container text-on-critical-container border border-light-outline-variant hover:opacity-95 transition-opacity duration-state-change"
+        >
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">report</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">1 batch matches a new alert</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Review affected stock</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+      <!-- Today's Activity (Apple Health Unified Summary Strip) -->
+      <section aria-label="Today's activity" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Today’s activity</h2>
+        <div class="bg-light-surface border border-light-outline-variant rounded-xl grid grid-cols-3 divide-x divide-light-outline-variant">
+          <div class="p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">24</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Batches checked</span>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-warning tabular-nums">2</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Require review</span>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-critical tabular-nums">1</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Alert match</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Checks (Grouped Inset List) -->
+      <section aria-label="Recent checks" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Recent checks</h2>
+          <a href="../scan-history/ScanHistory.html" class="inline-flex items-center min-h-[48px] px-gutter-xs text-light-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">View all</span>
+          </a>
+        </div>
+
+        <div class="bg-light-surface border border-light-outline-variant rounded-xl divide-y divide-light-outline-variant overflow-hidden">
+          <!-- Record 1: Match -->
+          <a
+            href="../exact-match-result/ExactMatchResult.html"
+            class="p-gutter-md flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low transition-colors duration-state-change"
+          >
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ivermectin Tablets</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">JDJS403 · 12m ago</span>
+            </div>
+            <span
+              data-component-id="badge-error"
+              data-component-type="badge"
+              data-component-variant="error"
+              role="status"
+              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-critical-container text-on-critical-container shrink-0"
+            >
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Match</span>
+            </span>
+          </a>
+
+          <!-- Record 2: Near match -->
+          <a
+            href="../near-match-result/NearMatchResult.html"
+            class="p-gutter-md flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low transition-colors duration-state-change"
+          >
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Paracetamol 500 mg</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">BL-O42 · 1h ago</span>
+            </div>
+            <span
+              data-component-id="badge-warning"
+              data-component-type="badge"
+              data-component-variant="warning"
+              role="status"
+              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container shrink-0"
+            >
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Near match</span>
+            </span>
+          </a>
+
+          <!-- Record 3: Not listed -->
+          <a
+            href="../not-listed-result/NotListedResult.html"
+            class="p-gutter-md flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low transition-colors duration-state-change"
+          >
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cetirizine 10 mg</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">CTZ8421 · 3h ago</span>
+            </div>
+            <span
+              data-component-id="badge-info"
+              data-component-type="badge"
+              data-component-variant="status"
+              role="status"
+              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-info-container text-on-info-container shrink-0"
+            >
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">find_in_page</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Not listed</span>
+            </span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed 5-Destination Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface border-t border-light-outline-variant">
+      <div class="max-w-md mx-auto px-gutter-sm h-20 grid grid-cols-5 items-center">
+        <a href="HomeDashboard.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] text-light-primary">
+          <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="../alert-database/AlertDatabase.html" class="flex flex-col items-center justify-center min-h-[48px] text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">notifications_active</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Alerts</span>
+        </a>
+        <div class="flex flex-col items-center justify-center -mt-6">
+          <a
+            href="../camera-scanner/LiveCameraScanner.html"
+            aria-label="Scan medicine"
+            class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg flex items-center justify-center border-4 border-light-surface hover:bg-primary-20 transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-[28px]">photo_camera</span>
+          </a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary mt-1">Scan</span>
+        </div>
+        <a href="../scan-history/ScanHistory.html" class="flex flex-col items-center justify-center min-h-[48px] text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">history</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">History</span>
+        </a>
+        <a href="../settings-offline/SettingsOffline.html" class="flex flex-col items-center justify-center min-h-[48px] text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">settings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const syncBtn = document.getElementById('sync-btn');
+    const syncIcon = document.getElementById('sync-icon');
+    const dbMeta = document.getElementById('db-meta');
+    if (syncBtn) {
+      syncBtn.addEventListener('click', () => {
+        syncIcon.classList.add('animate-spin');
+        dbMeta.textContent = 'Checking for new CDSCO alerts...';
+        setTimeout(() => {
+          syncIcon.classList.remove('animate-spin');
+          dbMeta.textContent = '1,284 alert records · Updated just now';
+        }, 1200);
+      });
+    }
+  </script>
+</body>
+</html>

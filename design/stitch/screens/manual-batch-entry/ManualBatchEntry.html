@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BatchLens — Manual Batch Entry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700&family=Manrope:wght@400;600;700&family=Reddit+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen bg-light-background flex flex-col justify-between pb-gutter-lg">
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between bg-light-surface border-b border-light-outline-variant">
+      <a
+        href="../home-dashboard/HomeDashboard.html"
+        aria-label="Back to home"
+        class="inline-flex items-center justify-center w-12 h-12 rounded-full text-light-on-surface hover:bg-light-surface-container-low"
+      >
+        <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Enter batch manually</h1>
+      <span
+        data-component-id="badge-success"
+        data-component-type="badge"
+        data-component-variant="success"
+        role="status"
+        class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-sync-container text-on-sync-container"
+      >
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">offline_pin</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Offline</span>
+      </span>
+    </header>
+
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+      <form id="manual-form" class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-md shadow-sm">
+        <!-- Medicine Name with Autocomplete -->
+        <label class="w-full flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Medicine name</span>
+          <input
+            type="text"
+            list="medicine-list"
+            placeholder="e.g. Ivermectin Tablets IP 6 mg"
+            value="Ivermectin Tablets IP 6 mg"
+            class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-background border border-light-outline-variant text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+          >
+          <datalist id="medicine-list">
+            <option value="Ivermectin Tablets IP 6 mg"></option>
+            <option value="Paracetamol Tablets IP 500 mg"></option>
+            <option value="Cetirizine Hydrochloride 10 mg"></option>
+            <option value="Amoxicillin Capsules IP 500 mg"></option>
+          </datalist>
+        </label>
+
+        <!-- Batch Number (Auto Uppercase) -->
+        <label class="w-full flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Batch number</span>
+          <input
+            id="batch-field"
+            type="text"
+            placeholder="e.g. JDJS403"
+            value="JDJS403"
+            required
+            class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-background border border-light-outline-variant text-light-on-surface font-mono text-mono-md uppercase tracking-wider focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+          >
+          <span id="batch-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+            Automatically formatted to uppercase. Example: JDJS403 or BL042
+          </span>
+        </label>
+
+        <!-- Manufacturer -->
+        <label class="w-full flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Manufacturer</span>
+          <input
+            type="text"
+            placeholder="e.g. J. Duncan Health Care"
+            value="J. Duncan Health Care"
+            class="w-full min-h-[48px] px-gutter-md rounded-md bg-light-background border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+          >
+        </label>
+
+        <!-- Expiry Month & Year -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Expiry month</span>
+            <select class="w-full min-h-[48px] px-gutter-sm rounded-md bg-light-background border border-light-outline-variant text-light-on-surface font-mono text-mono-md">
+              <option value="03" selected>03 (Mar)</option>
+              <option value="06">06 (Jun)</option>
+              <option value="08">08 (Aug)</option>
+              <option value="12">12 (Dec)</option>
+            </select>
+          </label>
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Expiry year</span>
+            <select class="w-full min-h-[48px] px-gutter-sm rounded-md bg-light-background border border-light-outline-variant text-light-on-surface font-mono text-mono-md">
+              <option value="2026" selected>2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Optional Package Image Attachment -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Package photo (optional)</span>
+          <button
+            type="button"
+            class="min-h-[48px] px-gutter-md rounded-md bg-light-background border border-dashed border-light-outline text-light-primary font-label text-label-md flex items-center justify-center gap-gutter-xs hover:bg-light-primary-container"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_a_photo</span>
+            <span data-design-text-token="label-md">Attach label photo for record</span>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Submit Action -->
+    <footer class="px-page-margin pt-gutter-md flex flex-col gap-gutter-sm">
+      <a
+        href="../exact-match-result/ExactMatchResult.html"
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-primary-20"
+      >
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+        <span data-design-text-token="label-lg">Check batch</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    const batchField = document.getElementById('batch-field');
+    batchField?.addEventListener('input', () => {
+      batchField.value = batchField.value.toUpperCase();
+    });
+  </script>
+</body>
+</html>

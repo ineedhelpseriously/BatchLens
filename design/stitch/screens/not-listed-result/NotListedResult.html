@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BatchLens — Not Listed Result</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700&family=Manrope:wght@400;600;700&family=Reddit+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen bg-light-background flex flex-col pb-gutter-xl">
+    <!-- Top Bar -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between bg-info-container text-on-info-container">
+      <a
+        href="../home-dashboard/HomeDashboard.html"
+        aria-label="Back to home"
+        class="inline-flex items-center justify-center w-12 h-12 rounded-full text-on-info-container hover:bg-light-surface/40"
+      >
+        <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+      </a>
+      <span data-design-text-token="label-md" class="font-label text-label-md">Offline check complete</span>
+    </header>
+
+    <!-- Neutral Blue Informational Banner -->
+    <section aria-label="Not listed status" class="bg-info-container text-on-info-container px-page-margin pb-gutter-lg pt-gutter-xs border-b border-light-outline-variant flex flex-col gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-12 h-12 rounded-full bg-info text-on-info flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">find_in_page</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">Database lookup</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md">Not listed</h1>
+        </div>
+      </div>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+        This batch was not found in the available alert database.
+      </p>
+    </section>
+
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+      <!-- Mandatory Clinical Disclaimer -->
+      <div
+        role="alert"
+        data-component-id="alert-info"
+        data-component-type="alert"
+        data-component-variant="info"
+        class="flex items-start gap-gutter-sm p-gutter-md rounded-lg bg-info-container text-on-info-container border border-light-outline-variant"
+      >
+        <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md">
+          Not listed does not mean safe or approved. The available alert list may be incomplete.
+        </span>
+      </div>
+
+      <!-- Scanned Medicine Details -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md shadow-sm"
+      >
+        <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-light-outline-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Scanned medicine</span>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Cetirizine Hydrochloride 10 mg</h2>
+          <div class="mt-gutter-xs inline-flex items-center gap-gutter-sm bg-light-surface-container-low px-gutter-md py-gutter-sm rounded-md self-start">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Batch</span>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">CTZ8421</span>
+          </div>
+        </div>
+
+        <dl class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Manufacturer</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cipla Ltd.</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Expiry date</dt>
+            <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">08/2026</dd>
+          </div>
+        </dl>
+      </article>
+
+      <!-- Database Coverage -->
+      <section aria-label="Database coverage" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Database coverage</h2>
+        <dl class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Database version</dt>
+            <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">CDSCO v2024.07.18</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Last updated</dt>
+            <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">2 hours ago</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Records searched</dt>
+            <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">1,284</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Time to result</dt>
+            <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">0.38s (Offline)</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Actions -->
+      <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+        <button
+          id="save-btn"
+          type="button"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-primary-20"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark_add</span>
+          <span id="save-label" data-design-text-token="label-lg">Save to history</span>
+        </button>
+
+        <a
+          href="../camera-scanner/LiveCameraScanner.html"
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low"
+        >
+          <span data-design-text-token="label-lg">Scan another medicine</span>
+        </a>
+
+        <button type="button" class="inline-flex items-center justify-center min-h-[48px] px-gutter-md rounded-md text-light-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">Check official records</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const saveBtn = document.getElementById('save-btn');
+    const saveLabel = document.getElementById('save-label');
+    saveBtn?.addEventListener('click', () => {
+      saveLabel.textContent = 'Saved to history';
+      saveBtn.disabled = true;
+      saveBtn.classList.add('opacity-75');
+    });
+  </script>
+</body>
+</html>

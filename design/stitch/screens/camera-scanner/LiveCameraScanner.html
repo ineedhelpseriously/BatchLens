@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BatchLens — Live Camera Scanner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700&family=Manrope:wght@400;600;700&family=Reddit+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes scanSweep {
+      0%, 100% { transform: translateY(12px); opacity: 0.85; }
+      50% { transform: translateY(176px); opacity: 1; }
+    }
+    .animate-scan-line { animation: scanSweep 2.2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body antialiased min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen relative overflow-hidden bg-dark-background flex flex-col justify-between">
+    <!-- Camera Preview Layer -->
+    <img
+      src="../../images/camera_blister_preview.jpg"
+      alt="Camera viewfinder showing medicine blister pack foil back"
+      class="absolute inset-0 w-full h-full object-cover"
+    >
+    <!-- Google Lens-style Vignette Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-dark-background/80 via-dark-background/20 to-dark-background/90"></div>
+
+    <!-- Top Camera Controls -->
+    <header class="relative z-20 px-page-margin pt-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a
+        href="../home-dashboard/HomeDashboard.html"
+        aria-label="Close camera"
+        class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-dark-surface/85 border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container"
+      >
+        <span class="material-symbols-outlined text-[22px]">close</span>
+      </a>
+
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface/85 border border-dark-outline-variant">
+        <span class="material-symbols-outlined text-[16px] text-dark-primary" aria-hidden="true">offline_bolt</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface">Offline OCR ready</span>
+      </div>
+
+      <button
+        id="torch-btn"
+        type="button"
+        aria-label="Toggle flashlight"
+        class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-dark-surface/85 border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container"
+      >
+        <span id="torch-icon" class="material-symbols-outlined text-[22px]">flashlight_off</span>
+      </button>
+    </header>
+
+    <!-- Central Scanning Reticle & Live OCR Bounding Boxes -->
+    <main class="relative z-20 px-page-margin flex flex-col items-center justify-center gap-gutter-md my-auto">
+      <!-- Contextual Guidance Chip -->
+      <div id="guidance-pill" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-primary-container text-dark-on-primary-container border border-dark-primary">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">center_focus_strong</span>
+        <span id="guidance-text" data-design-text-token="label-md" class="font-label text-label-md">Batch detected · Hold steady</span>
+      </div>
+
+      <!-- Rounded Rectangular Scanning Frame -->
+      <div class="relative w-full max-w-[330px] h-52 rounded-xl border border-dark-outline/40 bg-transparent overflow-hidden">
+        <!-- Luminous Corner Brackets -->
+        <span class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-dark-primary rounded-tl-xl"></span>
+        <span class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-dark-primary rounded-tr-xl"></span>
+        <span class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-dark-primary rounded-bl-xl"></span>
+        <span class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-dark-primary rounded-br-xl"></span>
+
+        <!-- Animated Teal Scanning Line -->
+        <div class="animate-scan-line absolute left-4 right-4 h-0.5 bg-dark-primary"></div>
+
+        <!-- Live Detected Text Bounding Boxes (Google Lens Reticle Chips) -->
+        <div class="absolute top-14 left-6 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md border-2 border-dark-primary bg-dark-background/80">
+          <span class="w-2 h-2 rounded-full bg-dark-primary"></span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-primary-container tabular-nums">JDJS4O3</span>
+        </div>
+        <div class="absolute bottom-10 right-6 px-gutter-sm py-gutter-xs rounded-md border border-dark-outline bg-dark-background/75">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface tabular-nums">EXP 03/2026</span>
+        </div>
+      </div>
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-center px-gutter-md py-gutter-xs rounded-full bg-dark-background/85">
+        Align the batch number inside the frame
+      </p>
+
+      <!-- Interactive Guidance State Previewer -->
+      <div class="flex flex-wrap items-center justify-center gap-gutter-xs">
+        <button type="button" data-msg="Batch detected · Hold steady" class="guidance-chip px-gutter-sm py-gutter-xs rounded-full bg-dark-surface/80 border border-dark-primary text-dark-on-primary-container font-label text-label-sm">Batch detected</button>
+        <button type="button" data-msg="Move closer to batch code" class="guidance-chip px-gutter-sm py-gutter-xs rounded-full bg-dark-surface/80 border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Move closer</button>
+        <button type="button" data-msg="Tilt slightly to reduce glare" class="guidance-chip px-gutter-sm py-gutter-xs rounded-full bg-dark-surface/80 border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Reduce glare</button>
+      </div>
+    </main>
+
+    <!-- Bottom Camera Action Dock -->
+    <footer class="relative z-20 px-page-margin pb-gutter-lg pt-gutter-md bg-dark-surface/90 border-t border-dark-outline-variant flex flex-col gap-gutter-md">
+      <!-- Scan Mode Selector -->
+      <div class="flex items-center justify-center gap-gutter-sm">
+        <button type="button" id="mode-ocr" class="px-gutter-md py-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md">Batch text (OCR)</button>
+        <button type="button" id="mode-qr" class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-dark-on-surface-variant font-label text-label-md">QR / Barcode</button>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-md">
+        <button
+          type="button"
+          class="flex flex-col items-center justify-center min-w-[64px] min-h-[48px] text-dark-on-surface hover:text-dark-primary"
+        >
+          <span class="material-symbols-outlined text-[24px]">photo_library</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm mt-1">Gallery</span>
+        </button>
+
+        <a
+          href="../ocr-confirmation/OcrConfirmation.html"
+          aria-label="Capture medicine label"
+          class="w-18 h-18 p-1.5 rounded-full border-4 border-dark-on-surface flex items-center justify-center hover:scale-95 transition-transform duration-state-change"
+        >
+          <span class="w-14 h-14 rounded-full bg-dark-on-surface flex items-center justify-center text-dark-background">
+            <span class="material-symbols-outlined text-[28px]">photo_camera</span>
+          </span>
+        </a>
+
+        <a
+          href="../ocr-confirmation/OcrConfirmation.html"
+          class="flex flex-col items-center justify-center min-w-[64px] min-h-[48px] text-dark-on-surface hover:text-dark-primary"
+        >
+          <span class="material-symbols-outlined text-[24px]">keyboard</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm mt-1">Manual</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const torchBtn = document.getElementById('torch-btn');
+    const torchIcon = document.getElementById('torch-icon');
+    let torchOn = false;
+    torchBtn?.addEventListener('click', () => {
+      torchOn = !torchOn;
+      torchIcon.textContent = torchOn ? 'flashlight_on' : 'flashlight_off';
+    });
+
+    const guidanceText = document.getElementById('guidance-text');
+    document.querySelectorAll('.guidance-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        guidanceText.textContent = btn.dataset.msg;
+      });
+    });
+  </script>
+</body>
+</html>

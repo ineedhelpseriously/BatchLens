@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BatchLens — Alert Database & Notifications</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700&family=Manrope:wght@400;600;700&family=Reddit+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen bg-light-background flex flex-col pb-28">
+    <!-- Top Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-sm bg-light-surface border-b border-light-outline-variant">
+      <div class="flex items-center justify-between">
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Alert database</h1>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">CDSCO v2024.07.18 · 1,284 offline records</span>
+        </div>
+        <span
+          data-component-id="badge-success"
+          data-component-type="badge"
+          data-component-variant="success"
+          role="status"
+          class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-sync-container text-on-sync-container"
+        >
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">offline_pin</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Synced 2h ago</span>
+        </span>
+      </div>
+
+      <!-- Segmented Switch: Ledger vs Notification Center -->
+      <div class="grid grid-cols-2 gap-gutter-xs p-1 rounded-lg bg-light-surface-container-low">
+        <button type="button" id="tab-ledger" class="min-h-[40px] rounded-md bg-light-surface text-light-on-surface font-label text-label-md shadow-sm">Official ledger</button>
+        <button type="button" id="tab-notifs" class="min-h-[40px] rounded-md text-light-on-surface font-label text-label-md">Notifications (3)</button>
+      </div>
+    </header>
+
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+      <!-- New Alerts Available Banner -->
+      <div class="bg-info-container text-on-info-container border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">cloud_download</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">New alerts available</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">18 new CDSCO records (42 KB delta)</span>
+          </div>
+        </div>
+        <button type="button" id="delta-btn" class="min-h-[48px] px-gutter-md rounded-md bg-info text-on-info font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">Update</span>
+        </button>
+      </div>
+
+      <!-- Ledger View -->
+      <div id="panel-ledger" class="flex flex-col gap-gutter-md">
+        <!-- Search & Filter Chips -->
+        <div class="flex flex-col gap-gutter-sm">
+          <label class="relative flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search medicine, batch, or manufacturer" class="w-full min-h-[48px] pl-10 pr-gutter-md rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+          <div class="flex items-center gap-gutter-xs overflow-x-auto pb-1">
+            <button type="button" class="min-h-[36px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0">All</button>
+            <button type="button" class="min-h-[36px] px-gutter-md rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md shrink-0">NSQ</button>
+            <button type="button" class="min-h-[36px] px-gutter-md rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md shrink-0">Spurious</button>
+            <button type="button" class="min-h-[36px] px-gutter-md rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md shrink-0">New (Jul 2024)</button>
+          </div>
+        </div>
+
+        <!-- Alert Records (Grouped List) -->
+        <div class="bg-light-surface border border-light-outline-variant rounded-xl divide-y divide-light-outline-variant overflow-hidden">
+          <a href="../exact-match-result/ExactMatchResult.html" class="p-gutter-md flex flex-col gap-gutter-xs hover:bg-light-surface-container-low">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ivermectin Tablets IP 6 mg</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-critical-container text-on-critical-container font-label text-label-sm shrink-0">NSQ</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Batch: JDJS403</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">J. Duncan Health Care · CDSCO Jul 2024</span>
+          </a>
+
+          <article class="p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Paracetamol Tablets IP 500 mg</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">NSQ</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Batch: BL-042</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Medipol Pharmaceuticals · CDSCO Jul 2024</span>
+          </article>
+
+          <article class="p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Amoxicillin 625 mg</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-critical-container text-on-critical-container font-label text-label-sm shrink-0">Spurious</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">Batch: AC9920K</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Unverified Label · CDSCO Jun 2024</span>
+          </article>
+        </div>
+      </div>
+
+      <!-- Notification Center View -->
+      <div id="panel-notifs" class="flex flex-col gap-gutter-sm" hidden>
+        <div class="bg-critical-container text-on-critical-container border border-light-outline-variant rounded-lg p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">report</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Saved batch matches new alert</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">JDJS403 (Ivermectin 6 mg) flagged in July CDSCO notice.</span>
+          </div>
+        </div>
+        <div class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-warning shrink-0 mt-0.5" aria-hidden="true">pending_actions</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Pending pharmacist review</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">2 scanned strips await confirmation at Shivajinagar HC.</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Fixed 5-Destination Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface border-t border-light-outline-variant">
+      <div class="max-w-md mx-auto px-gutter-sm h-20 grid grid-cols-5 items-center">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center min-h-[48px] text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+        </a>
+        <a href="AlertDatabase.html" aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] text-light-primary">
+          <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Alerts</span>
+        </a>
+        <div class="flex flex-col items-center justify-center -mt-6">
+          <a href="../camera-scanner/LiveCameraScanner.html" aria-label="Scan medicine" class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary shadow-lg flex items-center justify-center border-4 border-light-surface hover:bg-primary-20">
+            <span class="material-symbols-outlined text-[28px]">photo_camera</span>
+          </a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary mt-1">Scan</span>
+        </div>
+        <a href="../scan-history/ScanHistory.html" class="flex flex-col items-center justify-center min-h-[48px] text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">history</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">History</span>
+        </a>
+        <a href="../settings-offline/SettingsOffline.html" class="flex flex-col items-center justify-center min-h-[48px] text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">settings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const tabLedger = document.getElementById('tab-ledger');
+    const tabNotifs = document.getElementById('tab-notifs');
+    const panelLedger = document.getElementById('panel-ledger');
+    const panelNotifs = document.getElementById('panel-notifs');
+    tabLedger?.addEventListener('click', () => {
+      panelLedger.hidden = false;
+      panelNotifs.hidden = true;
+      tabLedger.className = 'min-h-[40px] rounded-md bg-light-surface text-light-on-surface font-label text-label-md shadow-sm';
+      tabNotifs.className = 'min-h-[40px] rounded-md text-light-on-surface-variant font-label text-label-md';
+    });
+    tabNotifs?.addEventListener('click', () => {
+      panelLedger.hidden = true;
+      panelNotifs.hidden = false;
+      tabNotifs.className = 'min-h-[40px] rounded-md bg-light-surface text-light-on-surface font-label text-label-md shadow-sm';
+      tabLedger.className = 'min-h-[40px] rounded-md text-light-on-surface-variant font-label text-label-md';
+    });
+  </script>
+</body>
+</html>

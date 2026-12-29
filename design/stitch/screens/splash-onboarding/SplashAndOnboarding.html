@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BatchLens — Splash and Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700&family=Manrope:wght@400;600;700&family=Reddit+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen bg-light-background flex flex-col justify-between px-page-margin py-gutter-lg">
+    <!-- Brand & Language Bar -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 8V6C4 4.89543 4.89543 4 6 4H8M16 4H18C19.1046 4 20 4.89543 20 6V8M20 16V18C20 19.1046 19.1046 20 18 20H16M8 20H6C4.89543 20 4 19.1046 4 18V16" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <rect x="8.5" y="9.5" width="7" height="4" rx="2" transform="rotate(-35 8.5 9.5)" stroke="#9FF1E7" stroke-width="1.75"/>
+            <circle cx="13.5" cy="13.5" r="3" stroke="#FFFFFF" stroke-width="1.75"/>
+            <path d="M15.8 15.8L17.5 17.5" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">BatchLens</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Scan. Verify. Protect.</span>
+        </div>
+      </div>
+
+      <!-- Language Selector -->
+      <div class="inline-flex items-center rounded-full bg-light-surface border border-light-outline-variant p-1">
+        <button type="button" class="lang-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">EN</button>
+        <button type="button" class="lang-btn px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm">हिन्दी</button>
+        <button type="button" class="lang-btn px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm">मराठी</button>
+      </div>
+    </header>
+
+    <!-- Onboarding Step Carousel -->
+    <main class="flex flex-col gap-gutter-lg my-auto py-gutter-md">
+      <!-- Visual Card -->
+      <section aria-label="Onboarding preview" class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-md shadow-sm">
+        <img
+          src="../../images/onboarding_scan_illustration.jpg"
+          alt="Illustration of scanning a medicine blister pack"
+          class="w-full h-44 object-cover rounded-lg border border-light-outline-variant"
+        >
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span id="step-eyebrow" data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Step 1 of 3</span>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="step-dot w-5 h-1.5 rounded-full bg-light-primary"></span>
+              <span class="step-dot w-2 h-1.5 rounded-full bg-light-outline-variant"></span>
+              <span class="step-dot w-2 h-1.5 rounded-full bg-light-outline-variant"></span>
+            </div>
+          </div>
+          <h1 id="step-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Scan any medicine package</h1>
+          <p id="step-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Point your camera at a strip, bottle, or carton to extract batch details on your device.
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="next-step-btn" class="inline-flex items-center justify-center min-h-[48px] px-gutter-md rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+            <span data-design-text-token="label-lg">Next tip</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Role Selection -->
+      <section aria-label="Select your role" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Select your role</h2>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" class="role-btn min-h-[48px] p-gutter-sm rounded-lg bg-light-primary-container border-2 border-light-primary text-light-on-primary-container flex flex-col items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_pharmacy</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Pharmacist</span>
+          </button>
+          <button type="button" class="role-btn min-h-[48px] p-gutter-sm rounded-lg bg-light-surface border border-light-outline-variant text-light-on-surface flex flex-col items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medical_services</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">ASHA Worker</span>
+          </button>
+          <button type="button" class="role-btn min-h-[48px] p-gutter-sm rounded-lg bg-light-surface border border-light-outline-variant text-light-on-surface flex flex-col items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">health_and_safety</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Coordinator</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Offline Database Download & Privacy -->
+      <section aria-label="Offline database setup" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Offline CDSCO alert database</span>
+          <span id="dl-pct" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">100%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+          <div id="dl-bar" class="h-full w-full bg-light-primary rounded-full"></div>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          1,284 official alert records ready locally. Medicine images are processed on your device.
+        </p>
+      </section>
+    </main>
+
+    <!-- Primary & Continue Offline Actions -->
+    <footer class="flex flex-col gap-gutter-sm">
+      <a
+        href="../home-dashboard/HomeDashboard.html"
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-primary-20"
+      >
+        <span data-design-text-token="label-lg">Start verifying medicines</span>
+      </a>
+      <a
+        href="../home-dashboard/HomeDashboard.html"
+        class="inline-flex items-center justify-center min-h-[48px] px-gutter-md rounded-md text-light-primary font-label text-label-lg hover:bg-light-primary-container"
+      >
+        <span data-design-text-token="label-lg">Continue offline with local data</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    const steps = [
+      {
+        eyebrow: 'Step 1 of 3',
+        title: 'Scan any medicine package',
+        desc: 'Point your camera at a strip, bottle, or carton to extract batch details on your device.'
+      },
+      {
+        eyebrow: 'Step 2 of 3',
+        title: 'Check official batch alerts offline',
+        desc: 'Compare extracted batch numbers against the local CDSCO alert ledger with zero internet.'
+      },
+      {
+        eyebrow: 'Step 3 of 3',
+        title: 'Receive updates and protect your community',
+        desc: 'Quarantine flagged stock early and sync new alerts whenever connectivity returns.'
+      }
+    ];
+    let idx = 0;
+    const nextBtn = document.getElementById('next-step-btn');
+    const dots = document.querySelectorAll('.step-dot');
+    nextBtn?.addEventListener('click', () => {
+      idx = (idx + 1) % steps.length;
+      document.getElementById('step-eyebrow').textContent = steps[idx].eyebrow;
+      document.getElementById('step-title').textContent = steps[idx].title;
+      document.getElementById('step-desc').textContent = steps[idx].desc;
+      dots.forEach((d, i) => {
+        d.className = i === idx
+          ? 'step-dot w-5 h-1.5 rounded-full bg-light-primary'
+          : 'step-dot w-2 h-1.5 rounded-full bg-light-outline-variant';
+      });
+    });
+
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.role-btn').forEach(b => {
+          b.className = 'role-btn min-h-[48px] p-gutter-sm rounded-lg bg-light-surface border border-light-outline-variant text-light-on-surface flex flex-col items-center justify-center gap-gutter-xs';
+        });
+        btn.className = 'role-btn min-h-[48px] p-gutter-sm rounded-lg bg-light-primary-container border-2 border-light-primary text-light-on-primary-container flex flex-col items-center justify-center gap-gutter-xs';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BatchLens — Near Match Result</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700&family=Manrope:wght@400;600;700&family=Reddit+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen bg-light-background flex flex-col pb-gutter-xl">
+    <!-- Top Bar -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between bg-warning-container text-on-warning-container">
+      <a
+        href="../home-dashboard/HomeDashboard.html"
+        aria-label="Back to home"
+        class="inline-flex items-center justify-center w-12 h-12 rounded-full text-on-warning-container hover:bg-light-surface/40"
+      >
+        <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+      </a>
+      <span data-design-text-token="label-md" class="font-label text-label-md">Verification needed</span>
+    </header>
+
+    <!-- Amber Banner -->
+    <section aria-label="Possible batch match" class="bg-warning-container text-on-warning-container px-page-margin pb-gutter-lg pt-gutter-xs border-b border-light-outline-variant flex flex-col gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-12 h-12 rounded-full bg-warning text-on-warning flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[26px]" aria-hidden="true">warning</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">Near match</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md">Possible batch match</h1>
+        </div>
+      </div>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+        One character differs from a listed batch. Please check the packaging again.
+      </p>
+    </section>
+
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+      <!-- Enlarged Package Crop -->
+      <section aria-label="Enlarged package image" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Check character 6</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container bg-warning-container px-gutter-sm py-gutter-xs rounded-full">Is this O or 0?</span>
+        </div>
+        <img
+          src="../../images/ocr_crop_batch.jpg"
+          alt="Enlarged crop of medicine blister pack focusing on character 6"
+          class="w-full h-24 object-cover rounded-md border border-light-outline-variant"
+        >
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Is this the letter <strong class="font-mono text-light-on-surface">O</strong> or the number <strong class="font-mono text-light-on-surface">0</strong>?
+        </p>
+      </section>
+
+      <!-- Character-by-Character Comparison -->
+      <section aria-label="Character comparison" class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Scanned from package</span>
+          <div class="grid grid-cols-7 gap-gutter-xs">
+            <span class="h-11 rounded-sm bg-light-surface-container-low flex items-center justify-center font-mono text-mono-md text-light-on-surface">J</span>
+            <span class="h-11 rounded-sm bg-light-surface-container-low flex items-center justify-center font-mono text-mono-md text-light-on-surface">D</span>
+            <span class="h-11 rounded-sm bg-light-surface-container-low flex items-center justify-center font-mono text-mono-md text-light-on-surface">J</span>
+            <span class="h-11 rounded-sm bg-light-surface-container-low flex items-center justify-center font-mono text-mono-md text-light-on-surface">S</span>
+            <span class="h-11 rounded-sm bg-light-surface-container-low flex items-center justify-center font-mono text-mono-md text-light-on-surface">4</span>
+            <span class="h-11 rounded-sm bg-warning text-on-warning border-2 border-on-warning-container flex items-center justify-center font-mono text-mono-lg">O</span>
+            <span class="h-11 rounded-sm bg-light-surface-container-low flex items-center justify-center font-mono text-mono-md text-light-on-surface">3</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Listed in CDSCO alert (NSQ)</span>
+          <div class="grid grid-cols-7 gap-gutter-xs">
+            <span class="h-11 rounded-sm bg-light-surface-container-low flex items-center justify-center font-mono text-mono-md text-light-on-surface">J</span>
+            <span class="h-11 rounded-sm bg-light-surface-container-low flex items-center justify-center font-mono text-mono-md text-light-on-surface">D</span>
+            <span class="h-11 rounded-sm bg-light-surface-container-low flex items-center justify-center font-mono text-mono-md text-light-on-surface">J</span>
+            <span class="h-11 rounded-sm bg-light-surface-container-low flex items-center justify-center font-mono text-mono-md text-light-on-surface">S</span>
+            <span class="h-11 rounded-sm bg-light-surface-container-low flex items-center justify-center font-mono text-mono-md text-light-on-surface">4</span>
+            <span class="h-11 rounded-sm bg-warning-container text-on-warning-container border-2 border-warning flex items-center justify-center font-mono text-mono-lg">0</span>
+            <span class="h-11 rounded-sm bg-light-surface-container-low flex items-center justify-center font-mono text-mono-md text-light-on-surface">3</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+        <a
+          href="../camera-scanner/LiveCameraScanner.html"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-primary-20"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">center_focus_strong</span>
+          <span data-design-text-token="label-lg">Guided rescan</span>
+        </a>
+
+        <a
+          href="../ocr-confirmation/OcrConfirmation.html"
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low"
+        >
+          <span data-design-text-token="label-lg">Correct batch number</span>
+        </a>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="inline-flex items-center justify-center min-h-[48px] px-gutter-sm rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-md">Consult pharmacist</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-center min-h-[48px] px-gutter-sm rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-md">Unable to confirm</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

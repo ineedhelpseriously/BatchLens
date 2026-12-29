@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BatchLens — Unreadable Scan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700&family=Manrope:wght@400;600;700&family=Reddit+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased min-h-screen">
+  <div class="max-w-md mx-auto min-h-screen bg-light-background flex flex-col justify-between pb-gutter-lg">
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between bg-light-surface border-b border-light-outline-variant">
+      <a
+        href="../camera-scanner/LiveCameraScanner.html"
+        aria-label="Back to camera"
+        class="inline-flex items-center justify-center w-12 h-12 rounded-full text-light-on-surface hover:bg-light-surface-container-low"
+      >
+        <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Scan guidance</h1>
+      <span class="w-12" aria-hidden="true"></span>
+    </header>
+
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+      <!-- Friendly Heading & Visual Example -->
+      <section aria-label="Clearer reading needed" class="bg-light-surface border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-sm shadow-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">image_search</span>
+          </div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">We need a clearer reading</h2>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Glare or motion blur made part of the batch code unreadable. Here is what to adjust before scanning again.
+        </p>
+        <img
+          src="../../images/blurry_strip_example.jpg"
+          alt="Example of a blurry medicine strip with foil glare"
+          class="w-full h-36 object-cover rounded-lg border border-light-outline-variant"
+        >
+      </section>
+
+      <!-- Illustrated Suggestions -->
+      <section aria-label="Tips for a clearer scan" class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">How to get a clear batch scan</h3>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">flare</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Reduce reflections</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tilt the foil strip slightly away from direct light.</span>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">zoom_in</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Move closer</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Fill the frame with the printed batch line.</span>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Use the original carton</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Outer boxes often have sharper print contrast.</span>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">abc</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Check for missing characters</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ensure cut edges did not clip the batch code.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Actions -->
+    <footer class="px-page-margin pt-gutter-md flex flex-col gap-gutter-sm">
+      <a
+        href="../camera-scanner/LiveCameraScanner.html"
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-primary-20"
+      >
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+        <span data-design-text-token="label-lg">Try again</span>
+      </a>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <a
+          href="../manual-batch-entry/ManualBatchEntry.html"
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          class="inline-flex items-center justify-center min-h-[48px] px-gutter-md rounded-md bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low"
+        >
+          <span data-design-text-token="label-md">Enter manually</span>
+        </a>
+        <a
+          href="../quarantine-review/QuarantineReview.html"
+          class="inline-flex items-center justify-center min-h-[48px] px-gutter-md rounded-md bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-md hover:bg-light-surface-container-low"
+        >
+          <span data-design-text-token="label-md">Ask a pharmacist</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
