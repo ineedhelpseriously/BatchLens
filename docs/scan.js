@@ -32,6 +32,36 @@ function snap(){
  const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0)
  capture(c.toDataURL('image/jpeg',.96))
 }
+// Estimate local paper brightness so reflections do not erase faint ink.
+function inkMask(canvas){
+ const w=canvas.width,h=canvas.height,ctx=canvas.getContext('2d'),im=ctx.getImageData(0,0,w,h)
+ const grey=new Uint8Array(w*h),sum=new Uint32Array((w+1)*(h+1))
+ for(let y=0;y<h;y++){
+  let line=0
+  for(let x=0;x<w;x++){
+   const i=y*w+x,k=i*4
+   grey[i]=(im.data[k]+2*im.data[k+1]+im.data[k+2])>>2
+   line+=grey[i]
+   sum[(y+1)*(w+1)+x+1]=line+sum[y*(w+1)+x+1]
+  }
+ }
+ for(let y=0;y<h;y++){
+  const t=Math.max(0,y-15),b=Math.min(h,y+16)
+  for(let x=0;x<w;x++){
+   const l=Math.max(0,x-15),r=Math.min(w,x+16)
+   const mean=(sum[b*(w+1)+r]-sum[t*(w+1)+r]-sum[b*(w+1)+l]+sum[t*(w+1)+l])/((r-l)*(b-t))
+   const i=y*w+x,k=4*i
+   const ink=grey[i]<mean-6
+   im.data[k]=im.data[k+1]=im.data[k+2]=ink?0:255
+  }
+ }
+ ctx.putImageData(im,0,0)
+ const out=document.createElement('canvas')
+ out.width=w;out.height=h
+ const g=out.getContext('2d')
+ g.filter='blur(1.1px)';g.drawImage(canvas,0,0)
+ return out
+}
 async function recognize(src){
  const start=performance.now(),url=new URL('vendor/',location.href).href
  worker??=await Tesseract.createWorker('eng',1,{workerPath:url+'worker.min.js',corePath:url+'tesseract-core-lstm.wasm.js',langPath:url.slice(0,-1),workerBlobURL:false})
@@ -53,6 +83,15 @@ async function recognize(src){
   if(!result.batch||match(result)[0]===3)result.batch=found.batch
   if(!result.expiry&&(!found.batch||found.batch===result.batch))result.expiry=found.expiry
   if(result.expiry&&match(result)[0]!==3)break
+ }
+ if(match(result)[0]!==0||!result.expiry){
+  const retry=readLabel((await worker.recognize(inkMask(c))).data.text)
+  const valid=match(retry)[0]!==3
+  if(valid&&match(result)[0]===3)result=retry
+  else if(valid&&retry.batch!==result.batch){
+   result.alternative=retry.batch
+   if(match(result)[0]===2)result.batch=''
+  }else if(valid&&retry.expiry&&!result.expiry)result.expiry=retry.expiry
  }
  elapsed=Math.round(performance.now()-start)
  return result

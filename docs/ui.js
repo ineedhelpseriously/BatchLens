@@ -65,7 +65,7 @@ function entry(){
  while(i<a.length&&a[i]==b[i])i++
  return head(confirm?'Confirm label details':'Enter batch manually')+`<form id="entry" class="card stack">
  ${photo==='images/camera_blister_preview.jpg'?'<small>Illustration only. The printed product differs from the historical batch record.</small>':''}${photo?`<img class="photo" src="${photo}" alt="Captured package">`:''}
- <div id="dateCheck" aria-live="polite">${expiryCard(draft.expiry)}</div>
+ ${draft.alternative?'<b>Two OCR reads disagree. Check every character.</b>':''}<div id="dateCheck" aria-live="polite">${expiryCard(draft.expiry)}</div>
  ${confirm?'<b>Verify batch and EXP against the pack. Check the product and maker before relying on a code match.</b>':''}
  ${v===1&&a.length===b.length?`<div class="notice v1">Check character ${i+1} · ${a[i]} or ${b[i]}? ${btn('correct','Use '+b[i])}</div>`:''}
  ${['batch','product','maker','expiry'].map((k,i)=>`<label>${t(14+[0,2,3,1][i])}${i?' (optional)':''}<input name="${k}" id="${k}" maxlength="120" placeholder="${['e.g. JDJS403','Name on package','Manufacturer on label','MM/YYYY'][i]}" value="${esc(draft[k]||'').replaceAll('"','&quot;')}" ${i?'':'required'}></label>`).join('')}
@@ -85,7 +85,7 @@ function result(){
  ${btn('save',v<2?'Add to review log':t(13),'bookmark','primary')}${btn('speak','Read aloud','volume-2')}${btn('scan','Scan another medicine','camera')}${btn('share','Share report','arrow-right')}`
 }
 function unreadable(){
- return head('Scan guidance')+card(`<h2>We need a clearer reading</h2>${photo==='images/camera_blister_preview.jpg'?'<small>Illustration only. The printed product differs from the historical batch record.</small>':''}${photo?`<img class="photo" src="${photo}" alt="Last capture">`:''}${expiryCard(draft.expiry)}<p>${t(7)}</p><b>Reduce reflections</b>Tilt the foil away from direct light.<b>Move closer</b>Fill the frame with the printed batch line.<b>Check for missing characters</b>Use the original carton or ask a pharmacist.${btn('scan','Try again','camera','primary')}${btn('edit','Enter manually','keyboard')}`)
+ return head('Scan guidance')+card(`<h2>We need a clearer reading</h2>${draft.alternative?'<b>Two OCR reads disagree. Retake the photo in even light.</b>':''}${photo==='images/camera_blister_preview.jpg'?'<small>Illustration only. The printed product differs from the historical batch record.</small>':''}${photo?`<img class="photo" src="${photo}" alt="Last capture">`:''}${expiryCard(draft.expiry)}<p>${t(7)}</p><b>Reduce reflections</b>Tilt the foil away from direct light.<b>Move closer</b>Fill the frame with the printed batch line.<b>Check for missing characters</b>Use the original carton or ask a pharmacist.${btn('scan','Try again','camera','primary')}${btn('edit','Enter manually','keyboard')}`)
 }
 
 function historyView(){
@@ -250,7 +250,7 @@ document.addEventListener('visibilitychange',()=>{
  if(!document.hidden&&(['result','home'].includes(page)||(page==='alerts'&&tab===1)))render()
  if(!document.hidden&&$('dateCheck'))$('dateCheck').innerHTML=expiryCard($('expiry').value)
 })
-const cacheKey='batchlens-suite-3'
+const cacheKey='batchlens-suite-4'
 boot()
 
 
