@@ -3,6 +3,36 @@
   "source": "Jun 2024 NSQ",
   "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUNE-2024.pdf",
   "page": 1,
+  "batch": "PG-IP/2023-24/2355",
+  "product": "Propylene Glycol I.P.",
+  "expiry": "10/2028",
+  "maker": "M/s. Manali Petrochemicals Ltd., Manali, Chennai- 600068, India",
+  "reason": "Relative Density"
+ },
+ {
+  "source": "Jun 2024 NSQ",
+  "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUNE-2024.pdf",
+  "page": 1,
+  "batch": "BT1205B04072023",
+  "product": "Propylene Glycol USP/IP",
+  "expiry": "07/2024",
+  "maker": "M/s. Balaji Amines Limited, Plot No. F- 104, Chinchoili M.I.D.C., Tq. Mohol, Distt. Solapur - 413 255, Maharastra",
+  "reason": "Relative Density"
+ },
+ {
+  "source": "Jun 2024 NSQ",
+  "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUNE-2024.pdf",
+  "page": 1,
+  "batch": "P240105008",
+  "product": "Compound Sodium Lactate Injection I.P., 500 ml (Ringer Lactate Solution for Injection)",
+  "expiry": "12/2025",
+  "maker": "M/s. Vision Parenteral Pvt. Ltd., A-2-44, 45, Sector-15, GIDA Industrial Area, Gorakhpur -273209 (U.P.), India",
+  "reason": "Bacterial endotoxins"
+ },
+ {
+  "source": "Jun 2024 NSQ",
+  "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUNE-2024.pdf",
+  "page": 1,
   "batch": "GD23083",
   "product": "Esomeprazole Gastro- Resistant Tablets IP 40 mg (Esomedge- 40)",
   "expiry": "06/2025",
@@ -56,8 +86,18 @@
   "batch": "DB230057",
   "product": "Cefixime & Ofloxacin Tablets (CEFIKAM OF 200)",
   "expiry": "01/2025",
-  "maker": "M/s. Daxin Pharmaceuticals Pvt. Ltd., Plot No-121-122, EPIP, Jharmajri Phase-1, Teh. Baddi, Distt. Solan (H.P.) 174 103. Drive 07 01 Singapore 138588",
+  "maker": "M/s. Daxin Pharmaceuticals Pvt. Ltd., Plot No-121-122, EPIP, Jharmajri Phase-1, Teh. Baddi, Distt. Solan (H.P.) 174 103.",
   "reason": "Assay of Cefixime Trihydrate & Assay Ofloxacin"
+ },
+ {
+  "source": "Jun 2024 NSQ",
+  "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUNE-2024.pdf",
+  "page": 2,
+  "batch": "9722014113",
+  "product": "Propylene Glycol USP",
+  "expiry": "10/2028",
+  "maker": "M/s. Shell Eastern Chemicals, The Metropolis Tower, 1, 9 North Buona, Visla Drive 07 01 Singapore 138588",
+  "reason": "Specific Gravity"
  },
  {
   "source": "Jun 2024 NSQ",
@@ -133,6 +173,16 @@
   "source": "Jun 2024 NSQ",
   "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUNE-2024.pdf",
   "page": 4,
+  "batch": "PRDT-1007",
+  "product": "Prednisolone Tablets IP 10 mg",
+  "expiry": "10/2024",
+  "maker": "WINGS BIOTECH LLP, 43 & 44, HPSIDC, Industrial Area, Baddi-173205 (H.P.)",
+  "reason": "Assay of Prednisolone"
+ },
+ {
+  "source": "Jun 2024 NSQ",
+  "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUNE-2024.pdf",
+  "page": 4,
   "batch": "COS-130",
   "product": "Aloevera, Glycerin and Vitamin-E Soap (D-Soft Soap)",
   "expiry": "02/2026",
@@ -163,11 +213,31 @@
   "source": "Jun 2024 NSQ",
   "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUNE-2024.pdf",
   "page": 5,
+  "batch": "CT23240715A",
+  "product": "Fexofenadine Hydrochloride Tablets IP (MANOFEX-180 TABLETS)",
+  "expiry": "07/2025",
+  "maker": "CMG BIOTECH PVT. LTD., (Unit-II) Plot No. 58, Phase III, Industrial Area, Sansarpur Terrac HP-176501",
+  "reason": "Dissolution (In 10 minutes) and (in 30 minutes)"
+ },
+ {
+  "source": "Jun 2024 NSQ",
+  "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUNE-2024.pdf",
+  "page": 5,
   "batch": "RL230022",
   "product": "Norfloxacin Oral Suspension (Ridnor Suspension)",
   "expiry": "02/2025",
   "maker": "RIDLEY LIFE SCIENCE PVT. LTD., Unit II : D-1566 DSIDC, Ind. Complex, Narela, Delhi-110040",
   "reason": "Description and Total Fungal Count"
+ },
+ {
+  "source": "Jun 2024 NSQ",
+  "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUNE-2024.pdf",
+  "page": 5,
+  "batch": "MS1AO2201",
+  "product": "Albendazole Tablets IP",
+  "expiry": "06/2025",
+  "maker": "MAXTAR BIO- GENICS, Khasra No. 705, Vill. Malku Majra, Nalagarh Road, Baddi, Distt.Solan-173205 (H.P.)-India",
+  "reason": "Dissolution"
  },
  {
   "source": "Jun 2024 NSQ",
@@ -184,10 +254,20 @@
   "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUNE-2024.pdf",
   "page": 5,
   "batch": "ST-223",
-  "product": "Co-trimoxazole Tablets IP (S- tron Tablets SS) Tablets IP (Levmont)",
+  "product": "Co-trimoxazole Tablets IP (S- tron Tablets SS)",
   "expiry": "05/2025",
-  "maker": "High Tech Pharma, 49, Khandelwal compound, Palda, Indore (MP) Sirmour, Himachal Pradesh - 173030",
+  "maker": "High Tech Pharma, 49, Khandelwal compound, Palda, Indore (MP)",
   "reason": "Dissolution (Trimethopri m and Sulphametho xazole)"
+ },
+ {
+  "source": "Jun 2024 NSQ",
+  "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUNE-2024.pdf",
+  "page": 5,
+  "batch": "ST23-384D",
+  "product": "Montelukast Sodium and Levocetirizine Hydrochloride Tablets IP (Levmont)",
+  "expiry": "04/2025",
+  "maker": "M/s Symbiosis Pharmaceuticals Pvt. Ltd.,, Suketi Road, Kala Amb Distt. Sirmour, Himachal Pradesh - 173030",
+  "reason": "Dissolution of Montelukast Levocetirizine hydrochloride"
  },
  {
   "source": "Jun 2024 NSQ",
@@ -273,6 +353,16 @@
   "source": "Jul 2024 NSQ",
   "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUly-2024.pdf",
   "page": 2,
+  "batch": "PG-IP/2023-24/2435",
+  "product": "Propylene Glycol IP",
+  "expiry": "12/2028",
+  "maker": "M/s. Manali Petrochemicals Limited, Plant II Sathangadu Village, Manali, Chennai- 600068",
+  "reason": "Relative Density and Water"
+ },
+ {
+  "source": "Jul 2024 NSQ",
+  "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUly-2024.pdf",
+  "page": 2,
   "batch": "UC-23240A",
   "product": "Itraconazole Capsules BP 100 mg",
   "expiry": "09/2025",
@@ -348,6 +438,16 @@
   "expiry": "03/2025",
   "maker": "M/s. Cipla Ltd. (Unit-II), Taza Block, Rorathang, Sikkim 737133, India.",
   "reason": "Assay of Budesonide"
+ },
+ {
+  "source": "Jul 2024 NSQ",
+  "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUly-2024.pdf",
+  "page": 3,
+  "batch": "PG-IP/2023-24/2339",
+  "product": "Propylene Glycol IP",
+  "expiry": "10/2028",
+  "maker": "M/s. Manali Petrochemicals Limited, Plant II Sathangadu Village, Manali, Chennai- 600068",
+  "reason": "Relative Density"
  },
  {
   "source": "Jul 2024 NSQ",
@@ -674,10 +774,20 @@
   "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUly-2024.pdf",
   "page": 9,
   "batch": "LMT240348",
-  "product": "Calcium 500 mg and Vitamin D3 250 IU Tablets IP (Zalmoxi-CV 625)",
+  "product": "Calcium 500 mg and Vitamin D3 250 IU Tablets IP",
   "expiry": "02/2026",
-  "maker": "Life Max Cancer Laboratories, Plot No. 106 & 106 A, Sector- 6A, IIE, SIDCUL, Haridwar-249403 (U.K) (H.P.) 173211",
-  "reason": "Dissolution of Calcium and Assay of vitamin D3 Clavulanic Acid"
+  "maker": "Life Max Cancer Laboratories, Plot No. 106 & 106 A, Sector- 6A, IIE, SIDCUL, Haridwar-249403 (U.K)",
+  "reason": "Dissolution of Calcium and Assay of vitamin D3"
+ },
+ {
+  "source": "Jul 2024 NSQ",
+  "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUly-2024.pdf",
+  "page": 9,
+  "batch": "MICTAB-1602",
+  "product": "Amoxycillin & Potassium Claulanate Tablets I.P. (Zalmoxi-CV 625)",
+  "expiry": "08/2025",
+  "maker": "Micro Formulations,, Chambaghat, Near Railway Crossing, Solan, Distt. Solan (H.P.) 173211",
+  "reason": "Dissolution of Clavulanic Acid and also Assay of Clavulanic Acid"
  },
  {
   "source": "Jul 2024 NSQ",

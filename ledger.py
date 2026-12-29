@@ -37,6 +37,7 @@ def extract():
                 for key,value in zip(['product','maker','reason'],[product,maker,reason]):
                     if value: records[-1][key]+=' '+value
                 continue
+            batch=''.join(batch.split())
             if not re.fullmatch(r'\d+\.?',no) or not re.fullmatch(r'[A-Za-z0-9./-]{4,30}',batch) or not product: continue
             records.append(dict(source=name,url=url,page=page,batch=batch,product=product,expiry=expiry,maker=maker,reason=reason))
     return records
@@ -50,4 +51,5 @@ if __name__=='__main__':
         db.executemany('INSERT INTO alerts VALUES (?,?,?,?,?,?,?,?)',[tuple(r.values()) for r in rows])
         db.execute('CREATE INDEX batches ON alerts(batch)')
     Path('docs/alerts.json').write_text(json.dumps(rows,indent=1),encoding='utf8')
+
 
