@@ -7,9 +7,9 @@ Historical screening prototype. Never rely on this to dispense medicine. A missi
 ## Two-minute walkthrough
 
 1. Open in Chrome while online. Wait for Offline ready, reload, switch to airplane mode and reload again. The original PDF links require connectivity.
-2. Run all five scans. Synthetic labels pass through the bundled OCR. Try Take photo with a close crop containing BATCH and EXP. Check the transcribed text and supply product and maker manually.
+2. On Home, scroll down and choose Run five scans. Synthetic labels pass through the bundled OCR. Try Take photo with a close crop containing BATCH and EXP. Check the transcribed text and supply product and maker manually.
 3. Enter JDJS4O3 to flag character 6. Confirm JDJS403 from the label. Try JDJS43 for a missing digit.
-4. In Clinic, replay from June. Check JDJS403 again and save it. Apply July. Confirm receipt and see the open review remain. Complete it in Stock and export CSV. Apply August to restore all entries before the five-scan test.
+4. In Settings → Clinic simulation, replay from June. Check JDJS403 again and save it. Apply July. Confirm receipt and see the open review remain. Complete it in Stock and export CSV. Apply August to restore all entries before the five-scan test.
 
 ## Run locally
 
@@ -27,3 +27,4 @@ The dataset contains 31 June and 56 July 2024 NSQ records plus five August bulle
 - On the target phone record two listed and three unlisted physical scans offline, times and unresolved reads. Time the same ten batches with original PDFs and camera separately, including manual corrections. These trials are pending.
 
 The local Desktop/Projects/BatchLens checkout tracks origin/main. Before publishing edits inspect git diff and git status, stage intended files, commit and push. GitHub Pages builds from main/docs.
+

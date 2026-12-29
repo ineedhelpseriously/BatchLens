@@ -13,8 +13,8 @@ try{
   if(typeof listed!='boolean'||!file||!batch)throw Error('Each case requires file, listed and batch')
   const src='data:image/'+(/png$/i.test(file)?'png':'jpeg')+';base64,'+fs.readFileSync(file,'base64')
   const row=await p.evaluate(async src=>{
-    const [v,ms]=await read(src)
-    return {v,ms,code:fields().batch,possible:match(fields())[1].map(r=>norm(r.batch))}
+    const x=await recognize(src),v=t(match(x)[0]),ms=elapsed
+    return {v,ms,code:x.batch,possible:match(x)[1].map(r=>norm(r.batch))}
   },src)
   results.push({...row,listed,correct:row.possible.includes(batch.toUpperCase().replace(/[^A-Z0-9]/g,''))})
  }
