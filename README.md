@@ -2,7 +2,8 @@
 
 <p align="center">
 <a href="https://ineedhelpseriously.github.io/BatchLens/"><img src="https://img.shields.io/badge/Open_live_demo-006B63?style=for-the-badge" alt="Open live demo"></a>
-<a href="https://ineedhelpseriously.github.io/BatchLens/BatchLens.mp4"><img src="https://img.shields.io/badge/Watch_demo_3m24s-123B54?style=for-the-badge" alt="Watch the demo"></a>
+<a href="https://ineedhelpseriously.github.io/BatchLens/BatchLens.mp4"><img src="https://img.shields.io/badge/Watch_demo_3m44s-123B54?style=for-the-badge" alt="Watch the demo"></a>
+<a href="https://ineedhelpseriously.github.io/BatchLens/brag.mp4"><img src="https://img.shields.io/badge/Trailer_20s-006B63?style=for-the-badge" alt="20-second trailer"></a>
 </p>
 
 <p align="center"><a href="#try-it">Try it</a> · <a href="#the-recheck">Clinic replay</a> · <a href="#evidence">Results</a> · <a href="#data">Data</a> · <a href="#setup">Setup</a> · <a href="#limitations">Limits</a></p>
@@ -140,4 +141,5 @@ The browser tests cover offline reload, simulated camera and gallery input, five
 - Images are processed locally. Browser data can be cleared and is not an encrypted patient record. Never enter personal health information.
 
 Built for [Incursion 2027 FH-2](https://www.incursion.tech/ps/Incursion2027_Track3_Final_Hour.pdf#page=10). Design references are in [Stitch exports](design/stitch). Bundled OCR, Lucide icons and font license notices are in [vendor](docs/vendor).
+
 

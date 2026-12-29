@@ -9,7 +9,7 @@ A single misread zero can hide a medicine alert. BatchLens lets pharmacists and 
 **Live demo**  
 https://ineedhelpseriously.github.io/BatchLens/
 
-**Demo video · 3 minutes 24 seconds · captioned, no audio**  
+**Demo video · 3 minutes 44 seconds · captions and original instrumental music**  
 https://ineedhelpseriously.github.io/BatchLens/BatchLens.mp4
 
 **Source, setup and evidence**  
@@ -31,3 +31,4 @@ The prototype uses 92 rows from public CDSCO bulletins dated June–August 2024.
 
 **Scope**  
 Historical screening prototype with simulated clinics and browser-local storage. Desktop offline tests do not establish physical-phone performance, clinical suitability or field accuracy. Human ten-check timing and physical-phone testing remain pending.
+
