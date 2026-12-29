@@ -15,3 +15,8 @@ for k in (0,1):
     got=collections.Counter((r['batch'],r['expiry'])[:k+1] for r in rows)
     expected=collections.Counter(r[:k+1] for r in gold)
     print('Batch + expiry' if k else 'Batch',sum((got & expected).values()),'of',len(gold),'extracted rows',len(rows))
+
+ledger.sources={'April 2024':'SPURIOUS ALERTaprl24.pdf'}
+reference={'E16DV23001':'Sep.2026','18230073':'Jan.26','FHA0966':'Nov. 2026','GKE0938A':'May. 2025','BHCJ-009':'Oct. 2024'}
+held={r['batch']:r['expiry'] for r in ledger.extract()}
+print('April held-out pairs',sum(held.get(k)==v for k,v in reference.items()),'of 5',held)

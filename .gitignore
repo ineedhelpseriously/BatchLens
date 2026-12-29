@@ -3,3 +3,6 @@ __pycache__/
 *.db
 *.pem
 .env
+node_modules/
+manifest.local.json
+private/
