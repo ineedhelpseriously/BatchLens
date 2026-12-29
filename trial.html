@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BatchLens | Ten-check trial</title>
+<style>body{margin:30px auto;padding:0 16px;max-width:820px;font:17px/1.5 system-ui;color:#142f46;background:#f5f9fa}button,a{background:#006b63;padding:12px;border:0;color:white;font:inherit;border-radius:10px;display:inline-block;margin:4px;text-decoration:none}button{cursor:pointer}img{width:100%}#clock{font:700 32px monospace}#cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media print{body>*:not(#cards){display:none}#cards{margin-top:20px}img{break-inside:avoid}}</style>
+<h1>Ten checks, two methods</h1>
+<p>Use the same ten synthetic labels for both timed runs. Open all three CDSCO PDFs first. Load the app with August selected. Print the cards or show them on a second screen. Record exact listed, absent or unresolved for each. Include corrections and verification. Pause between runs, never during a run.</p>
+<div id="links"></div><p>Choose a method and start. After each lookup press the outcome below. The clock stops on the tenth answer. Keep this tab open.</p>
+<div id="controls"><button onclick="start('PDF')">Start PDF run</button><button onclick="start('Camera')">Start camera run</button><button onclick="print()">Print labels</button></div>
+<div id="clock"></div><div id="run" hidden><h2 id="step"></h2><img id="label" alt="Current synthetic label"><button onclick="answer('Listed')">Listed</button><button onclick="answer('Absent')">Absent</button><button onclick="answer('Unresolved')">Unresolved</button><button onclick="stop()">Discard partial run</button></div>
+<pre id="report"></pre><div id="cards"></div>
+<script>
+const ids=[0,12,4,11,10,3,14,1,13,2],$=id=>document.getElementById(id)
+const src=i=>'synthetic/clean-'+i+'.png'
+$('cards').innerHTML=ids.map(i=>'<img src="'+src(i)+'">').join('')
+const urls=['NSQ ALERT FOR THE MONTH OF JUNE-2024.pdf','NSQ ALERT FOR THE MONTH OF JUly-2024.pdf','List of Drugs  declared as spurious.pdf']
+$('links').innerHTML=urls.map((u,i)=>'<a target="_blank" href="https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/'+encodeURIComponent(u)+'">'+['June','July','August'][i]+' PDF</a>').join('')+'<a href="https://ineedhelpseriously.github.io/BatchLens/" target="_blank">BatchLens</a>'
+let mode,from,interval,results
+function start(m){mode=m;results=[];$('controls').hidden=true;$('cards').style.display='none';$('run').hidden=false;show();from=performance.now();interval=setInterval(()=>$('clock').textContent=((performance.now()-from)/1000).toFixed(1)+' s',100)}
+function show(){$('label').src=src(ids[results.length]);$('step').textContent=mode+' · '+(results.length+1)+' of 10'}
+function stop(){clearInterval(interval);$('clock').textContent='';$('controls').hidden=false;$('cards').style.display='';$('run').hidden=true}
+function answer(v){results.push(v);if(results.length<10)return show()
+const seconds=((performance.now()-from)/1000).toFixed(1),correct=results.filter((v,i)=>v===(ids[i]<10?'Listed':'Absent')).length
+$('report').textContent+=mode+' · '+seconds+' s · '+correct+'/10 correct · '+results.filter(v=>v==='Unresolved').length+' unresolved\n';stop()}
+</script></html>
