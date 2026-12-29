@@ -25,3 +25,9 @@
 @media screen and (max-width:380px){.wrap{padding-inline:10px}.wrap .flex{gap:4px}.brand{font-size:17px;gap:4px}.wrap .flex button:last-child{display:none}main{padding-inline:12px}.hero{padding:14px}.card{padding:14px}.row{flex-wrap:wrap}.hero .row{flex-wrap:nowrap}}
 @media screen{.stats button{padding:10px;justify-content:start}.stats b{font-size:1.65em}.grid{gap:16px}.card.row{padding:13px}.card.row button{font-size:14px;gap:4px}.card.row b{font-size:14px}.hero .row{flex-wrap:nowrap}.hero p{font-size:14px}}
 @media screen and (max-height:800px) and (min-width:600px){.wrap{height:52px}main{padding-top:12px}.hero{padding:13px}.hero img{height:80px}.hero .white{margin:10px 0 0;padding:10px}.grid,.stack{gap:10px}.grid{margin-top:12px}.card.row{padding:10px}.stats button{padding:8px}.hero .ghost{min-height:32px}.stats small{font-size:11px}}
+@media screen and (min-width:600px){
+ #phone{zoom:.8;width:430px;height:min(117.5dvh,930px);padding:8px;border-radius:49px}
+ #screen{border-radius:42px}
+ #phone:before,#phone:after{width:3px}
+ #phone:before{left:-2px}#phone:after{right:-2px}
+}

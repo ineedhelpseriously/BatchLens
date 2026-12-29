@@ -18,7 +18,7 @@ function match(x){
  if(!rows.length||a.length<4||!/\d/.test(a)||!/^[\w ./-]+$/.test(x.batch)||x.batch.includes('_'))return [3,[]]
  let hits=rows.filter(r=>distance(a,norm(r.batch))<=1)
  let exact=hits.filter(r=>norm(r.batch)==a)
- let consistent=exact.filter(r=>['product','maker','expiry'].every(k=>!x[k]||(k=='expiry'?norm(r[k])==norm(x[k]):norm(r[k]).includes(norm(x[k])))))
+ let consistent=exact.filter(r=>['product','maker','expiry'].every(k=>!x[k]||(k=='expiry'?dateMatch(r[k],x[k]):norm(r[k]).includes(norm(x[k])))))
  return consistent.length?[0,consistent]:hits.length?[1,exact.length?exact:hits]:[2,[]]
 }
 const words=[

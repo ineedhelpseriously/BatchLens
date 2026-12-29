@@ -44,7 +44,7 @@ function render(){
  chrome()
 }
 function timeline(arr,saved=false){
- return arr.length?arr.map(x=>`<button class="item flex" data-do="${saved?'stock':'log'}:${(saved?stock():logs()).indexOf(x)}">${icon(['circle-alert','triangle-alert','search','scan-text'][x.v],'tile v'+x.v)}<span class="grow"><b>${esc(x.product||match(x)[1][0]?.product||x.batch)}</b><br><small>${esc(x.batch)} · ${new Date(x.date).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</small></span>${badge(x.v)}</button>`).join(''):`<div class="empty">${icon('scan-text')}<p>${saved?'No saved stock yet.':'Your checks will appear here.'}</p></div>`
+ return arr.length?arr.map(x=>`<button class="item flex" data-do="${saved?'stock':'log'}:${(saved?stock():logs()).indexOf(x)}">${icon(['circle-alert','triangle-alert','search','scan-text'][x.v],'tile v'+x.v)}<span class="grow"><b>${esc(x.product||match(x)[1][0]?.product||x.batch)}</b><br><small>${esc(x.batch)} · ${expiryInfo(x.expiry).label} · ${new Date(x.date).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</small></span>${badge(x.v)}</button>`).join(''):`<div class="empty">${icon('scan-text')}<p>${saved?'No saved stock yet.':'Your checks will appear here.'}</p></div>`
 }
 function home(){
  const today=logs().filter(x=>new Date(x.date).toDateString()===new Date().toDateString()),h=new Date().getHours()
@@ -61,8 +61,9 @@ function entry(){
  let a=norm(draft.batch||''),b=norm(hits[0]?.batch||''),i=0
  while(i<a.length&&a[i]==b[i])i++
  return head(confirm?'Confirm label details':'Enter batch manually')+`<form id="entry" class="card stack">
- ${photo?`<img class="photo" src="${photo}" alt="Captured package">`:''}
- ${confirm?'<b>Check the text against the original pack.</b>':''}
+ ${photo==='images/camera_blister_preview.jpg'?'<small>Illustration only. The printed product differs from the historical batch record.</small>':''}${photo?`<img class="photo" src="${photo}" alt="Captured package">`:''}
+ <div id="dateCheck" aria-live="polite">${expiryCard(draft.expiry)}</div>
+ ${confirm?'<b>Verify batch and EXP against the pack. Check the product and maker before relying on a code match.</b>':''}
  ${v===1&&a.length===b.length?`<div class="notice v1">Check character ${i+1} · ${a[i]} or ${b[i]}? ${btn('correct','Use '+b[i])}</div>`:''}
  ${['batch','product','maker','expiry'].map((k,i)=>`<label>${t(14+[0,2,3,1][i])}${i?' (optional)':''}<input name="${k}" id="${k}" maxlength="120" placeholder="${['e.g. JDJS403','Name on package','Manufacturer on label','MM/YYYY'][i]}" value="${esc(draft[k]||'').replaceAll('"','&quot;')}" ${i?'':'required'}></label>`).join('')}
  ${confirm?'':'<label>Attach photo for this check<input type="file" id="attach" accept="image/*"></label>'}
@@ -75,13 +76,13 @@ function result(){
  const x=current,[v,hits]=match(x),a=norm(x.batch),b=norm(hits[0]?.batch||'')
  let i=0;while(i<a.length&&a[i]===b[i])i++
  const highlight=s=>s.slice(0,i)+'<mark>'+(s[i]||'–')+'</mark>'+s.slice(i+1)
- return head('Batch check')+`<div class="notice v${v} stack"><h1>${t(v)}</h1>${v==1? a===b?'Label details conflict. Check the expiry, product and maker.':`<b>Check character ${i+1}${a.length!==b.length?' · missing or repeated character?':''}</b><code>Read &nbsp; ${highlight(a)}</code><code>Listed ${highlight(b)}</code>`:''}${v===2?'This batch was not found in the available alert records.':''}<b>${t(v+4)}</b></div>
+ return head('Batch check')+expiryCard(x.expiry)+`<div class="notice v${v} stack"><h1>${t(v)}</h1>${v==1? a===b?'Label details conflict. Check the expiry, product and maker.':`<b>Check character ${i+1}${a.length!==b.length?' · missing or repeated character?':''}</b><code>Read &nbsp; ${highlight(a)}</code><code>Listed ${highlight(b)}</code>`:''}${v===2?'This batch was not found in the available alert records.':''}<b>${t(v+4)}</b></div>
  ${card(`<h2>${esc(x.batch)}</h2><p>${[x.product,x.maker,x.expiry].filter(Boolean).map(esc).join(' · ')}</p><small>${x.ms} ms · ${version()} · ${esc(x.method||'Saved stock')}</small>${hits.map(detail).join('<hr>')}`)}
  ${v===1?btn('scan','Guided rescan','scan-line','primary'):''}${btn('edit','Correct label details','keyboard','outline')}
  ${btn('save',v<2?'Add to review log':t(13),'bookmark','primary')}${btn('speak','Read aloud','volume-2')}${btn('scan','Scan another medicine','camera')}${btn('share','Share report','arrow-right')}`
 }
 function unreadable(){
- return head('Scan guidance')+card(`<h2>We need a clearer reading</h2>${photo?`<img class="photo" src="${photo}" alt="Last capture">`:''}<p>${t(7)}</p><b>Reduce reflections</b>Tilt the foil away from direct light.<b>Move closer</b>Fill the frame with the printed batch line.<b>Check for missing characters</b>Use the original carton or ask a pharmacist.${btn('scan','Try again','camera','primary')}${btn('edit','Enter manually','keyboard')}`)
+ return head('Scan guidance')+card(`<h2>We need a clearer reading</h2>${photo==='images/camera_blister_preview.jpg'?'<small>Illustration only. The printed product differs from the historical batch record.</small>':''}${photo?`<img class="photo" src="${photo}" alt="Last capture">`:''}${expiryCard(draft.expiry)}<p>${t(7)}</p><b>Reduce reflections</b>Tilt the foil away from direct light.<b>Move closer</b>Fill the frame with the printed batch line.<b>Check for missing characters</b>Use the original carton or ask a pharmacist.${btn('scan','Try again','camera','primary')}${btn('edit','Enter manually','keyboard')}`)
 }
 
 function historyView(){
@@ -127,7 +128,7 @@ function record(x,method,ms){
 }
 function speak(){
  if(!window.speechSynthesis)return show('Speech unavailable')
- const v=match(current)[0],u=new SpeechSynthesisUtterance(t(v)+'. '+t(v+4))
+ const v=match(current)[0],u=new SpeechSynthesisUtterance(t(v)+'. '+t(v+4)+'. '+expiryInfo(current.expiry).label)
  u.lang=['en-IN','mr-IN','hi-IN'][state.lang];u.onerror=()=>show('Check installed speech voices');speechSynthesis.speak(u)
 }
 function csv(){
@@ -135,7 +136,7 @@ function csv(){
  let a=document.createElement('a');a.download=s?'stock.csv':'history.csv'
  a.href=URL.createObjectURL(new Blob([[keys.join(','),...(s?stock():logs()).map(x=>keys.map(k=>'"'+String(k==='verdict'?names[x.v]:k==='status'&&s&&x.v<2?['Pending','Quarantined','Reviewed','Resolved'][stage(x)]:x[k]??'').replace(/^\s*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(','))].join('\r\n')],{type:'text/csv'}));a.click()
 }
-document.oninput=e=>{if(e.target.id==='search')$('items').innerHTML=items(e.target.value)}
+document.oninput=e=>{if(e.target.id==='expiry')$('dateCheck').innerHTML=expiryCard(e.target.value);if(e.target.id==='search')$('items').innerHTML=items(e.target.value)}
 document.onchange=e=>{
  const id=e.target.id
  if(['large','voice'].includes(id)){state[id]=e.target.checked;persist();chrome()}
@@ -146,6 +147,7 @@ document.onsubmit=e=>{
  e.preventDefault()
  const start=performance.now(),x=Object.fromEntries(new FormData(e.target))
  x.batch=x.batch.trim().toUpperCase()
+ if(x.expiry&&!parseExpiry(x.expiry)){show('Correct or clear the invalid expiry');$('expiry').focus();return}
  match(x);record(x,page==='confirm'?'OCR confirmed':'Manual',page==='confirm'?elapsed:Math.max(1,Math.round(performance.now()-start)))
  go(current.v===3?'unreadable':'result')
  if(state.voice)speak()
@@ -173,7 +175,7 @@ document.onclick=async e=>{
  case 'csv':return csv()
  case 'print':return print()
  case 'save':save(current);return go(current.v<2?'review':'saved')
- case 'share':{const text='BatchLens · '+current.batch+' · '+t(match(current)[0])+' · '+version()+' · '+t(6)
+ case 'share':{const text='BatchLens · '+current.batch+' · '+expiryInfo(current.expiry).label+' · '+t(match(current)[0])+' · '+version()+' · '+t(6)
  try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);show('Report copied')}}catch{}return}
  case 'speak':return speak()
  case 'log':case 'stock':current=a==='log'?logs()[i]:x;draft=current;photo='';return go('result')
@@ -184,6 +186,7 @@ document.onclick=async e=>{
  case 'snap':return snap()
  case 'gallery':return $('gallery').click()
  case 'torch':return torch()
+ case 'strip':return capture('images/camera_blister_preview.jpg')
  case 'sample':return capture(sample(samples[i]))
  case 'run':return runFive()
  case 'demo':go('demo');return runFive()
@@ -217,7 +220,11 @@ async function boot(){
  if(page==='home')render()
  }catch{$('status').textContent='Online only'}
 }
-const cacheKey='batchlens-suite-1'
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden&&page==='result'&&current)render()
+ if(!document.hidden&&$('dateCheck'))$('dateCheck').innerHTML=expiryCard($('expiry').value)
+})
+const cacheKey='batchlens-suite-2'
 boot()
 
 

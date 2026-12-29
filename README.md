@@ -28,3 +28,7 @@ The dataset contains 31 June and 56 July 2024 NSQ records plus five August bulle
 
 The local Desktop/Projects/BatchLens checkout tracks origin/main. Before publishing edits inspect git diff and git status, stage intended files, commit and push. GitHub Pages builds from main/docs.
 
+
+## Expiry and phone demo
+
+At desktop widths the phone shell renders at 80% scale. Choose Scan → Scan demo blister photo for the illustrative Stitch strip. This is a simulated pack with a product that differs from the historical record. No result establishes product identity or safety. The gallery and camera use local OCR and editable confirmation. Check the printed EXP, especially with glare or small type. Month-only EXP uses the last calendar day, full numeric dates use day/month/year or ISO and two-digit years use the 2000s. The check uses the device calendar and does not account for opening, storage or use-before instructions. Run node expiry.test.cjs for calendar checks. The browser test uses a simulated camera stream.

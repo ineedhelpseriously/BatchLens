@@ -11,7 +11,7 @@ let stream,elapsed=0,requestId=0
 function camera(){
  return head('Scan medicine')+`<div class="capture"><video id="video" playsinline muted autoplay></video><div class="frame" id="guide">Opening camera…</div></div>
  <b>${t(12)}</b><small>Use even light. Keep the BATCH and EXP lines in focus.</small>
- <input type="file" id="gallery" accept="image/*" hidden><div class="row">${btn('gallery','Gallery','image')}${btn('snap','Capture','camera','primary')}${btn('torch','','flashlight','round')}</div>${btn('open','Restart camera','refresh-cw')}${btn('manual','Enter batch manually','keyboard','outline')}${btn('sample:0','Try a sample label','scan-text')}`
+ <input type="file" id="gallery" accept="image/*" hidden><div class="row">${btn('gallery','Gallery','image')}${btn('snap','Capture','camera','primary')}${btn('torch','','flashlight','round')}</div>${btn('open','Restart camera','refresh-cw')}${btn('manual','Enter batch manually','keyboard','outline')}${btn('strip','Scan demo blister photo','image','outline')}<small>Illustrative pack only. Confirm every character against the image.</small>${btn('sample:0','Try a sample label','scan-text')}`
 }
 function stopCamera(){requestId++;stream?.getTracks().forEach(t=>t.stop());stream=null}
 async function openCamera(){
@@ -36,11 +36,26 @@ async function recognize(src){
  const start=performance.now(),url=new URL('vendor/',location.href).href
  worker??=await Tesseract.createWorker('eng',1,{workerPath:url+'worker.min.js',corePath:url+'tesseract-core-lstm.wasm.js',langPath:url.slice(0,-1),workerBlobURL:false})
  await worker.setParameters({tessedit_pageseg_mode:'6'})
- const {data:{text}}=await worker.recognize(src)
- const batch=text.toUpperCase().match(/(?:BATCH|LOT|B\.?\s*NO)(?:\s*NO)?[.:#\s-]*([A-Z0-9./-]+)/)?.[1]||''
- const expiry=text.match(/EXP(?:IRY)?[.:\s-]*(\d{1,2}[/-]\d{2,4})/i)?.[1]||''
+ const image=new Image()
+ image.src=src
+ await image.decode()
+ const c=document.createElement('canvas')
+ const ratio=Math.min(1,2000/Math.max(image.width,image.height))
+ c.width=Math.round(image.width*ratio);c.height=Math.round(image.height*ratio)
+ c.getContext('2d').drawImage(image,0,0,c.width,c.height)
+ const resized=ratio===1?null:c.toDataURL('image/jpeg',.96)
+ const half=Math.floor(c.height/2)
+ const bottom={rectangle:{left:0,top:half,width:c.width,height:c.height-half}}
+ const passes=c.height>c.width?[bottom,{}]:[{},bottom]
+ let result={batch:'',expiry:'',product:'',maker:''}
+ for(const options of passes){
+  const found=readLabel((await worker.recognize(ratio===1?src:resized,options)).data.text)
+  if(!result.batch||match(result)[0]===3)result.batch=found.batch
+  if(!result.expiry&&(!found.batch||found.batch===result.batch))result.expiry=found.expiry
+  if(result.expiry&&match(result)[0]!==3)break
+ }
  elapsed=Math.round(performance.now()-start)
- return {batch,expiry,product:'',maker:''}
+ return result
 }
 async function capture(src){
  busy=true;stopCamera();photo=src;$('guide').textContent='Reading label…'
@@ -58,10 +73,11 @@ async function runFive(){
  const src=sample(batch);$('example').src=src
  const x=record(await recognize(src),'Demo OCR',elapsed)
  times.push(elapsed)
- $('times').innerHTML+=`<div class="row"><code>${esc(x.batch)}</code>${badge(x.v)}<small>${elapsed} ms</small></div>`
+ $('times').innerHTML+=`<div class="row"><code>${esc(x.batch)}</code>${badge(x.v)}<small>${expiryInfo(x.expiry).label} · ${elapsed} ms</small></div>`
  }
  $('times').innerHTML+=`<b>Median ${times.sort((a,b)=>a-b)[2]} ms</b>`
  }catch{show('OCR failed. Reload and try again.');worker=null}
  finally{busy=false}
 }
 window.addEventListener('pagehide',stopCamera)
+
