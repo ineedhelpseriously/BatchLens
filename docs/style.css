@@ -31,3 +31,6 @@
  #phone:before,#phone:after{width:3px}
  #phone:before{left:-2px}#phone:after{right:-2px}
 }
+.dot{top:-4px;right:-4px;width:auto;min-width:18px;height:18px;line-height:16px;padding:0 4px;font-size:11px;border:1px solid white;color:white;background:#ba3438;border-radius:20px}
+.hero{box-shadow:0 6px 18px #006b631a}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .16s,transform .16s}button:active{transform:scale(.98)}}
