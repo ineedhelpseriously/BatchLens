@@ -2,7 +2,7 @@
 
 <p align="center">
 <a href="https://ineedhelpseriously.github.io/BatchLens/"><img src="https://img.shields.io/badge/Open_live_demo-006B63?style=for-the-badge" alt="Open live demo"></a>
-<a href="https://ineedhelpseriously.github.io/BatchLens/BatchLens.mp4"><img src="https://img.shields.io/badge/Watch_demo_3m44s-123B54?style=for-the-badge" alt="Watch the demo"></a>
+<a href="https://ineedhelpseriously.github.io/BatchLens/BatchLens.mp4"><img src="https://img.shields.io/badge/Watch_demo_3m56s-123B54?style=for-the-badge" alt="Watch the demo"></a>
 <a href="https://ineedhelpseriously.github.io/BatchLens/brag.mp4"><img src="https://img.shields.io/badge/Trailer_20s-006B63?style=for-the-badge" alt="20-second trailer"></a>
 </p>
 
@@ -18,7 +18,9 @@ There is a second way to miss the same batch. In June, the July notice had yet t
 
 > **Historical screening prototype.** “Not listed” only describes the records searched. It cannot establish safety or approval. A code match alone cannot identify a medicine. Check the pack, manufacturer, expiry and original notice with a pharmacist. Never use the demo to make dispensing decisions.
 
-The linked video and screenshots show the earlier 92-record build. The live version includes the May bulletin, signed snapshot updates, camera guidance, GS1 QR reading and the revised benchmark below.
+**188 historical batch records · 5 public bulletins · 150 held-out synthetic images**
+
+[86% exact recall, 0/100 false alerts and 545.5 ms median processing time](#evidence) in offline desktop Chrome.
 
 ## Try it
 
@@ -26,7 +28,7 @@ The linked video and screenshots show the earlier 92-record build. The live vers
 
 | Try | What to look for |
 | --- | --- |
-| Home → Run five scans | Two matches and three unlisted synthetic labels, each timed through local OCR. Start with August selected. |
+| Home → Run five scans | Two matches and three unlisted synthetic labels, each timed through local OCR. Start with the full ledger selected. |
 | Enter batch manually → `JDJS4O3` | A near match highlights the O/0 difference. Try `JDJS43` to see a missing character. |
 | Enter `JDJS403` and `03/2026` | The app checks the date against the device calendar and shows the bulletin separately. |
 | Scan → Scan demo blister photo | Inspect a synthetic foil image and correct the read. The pictured product differs from the bulletin. Enter the product to see why a code alone is insufficient. |
@@ -40,35 +42,38 @@ The linked video and screenshots show the earlier 92-record build. The live vers
 2. On Home, enter `JDJS403` without an expiry. It is absent in June. Select **Save to stock**.
 3. Return to the simulation and select **Apply next month**. The July record opens a review. Confirm receipt for Clinic A. Its review stays open.
 4. Tap the bell and open the review. Enter a quantity, mark the batch quarantined and add notes before recording the review. Export the stock log as CSV.
-5. Apply August to restore the full demo ledger.
+5. Apply the remaining update to restore all 188 records.
 
 The bell groups open reviews, expired stock and expiry dates within 30 days. Each clinic sees its own saved items. These reminders are computed locally. Enable **Device notifications** in Settings to request browser notifications on supported devices. The app must run for new reminders to be generated. The OS decides when to display or dismiss them.
 
-The scanner accepts GS1 Digital Link QR codes and common GS1 element strings with batch (10) and optional expiry (17). Unsupported images fall back to local OCR. The app never follows QR links. Camera hints use contrast, brightness and edge density, so treat them as framing advice. Under Alerts, expand the maker/state summary to see groups of repeated codes. These are approximate counts from label text, with incomplete address coverage.
+Camera OCR checks three frames for agreement, with rotation and perspective correction for bright packs against darker backgrounds. The scanner accepts common labelled Schedule H2 payloads and GS1 Digital Link QR codes and common GS1 element strings with batch (10) and optional expiry (17). Unsupported images fall back to local OCR. The app never follows QR links or certifies authenticity. Camera hints use contrast, brightness and edge density, so treat them as framing advice. Under Alerts, expand the maker/state summary to see groups of repeated codes. These are approximate counts from label text, with incomplete address coverage.
 
 ## Evidence
 
-### How often does a listed batch get through?
+### How many listed batches did the scanner detect?
 
-We ran the app offline in desktop Chrome on **140 synthetic pack images**. Forty images carry listed codes and 100 carry unlisted codes. All 40 listed images remain in the recall denominator, including unreadable cases. A true positive must point to the intended batch.
+We froze the scanner at [8954b48](https://github.com/ineedhelpseriously/BatchLens/commit/8954b48) before testing **150 new synthetic pack images** offline in desktop Chrome. The 50 listed codes came from June 2025. The 100 unlisted examples included five one-character differences. Batch codes were disjoint from the development set. An unresolved listed case counts as a miss. A hit must identify the intended batch.
 
 | Operating rule | Listed detected | Missed or unresolved | False alerts | Recall |
 | --- | ---: | ---: | ---: | ---: |
-| Exact verdict only | 35/40 | 5/40 | 0/100 | **87.5%** |
-| Exact or near | 39/40 | 1/40 | 4/100 | **97.5%** |
+| Exact verdict only | 43/50 | 7/50 | 0/100 | **86%** |
+| Exact or near | 45/50 | 5/50 | 3/100 | **90%** |
 
-**At the requested 1% false-alert ceiling**, the exact rule achieved 87.5% recall with 0% observed false alerts. Neither tested rule produced exactly 1%. A sample of 100 negatives cannot establish a population rate below 1%. The app displays near matches as prompts for verification. Counting every prompt as an alarm exceeds the ceiling.
+Only exact alerts met the 1% false-alert ceiling on this test. Zero observed false alerts in 100 negatives cannot establish a population rate below 1%. Near matches prompt a person to recheck the label.
 
-| Image condition | Exact hits / 10 | Exact or near / 10 | Unresolved / 35 |
+| Condition | Exact hits / 10 | Exact or near / 10 | Unresolved / 30 |
 | --- | ---: | ---: | ---: |
-| Clean | 10 | 10 | 0 |
-| Simulated glare | 6 | 9 | 13 |
+| Clean | 10 | 10 | 1 |
 | Blur | 10 | 10 | 0 |
-| Dot matrix | 9 | 10 | 0 |
+| Perspective | 10 | 10 | 0 |
+| Glare | 8 | 10 | 0 |
+| Dot matrix | 5 | 5 | 10 |
 
-The median read took **635 ms** on desktop Chrome. All 13 unresolved cases were in the glare group, including one listed and 12 unlisted. The earlier build had 26 exact hits, 32 inclusive hits and 40 unresolved reads. The new pass smooths broken dots and increases local contrast. The benchmark was used for tuning. These numbers describe this particular set of generated labels and exclude human correction, camera handling and field performance.
+Median image processing took **545.5 ms**. Expiry matched on 127/150 labels. Four listed and seven unlisted reads remained unresolved. One listed code returned an unlisted verdict. Always verify the printed code. These tests exclude camera handling and human corrections.
 
-[Initial baseline](synthetic/baseline.json) · [Previous release](synthetic/results.json) · [Current retest](synthetic/retest.json) · [Ground truth](synthetic/manifest.json) · [Generator](synthetic.cjs)
+[Holdout results](holdout/results.json) · [Labels and ground truth](holdout/manifest.json) · [Pillow generator](holdout.py)
+
+The earlier [140-image development set](synthetic/manifest.json) was used for tuning. Its [87.5% exact recall](synthetic/retest.json) measures a different set of images.
 
 ### Can the PDF parser recover the fields?
 
@@ -81,11 +86,13 @@ Only the two named fields were evaluated. The held-out bulletin is small. Produc
 
 ### What remains to measure
 
-The [ten-check trial](trial.html) is a local stopwatch and printable set of ten synthetic labels. Download the repository and open `trial.html`. Time a person checking the same labels against all three PDFs and with a camera. Record errors, unresolved cases and total time for each method. Human timing and physical-phone airplane-mode measurements are pending. The video and tests use desktop Chrome with its network disabled.
+Open the [five-scan camera trial](https://ineedhelpseriously.github.io/BatchLens/#field) on a phone and print the [sample cards](https://ineedhelpseriously.github.io/BatchLens/cards.html) on another device. Export the timing and correction log as CSV.
+
+The [ten-check trial](https://ineedhelpseriously.github.io/BatchLens/trial.html) is a local stopwatch and printable set of ten synthetic labels. Time a person checking the same labels against the bulletin PDFs and with a camera. Record errors, unresolved cases and total time for each method. Human timing and physical-phone airplane-mode measurements are pending. The video and tests use desktop Chrome with its network disabled.
 
 ## Data
 
-The ledger contains 131 extracted historical rows from four public Central Drugs Standard Control Organisation notices. Each result links to its page. Original PDF links require connectivity.
+The ledger contains 188 historical batch records from five public Central Drugs Standard Control Organisation notices. Each result links to its page. The app caches [copies of the PDFs](docs/bulletins) for offline review. External source links require connectivity.
 
 | Bulletin | Rows |
 | --- | ---: |
@@ -93,10 +100,13 @@ The ledger contains 131 extracted historical rows from four public Central Drugs
 | [June 2024 central NSQ](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUNE-2024.pdf) | 31 |
 | [July 2024 central NSQ](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUly-2024.pdf) | 56 |
 | [August 2024 suspected spurious bulletin](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20Drugs%20%20declared%20as%20spurious.pdf) | 5 |
+| [June 2025 central NSQ](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/CDSCO%20NSQ%20june25.pdf) | 57 |
 
-NSQ means Not of Standard Quality. Manufacturer names reflect label claims. Consult the bulletin for investigation status. [April](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/SPURIOUS%20ALERTaprl24.pdf) and [May](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20may-2024%20CDSCO%20Labs.pdf) were used for evaluation. May is also part of the expanded ledger.
+The June 2025 bulletin has 55 entries. Entries 25 and 26 each contain two codes. NSQ means Not of Standard Quality. Manufacturer names reflect label claims. Consult the bulletin for investigation status. [April](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/SPURIOUS%20ALERTaprl24.pdf) and [May](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20may-2024%20CDSCO%20Labs.pdf) were used for evaluation. May is also part of the expanded ledger.
 
-**Synthetic data.** A deterministic browser canvas draws 780 × 275 label crops with batch and expiry text. Each condition has ten listed examples, one single-character negative and 24 generated negatives verified absent from the snapshot. There are 36 distinct positive codes across 40 images. The generator overlays a bright band, applies 2.5 px blur or masks ink on a four-pixel grid. Fonts may vary by system. Layout and expiry distributions are simplified. The five in-app samples are separate. The illustrated blister and demo profile come from the Stitch design. No patient data or physical pack photographs are part of the dataset.
+**Synthetic holdout.** The Pillow generator uses seed 80723 and Windows Arial and Consolas fonts. It renders ten listed and twenty unlisted labels per condition. Use the committed images for repeatable checks across systems. These distortions approximate field conditions.
+
+**Development data.** A deterministic browser canvas draws 780 × 275 label crops with batch and expiry text. Each condition has ten listed examples, one single-character negative and 24 generated negatives verified absent from the snapshot. There are 36 distinct positive codes across 40 images. The generator overlays a bright band, applies 2.5 px blur or masks ink on a four-pixel grid. Fonts may vary by system. Layout and expiry distributions are simplified. The five in-app samples are separate. The illustrated blister and demo profile come from the Stitch design. No patient data or physical pack photographs are part of the dataset.
 
 ## Setup
 
@@ -133,6 +143,9 @@ node expiry.test.cjs
 node test.cjs
 node workflow.test.cjs
 node features.test.cjs
+node vision.test.cjs
+node field.test.cjs
+node benchmark.cjs holdout/manifest.json
 node benchmark.cjs synthetic/manifest.json
 python evaluate.py
 ```

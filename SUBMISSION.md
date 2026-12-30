@@ -9,7 +9,7 @@ A single misread zero can hide a medicine alert. BatchLens lets pharmacists and 
 **Live demo**  
 https://ineedhelpseriously.github.io/BatchLens/
 
-**Demo video · 3 minutes 44 seconds · captions and original instrumental music**  
+**Demo video · 3 minutes 56 seconds · captions and original instrumental music**  
 https://ineedhelpseriously.github.io/BatchLens/BatchLens.mp4
 
 **Source, setup and evidence**  
@@ -17,17 +17,18 @@ https://github.com/ineedhelpseriously/BatchLens
 
 **Key features**
 
-- Offline GS1 QR, camera and gallery OCR, manual correction and targeted rescans.
+- Offline GS1 and labelled Schedule H2 QR reading, three-frame camera checks, gallery OCR, manual correction and targeted rescans.
 - Exact, near-match, unlisted and unresolved outcomes with source-page links.
-- Expiry checks, signed snapshot checks, clinic-specific reminders and maker/state summaries and stock rechecks.
+- Expiry checks, signed snapshot checks, clinic-specific reminders and maker/state summaries, stock rechecks.
 - Quarantine log, pharmacist notes, CSV export and simulated clinic receipts.
+- Timed five-scan camera trial, printable synthetic cards and CSV results.
 - Core verdicts and label fields in English, Hindi and Marathi.
 
 **Tech stack**  
 JavaScript, HTML, CSS, service workers, Tesseract.js, WebAssembly, Python, PyMuPDF, FastAPI, SQLite, Playwright and GitHub Pages.
 
 **Data and evidence**  
-The prototype uses 131 rows from public CDSCO bulletins dated May–August 2024. A separate April bulletin yielded 5/5 correct batch-expiry pairs. The 140 synthetic image benchmark includes clean labels, glare, blur and simulated dot-matrix printing. Exact alerts detected 35/40 listed examples with 0/100 false alerts. Counting near-match prompts detected 39/40 with 4/100 false alerts. There were 13 unresolved reads overall, including one listed case. The linked video shows the earlier 92-row build. These latest development results use the same images used for tuning.
+The demo checks 188 historical batch records from five public CDSCO bulletins spanning May 2024 to June 2025. A separate April 2024 bulletin yielded 5/5 correct batch-expiry pairs. On 150 held-out synthetic labels across clean, glare, blur, perspective and dot-matrix conditions, exact alerts detected 43/50 listed batches with 0/100 false alerts. Including near-match prompts detected 45/50 with 3/100 false alerts. Eleven reads were unresolved. Median processing time was 545.5 ms per image on desktop Chrome.
 
 **Scope**  
 Historical screening prototype with simulated clinics and browser-local storage. Desktop offline tests do not establish physical-phone performance, clinical suitability or field accuracy. Human ten-check timing and physical-phone testing remain pending.
