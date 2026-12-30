@@ -17,9 +17,9 @@ https://github.com/ineedhelpseriously/BatchLens
 
 **Key features**
 
-- Offline camera and gallery OCR, manual correction and targeted rescans.
+- Offline GS1 QR, camera and gallery OCR, manual correction and targeted rescans.
 - Exact, near-match, unlisted and unresolved outcomes with source-page links.
-- Expiry checks, clinic-specific in-app reminders and stock rechecks.
+- Expiry checks, signed snapshot checks, clinic-specific reminders and maker/state summaries and stock rechecks.
 - Quarantine log, pharmacist notes, CSV export and simulated clinic receipts.
 - Core verdicts and label fields in English, Hindi and Marathi.
 
@@ -27,7 +27,7 @@ https://github.com/ineedhelpseriously/BatchLens
 JavaScript, HTML, CSS, service workers, Tesseract.js, WebAssembly, Python, PyMuPDF, FastAPI, SQLite, Playwright and GitHub Pages.
 
 **Data and evidence**  
-The prototype uses 92 rows from public CDSCO bulletins dated June–August 2024. A separate April bulletin yielded 5/5 correct batch-expiry pairs. The 140 synthetic image benchmark includes clean labels, glare, blur and simulated dot-matrix printing. Exact alerts detected 26/40 listed examples with 0/100 false alerts. Counting near-match prompts detected 32/40 with 4/100 false alerts. There were 40 unresolved reads overall, including eight listed cases.
+The prototype uses 131 rows from public CDSCO bulletins dated May–August 2024. A separate April bulletin yielded 5/5 correct batch-expiry pairs. The 140 synthetic image benchmark includes clean labels, glare, blur and simulated dot-matrix printing. Exact alerts detected 35/40 listed examples with 0/100 false alerts. Counting near-match prompts detected 39/40 with 4/100 false alerts. There were 13 unresolved reads overall, including one listed case. The linked video shows the earlier 92-row build. These latest development results use the same images used for tuning.
 
 **Scope**  
 Historical screening prototype with simulated clinics and browser-local storage. Desktop offline tests do not establish physical-phone performance, clinical suitability or field accuracy. Human ten-check timing and physical-phone testing remain pending.

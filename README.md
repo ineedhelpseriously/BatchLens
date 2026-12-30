@@ -18,6 +18,8 @@ There is a second way to miss the same batch. In June, the July notice had yet t
 
 > **Historical screening prototype.** “Not listed” only describes the records searched. It cannot establish safety or approval. A code match alone cannot identify a medicine. Check the pack, manufacturer, expiry and original notice with a pharmacist. Never use the demo to make dispensing decisions.
 
+The linked video and screenshots show the earlier 92-record build. The live version includes the May bulletin, signed snapshot updates, camera guidance, GS1 QR reading and the revised benchmark below.
+
 ## Try it
 
 [Open BatchLens](https://ineedhelpseriously.github.io/BatchLens/) in Chrome while online. No account or API key is required. Wait for **Offline ready**, reload, disconnect and reload again.
@@ -40,7 +42,9 @@ There is a second way to miss the same batch. In June, the July notice had yet t
 4. Tap the bell and open the review. Enter a quantity, mark the batch quarantined and add notes before recording the review. Export the stock log as CSV.
 5. Apply August to restore the full demo ledger.
 
-The bell groups open reviews, expired stock and expiry dates within 30 days. Each clinic sees its own saved items. These are in-app reminders computed on the device. There is no background push service.
+The bell groups open reviews, expired stock and expiry dates within 30 days. Each clinic sees its own saved items. These reminders are computed locally. Enable **Device notifications** in Settings to request browser notifications on supported devices. The app must run for new reminders to be generated. The OS decides when to display or dismiss them.
+
+The scanner accepts GS1 Digital Link QR codes and common GS1 element strings with batch (10) and optional expiry (17). Unsupported images fall back to local OCR. The app never follows QR links. Camera hints use contrast, brightness and edge density, so treat them as framing advice. Under Alerts, expand the maker/state summary to see groups of repeated codes. These are approximate counts from label text, with incomplete address coverage.
 
 ## Evidence
 
@@ -50,21 +54,21 @@ We ran the app offline in desktop Chrome on **140 synthetic pack images**. Forty
 
 | Operating rule | Listed detected | Missed or unresolved | False alerts | Recall |
 | --- | ---: | ---: | ---: | ---: |
-| Exact verdict only | 26/40 | 14/40 | 0/100 | **65%** |
-| Exact or near | 32/40 | 8/40 | 4/100 | **80%** |
+| Exact verdict only | 35/40 | 5/40 | 0/100 | **87.5%** |
+| Exact or near | 39/40 | 1/40 | 4/100 | **97.5%** |
 
-**At the requested 1% false-alert ceiling**, the exact rule achieved 65% recall with 0% observed false alerts. Neither tested rule produced exactly 1%. A sample of 100 negatives cannot establish a population rate below 1%. The app displays near matches as prompts for verification. Counting every prompt as an alarm exceeds the ceiling.
+**At the requested 1% false-alert ceiling**, the exact rule achieved 87.5% recall with 0% observed false alerts. Neither tested rule produced exactly 1%. A sample of 100 negatives cannot establish a population rate below 1%. The app displays near matches as prompts for verification. Counting every prompt as an alarm exceeds the ceiling.
 
 | Image condition | Exact hits / 10 | Exact or near / 10 | Unresolved / 35 |
 | --- | ---: | ---: | ---: |
 | Clean | 10 | 10 | 0 |
-| Simulated glare | 2 | 4 | 16 |
-| Blur | 10 | 10 | 1 |
-| Dot matrix | 4 | 8 | 23 |
+| Simulated glare | 6 | 9 | 13 |
+| Blur | 10 | 10 | 0 |
+| Dot matrix | 9 | 10 | 0 |
 
-The five-label offline demo took a median **314 ms** per label in one desktop Chrome test against the public deployment. The median across 140 reads was **628.5 ms** using the mean of the middle two times. The test excludes capture, manual correction and network setup. Of 40 unresolved reads, eight were listed and 32 unlisted. The initial pass had 24 unresolved reads, 25 exact detections and 30 inclusive detections. A local contrast retry increased detections while sending more ambiguous reads for a rescan. This is a development comparison on the same examples, with no independent field validation.
+The median read took **635 ms** on desktop Chrome. All 13 unresolved cases were in the glare group, including one listed and 12 unlisted. The earlier build had 26 exact hits, 32 inclusive hits and 40 unresolved reads. The new pass smooths broken dots and increases local contrast. The benchmark was used for tuning. These numbers describe this particular set of generated labels and exclude human correction, camera handling and field performance.
 
-[Baseline rows](synthetic/baseline.json) · [Final rows](synthetic/results.json) · [Ground truth](synthetic/manifest.json) · [Generator](synthetic.cjs)
+[Initial baseline](synthetic/baseline.json) · [Previous release](synthetic/results.json) · [Current retest](synthetic/retest.json) · [Ground truth](synthetic/manifest.json) · [Generator](synthetic.cjs)
 
 ### Can the PDF parser recover the fields?
 
@@ -81,15 +85,16 @@ The [ten-check trial](trial.html) is a local stopwatch and printable set of ten 
 
 ## Data
 
-The ledger contains 92 extracted historical rows from three public Central Drugs Standard Control Organisation notices. Each result links to its page. Original PDF links require connectivity.
+The ledger contains 131 extracted historical rows from four public Central Drugs Standard Control Organisation notices. Each result links to its page. Original PDF links require connectivity.
 
 | Bulletin | Rows |
 | --- | ---: |
+| [May 2024 central NSQ](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20may-2024%20CDSCO%20Labs.pdf) | 39 |
 | [June 2024 central NSQ](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUNE-2024.pdf) | 31 |
 | [July 2024 central NSQ](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20ALERT%20FOR%20THE%20MONTH%20OF%20JUly-2024.pdf) | 56 |
 | [August 2024 suspected spurious bulletin](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/List%20of%20Drugs%20%20declared%20as%20spurious.pdf) | 5 |
 
-NSQ means Not of Standard Quality. Manufacturer names reflect label claims. Consult the bulletin for investigation status. [April](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/SPURIOUS%20ALERTaprl24.pdf) and [May](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20may-2024%20CDSCO%20Labs.pdf) are evaluation sources only.
+NSQ means Not of Standard Quality. Manufacturer names reflect label claims. Consult the bulletin for investigation status. [April](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/SPURIOUS%20ALERTaprl24.pdf) and [May](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/NSQ%20may-2024%20CDSCO%20Labs.pdf) were used for evaluation. May is also part of the expanded ledger.
 
 **Synthetic data.** A deterministic browser canvas draws 780 × 275 label crops with batch and expiry text. Each condition has ten listed examples, one single-character negative and 24 generated negatives verified absent from the snapshot. There are 36 distinct positive codes across 40 images. The generator overlays a bright band, applies 2.5 px blur or masks ink on a four-pixel grid. Fonts may vary by system. Layout and expiry distributions are simplified. The five in-app samples are separate. The illustrated blister and demo profile come from the Stitch design. No patient data or physical pack photographs are part of the dataset.
 
@@ -123,21 +128,22 @@ Open [the local app](http://127.0.0.1:8792/) or [API explorer](http://127.0.0.1:
 With Chrome and Node.js installed, keep the local server running and use a second terminal.
 
 ```sh
-npm install --no-save playwright
+npm install --no-save playwright qrcode
 node expiry.test.cjs
 node test.cjs
 node workflow.test.cjs
+node features.test.cjs
 node benchmark.cjs synthetic/manifest.json
 python evaluate.py
 ```
 
-The browser tests cover offline reload, simulated camera and gallery input, five OCR scans, review transitions, clinic isolation, date boundaries and CSV export. The evaluation script downloads public PDFs on first use. Run `node synthetic.cjs` in a separate checkout to regenerate the pack images and overwrite benchmark output. Run `python ledger.py` to rebuild the historical ledger. Review the result against the source documents and increment the cache key in both `docs/sw.js` and `docs/ui.js` before publishing a revision.
+The browser tests cover offline reload, simulated camera and gallery input, five OCR scans, review transitions, clinic isolation, date boundaries and CSV export. The evaluation script downloads public PDFs on first use. Run `node synthetic.cjs` in a separate checkout to regenerate the pack images and overwrite benchmark output. Run `python ledger.py` to rebuild the historical ledger. Review all fields against the PDFs. The app verifies a project signature over the JSON release. For a separate fork run `node publish.cjs --init` once to create an independent signing key in ignored `private/`. Keep it outside the web root and back it up privately. Existing maintainers run `node publish.cjs` with the original key. Never commit a private key. For app changes increment the cache key in both `docs/sw.js` and `docs/ui.js` before publishing a revision.
 
 ## Limitations
 
-- A cached historical list is incomplete. **Update** fetches the published snapshot. There is no automatic CDSCO feed, signed delta delivery or real cross-clinic synchronization.
+- A cached historical list is incomplete. **Update** fetches the published snapshot. The Home screen checks for a newer signed snapshot daily while active. This authenticates the project release, not the publisher of the underlying notices. No live CDSCO feed or cross-clinic synchronization is claimed.
 - OCR can lose digits under glare. Verify all fields. Month-only EXP uses month end, full numeric dates use day/month/year or ISO format and two-digit years use the 2000s. Storage and opening conditions are outside scope.
-- English, Marathi and Hindi cover core prompts and verdicts. Speech depends on installed voices. The demo does not authenticate pharmacist identity.
+- English, Marathi and Hindi cover navigation, common actions, label fields and verdicts. Some detailed guidance, dynamic text, speech and source notices remain in English. Speech depends on installed voices. The demo does not authenticate pharmacist identity.
 - Images are processed locally. Browser data can be cleared and is not an encrypted patient record. Never enter personal health information.
 
 Built for [Incursion 2027 FH-2](https://www.incursion.tech/ps/Incursion2027_Track3_Final_Hour.pdf#page=10). Design references are in [Stitch exports](design/stitch). Bundled OCR, Lucide icons and font license notices are in [vendor](docs/vendor).
