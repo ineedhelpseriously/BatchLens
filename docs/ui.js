@@ -33,6 +33,8 @@ function chrome(){
  all('button[data-do]').forEach(b=>{if(!b.textContent&&!b.hasAttribute('aria-label'))b.setAttribute('aria-label',b.dataset.do)})
 }
 function go(p,back=false){
+ if(run&&!['scan','result','confirm','unreadable','field'].includes(p))run=null
+ if(run&&p==='field'&&run.entries.length!==5)run=null
  if(!back&&p!==page)trail.push(page==='result'||page==='confirm'||page==='unreadable'?'home':page)
  if(p==='home')trail=[];if(p==='welcome')step=0
  stopCamera();page=p;filter=tab=0
@@ -43,8 +45,8 @@ function go(p,back=false){
  render();document.getElementById("view").scrollTop=0;if(p==="scan")openCamera()
 }
 function render(){
- const content=({home,history:historyView,alerts,settings,review,manual:entry,confirm:entry,result,scan:camera,unreadable,welcome,clinic,demo})[page]()
- $('view').innerHTML=`<section class="stack ${page=='home'?'':'narrow'}">${content}</section><p class="foot">Historical demo · ${version()} · ${t(6)}</p>`
+ const content=({home,field,history:historyView,alerts,settings,review,manual:entry,confirm:entry,result,scan:camera,unreadable,welcome,clinic,demo})[page]()
+ $('view').innerHTML=`<section class="stack ${page=='home'?'':'narrow'}">${run&&page!=='field'?fieldBanner():''}${content}</section><p class="foot">Historical demo · ${version()} · ${t(6)}</p>`
  chrome()
 }
 function timeline(arr,saved=false){
@@ -83,11 +85,11 @@ function result(){
  const highlight=s=>s.slice(0,i)+'<mark>'+(s[i]||'–')+'</mark>'+s.slice(i+1)
  return head('Batch check')+expiryCard(x.expiry)+`<div class="notice v${v} stack"><h1>${t(v)}</h1>${v==1? a===b?'Label details conflict. Check the expiry, product and maker.':`<b>Check character ${i+1}${a.length!==b.length?' · missing or repeated character?':''}</b><code>Read &nbsp; ${highlight(a)}</code><code>Listed ${highlight(b)}</code>`:''}${v===2?'This batch was not found in the available alert records.':''}<b>${t(v+4)}</b></div>
  ${card(`<h2>${esc(x.batch)}</h2><p>${[x.product,x.maker,x.expiry].filter(Boolean).map(esc).join(' · ')}</p><small>${x.ms} ms · ${version()} · ${esc(x.method||'Saved stock')}</small>${hits.map(detail).join('<hr>')}`)}
- ${v===1?btn('scan','Guided rescan','scan-line','primary'):''}${btn('edit','Correct label details','keyboard','outline')}
- ${btn('save',v<2?'Add to review log':t(13),'bookmark','primary')}${btn('speak','Read aloud','volume-2')}${btn('scan','Scan another medicine','camera')}${btn('share','Share report','arrow-right')}`
+ ${run?btn('fieldNext',run.entries.length===5?'See trial results':'Next pack','arrow-right','primary'):`${v===1?btn('scan','Guided rescan','scan-line','primary'):''}${btn('edit','Correct label details','keyboard','outline')}
+ ${btn('save',v<2?'Add to review log':t(13),'bookmark','primary')}${btn('speak','Read aloud','volume-2')}${btn('scan','Scan another medicine','camera')}${btn('share','Share report','arrow-right')}`}`
 }
 function unreadable(){
- return head('Scan guidance')+card(`<h2>We need a clearer reading</h2>${draft.alternative?'<b>Readings differ. Retake the photo in even light.</b>':''}${photo==='images/camera_blister_preview.jpg'?'<small>Illustration only. The printed product differs from the historical batch record.</small>':''}${photo?`<img class="photo" src="${photo}" alt="Last capture">`:''}${expiryCard(draft.expiry)}<p>${t(7)}</p><b>Reduce reflections</b>Tilt the foil away from direct light.<b>Move closer</b>Fill the frame with the printed batch line.<b>Check for missing characters</b>Use the original carton or ask a pharmacist.${btn('scan','Try again','camera','primary')}${btn('edit','Enter manually','keyboard')}`)
+ return head('Scan guidance')+card(`<h2>We need a clearer reading</h2>${draft.alternative?'<b>Readings differ. Retake the photo in even light.</b>':''}${photo==='images/camera_blister_preview.jpg'?'<small>Illustration only. The printed product differs from the historical batch record.</small>':''}${photo?`<img class="photo" src="${photo}" alt="Last capture">`:''}${expiryCard(draft.expiry)}<p>${t(7)}</p><b>Reduce reflections</b>Tilt the foil away from direct light.<b>Move closer</b>Fill the frame with the printed batch line.<b>Check for missing characters</b>Use the original carton or ask a pharmacist.${btn('scan','Try again','camera','primary')}${run?btn('unresolved','Count as unresolved','x'):btn('edit','Enter manually','keyboard')}`)
 }
 
 function historyView(){
@@ -173,6 +175,7 @@ document.onsubmit=e=>{
  x.batch=x.batch.trim().toUpperCase()
  if(x.expiry&&!parseExpiry(x.expiry)){show('Correct or clear the invalid expiry');$('expiry').focus();return}
  match(x);record(x,page==='confirm'&&photo&&elapsed?(draft.method||'OCR confirmed'):'Manual',page==='confirm'&&photo&&elapsed?elapsed:Math.max(1,Math.round(performance.now()-start)))
+ if(run&&current.v!==3)fieldRecord(x,current.v)
  go(current.v===3?'unreadable':'result')
  if(state.voice)speak()
 }
@@ -180,8 +183,14 @@ document.onclick=async e=>{
  const b=e.target.closest('[data-do]');if(!b)return
  const [a,n]=b.dataset.do.split(':'),i=Number(n),x=stock()[i]
  if(busy)return show('Reading labels…')
+ if(run&&a==='scan'&&page==='result')return fieldNext()
  switch(a){
- case 'back':return go(trail.pop()||'home',true)
+ case 'field':run=null;return go('field')
+ case 'startField':return beginField()
+ case 'fieldExport':return fieldDownload()
+ case 'fieldNext':return fieldNext()
+ case 'unresolved':fieldRecord({batch:'',expiry:''},3);return fieldNext()
+ case 'back':if(run)return go('home');return go(trail.pop()||'home',true)
  case 'filter':filter=i;$('items').innerHTML=items($('search').value);all('[data-do^="filter:"]').forEach((k,j)=>k.classList.toggle('on',j===i));return
  case 'tab':tab=i;filter=0;break
  case 'lang':state.lang=i;break
@@ -228,6 +237,7 @@ async function boot(){
  try{
  const pkg=await verified(await fetch('release.json'));data=pkg.records;revision=pkg.revision
  const inboxLink=location.hash.match(/^#inbox-([012])$/)
+ if(location.hash==='#field')page='field'
  if(inboxLink){state.site=Number(inboxLink[1]);page='alerts';tab=1;window.history.replaceState(null,'',location.pathname)}
  update(state.month);render()
  }catch{$('view').textContent='Ledger unavailable. Reconnect and reload.';return}
@@ -243,8 +253,9 @@ document.addEventListener('visibilitychange',()=>{
  if(!document.hidden&&(['result','home'].includes(page)||(page==='alerts'&&tab===1)))render()
  if(!document.hidden&&$('dateCheck'))$('dateCheck').innerHTML=expiryCard($('expiry').value)
 })
-const cacheKey='batchlens-suite-6'
+const cacheKey='batchlens-suite-7'
 boot()
+
 
 
 

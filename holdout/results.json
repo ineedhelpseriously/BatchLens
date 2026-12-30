@@ -1,0 +1,1899 @@
+[
+ {
+  "v": "MATCH",
+  "ms": 1229,
+  "readExpiry": "11/2026",
+  "code": "P24L199",
+  "possible": [
+   "P24L199"
+  ],
+  "file": "holdout/000.jpg",
+  "kind": "clean",
+  "batch": "P24L199",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 239,
+  "readExpiry": "08/2026",
+  "code": "IEW1480C",
+  "possible": [
+   "IEW1480C"
+  ],
+  "file": "holdout/001.jpg",
+  "kind": "clean",
+  "batch": "IEW1480C",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 309,
+  "readExpiry": "08/2026",
+  "code": "IEW-1487B",
+  "possible": [
+   "IEW1487B"
+  ],
+  "file": "holdout/002.jpg",
+  "kind": "clean",
+  "batch": "IEW-1487B",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 348,
+  "readExpiry": "08/2026",
+  "code": "IEW-1487C",
+  "possible": [
+   "IEW1487C"
+  ],
+  "file": "holdout/003.jpg",
+  "kind": "clean",
+  "batch": "IEW-1487C",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 383,
+  "readExpiry": "06/2026",
+  "code": "ALPT-051",
+  "possible": [
+   "ALPT051"
+  ],
+  "file": "holdout/004.jpg",
+  "kind": "clean",
+  "batch": "ALPT-051",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 304,
+  "readExpiry": "08/2026",
+  "code": "NC24004",
+  "possible": [
+   "NC24004"
+  ],
+  "file": "holdout/005.jpg",
+  "kind": "clean",
+  "batch": "NC24004",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 336,
+  "readExpiry": "11/2026",
+  "code": "P24L220",
+  "possible": [
+   "P24L220"
+  ],
+  "file": "holdout/006.jpg",
+  "kind": "clean",
+  "batch": "P24L220",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 231,
+  "readExpiry": "07/2029",
+  "code": "SB43/001M/24",
+  "possible": [
+   "SB43001M24"
+  ],
+  "file": "holdout/007.jpg",
+  "kind": "clean",
+  "batch": "SB43/001M/24",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 340,
+  "readExpiry": "10/2026",
+  "code": "L-24K-31H",
+  "possible": [
+   "L24K31H"
+  ],
+  "file": "holdout/008.jpg",
+  "kind": "clean",
+  "batch": "L-24K-31H",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 275,
+  "readExpiry": "04/2027",
+  "code": "EZF-2107",
+  "possible": [
+   "EZF2107"
+  ],
+  "file": "holdout/009.jpg",
+  "kind": "clean",
+  "batch": "EZF-2107",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "NEAR MATCH",
+  "ms": 548,
+  "readExpiry": "11/2026",
+  "code": "P24L196",
+  "possible": [
+   "P24L199"
+  ],
+  "file": "holdout/010.jpg",
+  "kind": "clean",
+  "batch": "P24L196",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 470,
+  "readExpiry": "08/2026",
+  "code": "J940208",
+  "possible": [],
+  "file": "holdout/011.jpg",
+  "kind": "clean",
+  "batch": "J940208",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "CHECK AGAIN",
+  "ms": 2403,
+  "readExpiry": "08/2026",
+  "code": "",
+  "possible": [],
+  "file": "holdout/012.jpg",
+  "kind": "clean",
+  "batch": "S959945",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 616,
+  "readExpiry": "08/2026",
+  "code": "ED270780",
+  "possible": [],
+  "file": "holdout/013.jpg",
+  "kind": "clean",
+  "batch": "ED270780",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 519,
+  "readExpiry": "06/2026",
+  "code": "CL273963",
+  "possible": [],
+  "file": "holdout/014.jpg",
+  "kind": "clean",
+  "batch": "CL273963",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 699,
+  "readExpiry": "08/2026",
+  "code": "A545359",
+  "possible": [],
+  "file": "holdout/015.jpg",
+  "kind": "clean",
+  "batch": "A545359",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 617,
+  "readExpiry": "11/2026",
+  "code": "W70028",
+  "possible": [],
+  "file": "holdout/016.jpg",
+  "kind": "clean",
+  "batch": "W70028",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 686,
+  "readExpiry": "07/2029",
+  "code": "MHM630870",
+  "possible": [],
+  "file": "holdout/017.jpg",
+  "kind": "clean",
+  "batch": "MHM630870",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 659,
+  "readExpiry": "10/2026",
+  "code": "PN471567",
+  "possible": [],
+  "file": "holdout/018.jpg",
+  "kind": "clean",
+  "batch": "PN471567",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 663,
+  "readExpiry": "04/2027",
+  "code": "UPK539161",
+  "possible": [],
+  "file": "holdout/019.jpg",
+  "kind": "clean",
+  "batch": "UPK539161",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 482,
+  "readExpiry": "11/2026",
+  "code": "RUL201352",
+  "possible": [],
+  "file": "holdout/020.jpg",
+  "kind": "clean",
+  "batch": "RUL201352",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 717,
+  "readExpiry": "08/2026",
+  "code": "AEC779369",
+  "possible": [],
+  "file": "holdout/021.jpg",
+  "kind": "clean",
+  "batch": "AEC779369",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 708,
+  "readExpiry": "08/2026",
+  "code": "RBG376822",
+  "possible": [],
+  "file": "holdout/022.jpg",
+  "kind": "clean",
+  "batch": "RBG376822",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 632,
+  "readExpiry": "08/2026",
+  "code": "BW75337",
+  "possible": [],
+  "file": "holdout/023.jpg",
+  "kind": "clean",
+  "batch": "BW75337",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 438,
+  "readExpiry": "06/2026",
+  "code": "LW952536",
+  "possible": [],
+  "file": "holdout/024.jpg",
+  "kind": "clean",
+  "batch": "LW952536",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 763,
+  "readExpiry": "08/2026",
+  "code": "WFD895630",
+  "possible": [],
+  "file": "holdout/025.jpg",
+  "kind": "clean",
+  "batch": "WFD895630",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 362,
+  "readExpiry": "11/2026",
+  "code": "T557189",
+  "possible": [],
+  "file": "holdout/026.jpg",
+  "kind": "clean",
+  "batch": "T557189",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 432,
+  "readExpiry": "07/2029",
+  "code": "CC310663",
+  "possible": [],
+  "file": "holdout/027.jpg",
+  "kind": "clean",
+  "batch": "CC310663",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 518,
+  "readExpiry": "10/2026",
+  "code": "C503585",
+  "possible": [],
+  "file": "holdout/028.jpg",
+  "kind": "clean",
+  "batch": "C503585",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 632,
+  "readExpiry": "04/2027",
+  "code": "EMK644824",
+  "possible": [],
+  "file": "holdout/029.jpg",
+  "kind": "clean",
+  "batch": "EMK644824",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "MATCH",
+  "ms": 709,
+  "readExpiry": "12/2026",
+  "code": "TLL-503",
+  "possible": [
+   "TLL503"
+  ],
+  "file": "holdout/030.jpg",
+  "kind": "glare",
+  "batch": "TLL-503",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "NEAR MATCH",
+  "ms": 687,
+  "readExpiry": "12/2026",
+  "code": "224-011",
+  "possible": [
+   "Z24011"
+  ],
+  "file": "holdout/031.jpg",
+  "kind": "glare",
+  "batch": "Z24-011",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 799,
+  "readExpiry": "09/2026",
+  "code": "HPDJ24170",
+  "possible": [
+   "HPDJ24170"
+  ],
+  "file": "holdout/032.jpg",
+  "kind": "glare",
+  "batch": "HPDJ24170",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "NEAR MATCH",
+  "ms": 915,
+  "readExpiry": "12/2026",
+  "code": "DXT7202412040",
+  "possible": [
+   "DXT202412040"
+  ],
+  "file": "holdout/033.jpg",
+  "kind": "glare",
+  "batch": "DXT202412040",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 699,
+  "readExpiry": "03/2027",
+  "code": "EZF-2067",
+  "possible": [
+   "EZF2067"
+  ],
+  "file": "holdout/034.jpg",
+  "kind": "glare",
+  "batch": "EZF-2067",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 562,
+  "readExpiry": "03/2027",
+  "code": "TEZC25001",
+  "possible": [
+   "TEZC25001"
+  ],
+  "file": "holdout/035.jpg",
+  "kind": "glare",
+  "batch": "TEZC25001",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 986,
+  "readExpiry": "09/2025",
+  "code": "23G-T1503",
+  "possible": [
+   "23GT1503"
+  ],
+  "file": "holdout/036.jpg",
+  "kind": "glare",
+  "batch": "23G-T1503",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 720,
+  "readExpiry": "07/2029",
+  "code": "SC27/048M/24",
+  "possible": [
+   "SC27048M24"
+  ],
+  "file": "holdout/037.jpg",
+  "kind": "glare",
+  "batch": "SC27/048M/24",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 740,
+  "readExpiry": "12/2026",
+  "code": "TLL-504",
+  "possible": [
+   "TLL504"
+  ],
+  "file": "holdout/038.jpg",
+  "kind": "glare",
+  "batch": "TLL-504",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 797,
+  "readExpiry": "01/2028",
+  "code": "E25B026",
+  "possible": [
+   "E25B026"
+  ],
+  "file": "holdout/039.jpg",
+  "kind": "glare",
+  "batch": "E25B026",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "NEAR MATCH",
+  "ms": 577,
+  "readExpiry": "12/2026",
+  "code": "TLL-506",
+  "possible": [
+   "TLL504",
+   "TLL503"
+  ],
+  "file": "holdout/040.jpg",
+  "kind": "glare",
+  "batch": "TLL-506",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 543,
+  "readExpiry": "12/2026",
+  "code": "P384918",
+  "possible": [],
+  "file": "holdout/041.jpg",
+  "kind": "glare",
+  "batch": "P384918",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 846,
+  "readExpiry": "09/2026",
+  "code": "W760139",
+  "possible": [],
+  "file": "holdout/042.jpg",
+  "kind": "glare",
+  "batch": "W760139",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 625,
+  "readExpiry": "12/2026",
+  "code": "M376",
+  "possible": [],
+  "file": "holdout/043.jpg",
+  "kind": "glare",
+  "batch": "M376870",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 494,
+  "readExpiry": "03/2027",
+  "code": "T899199",
+  "possible": [],
+  "file": "holdout/044.jpg",
+  "kind": "glare",
+  "batch": "T899199",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 674,
+  "readExpiry": "03/2027",
+  "code": "EH65922",
+  "possible": [],
+  "file": "holdout/045.jpg",
+  "kind": "glare",
+  "batch": "EH65922",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 926,
+  "readExpiry": "09/2025",
+  "code": "L638518",
+  "possible": [],
+  "file": "holdout/046.jpg",
+  "kind": "glare",
+  "batch": "L698518",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 818,
+  "readExpiry": "07/2029",
+  "code": "NBA392559",
+  "possible": [],
+  "file": "holdout/047.jpg",
+  "kind": "glare",
+  "batch": "NBA392559",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 770,
+  "readExpiry": "12/2026",
+  "code": "NF648683",
+  "possible": [],
+  "file": "holdout/048.jpg",
+  "kind": "glare",
+  "batch": "NF648683",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 806,
+  "readExpiry": "01/2028",
+  "code": "J503550",
+  "possible": [],
+  "file": "holdout/049.jpg",
+  "kind": "glare",
+  "batch": "J503550",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 765,
+  "readExpiry": "12/2026",
+  "code": "G739299",
+  "possible": [],
+  "file": "holdout/050.jpg",
+  "kind": "glare",
+  "batch": "G739299",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 886,
+  "readExpiry": "12/2026",
+  "code": "TT403464",
+  "possible": [],
+  "file": "holdout/051.jpg",
+  "kind": "glare",
+  "batch": "TT403464",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 794,
+  "readExpiry": "09/2026",
+  "code": "VKF809678",
+  "possible": [],
+  "file": "holdout/052.jpg",
+  "kind": "glare",
+  "batch": "VKF809678",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 740,
+  "readExpiry": "12/2026",
+  "code": "BC963",
+  "possible": [],
+  "file": "holdout/053.jpg",
+  "kind": "glare",
+  "batch": "BC963699",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 601,
+  "readExpiry": "03/2027",
+  "code": "HU227211",
+  "possible": [],
+  "file": "holdout/054.jpg",
+  "kind": "glare",
+  "batch": "HU227211",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 678,
+  "readExpiry": "03/2027",
+  "code": "EA324658",
+  "possible": [],
+  "file": "holdout/055.jpg",
+  "kind": "glare",
+  "batch": "EA324658",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 606,
+  "readExpiry": "09/2025",
+  "code": "KWP298212",
+  "possible": [],
+  "file": "holdout/056.jpg",
+  "kind": "glare",
+  "batch": "KWP298212",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 689,
+  "readExpiry": "07/2029",
+  "code": "M227514",
+  "possible": [],
+  "file": "holdout/057.jpg",
+  "kind": "glare",
+  "batch": "M227514",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 465,
+  "readExpiry": "12/2026",
+  "code": "UN998629",
+  "possible": [],
+  "file": "holdout/058.jpg",
+  "kind": "glare",
+  "batch": "UN999629",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 532,
+  "readExpiry": "01/2028",
+  "code": "DS67272",
+  "possible": [],
+  "file": "holdout/059.jpg",
+  "kind": "glare",
+  "batch": "DS67272",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "MATCH",
+  "ms": 363,
+  "readExpiry": "05/2026",
+  "code": "T-240267",
+  "possible": [
+   "T240267"
+  ],
+  "file": "holdout/060.jpg",
+  "kind": "blur",
+  "batch": "T-240267",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 194,
+  "readExpiry": "12/2027",
+  "code": "1-3098",
+  "possible": [
+   "13098"
+  ],
+  "file": "holdout/061.jpg",
+  "kind": "blur",
+  "batch": "1-3098",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 239,
+  "readExpiry": "03/2026",
+  "code": "AOX-2402",
+  "possible": [
+   "AOX2402"
+  ],
+  "file": "holdout/062.jpg",
+  "kind": "blur",
+  "batch": "AOX-2402",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 221,
+  "readExpiry": "12/2025",
+  "code": "AYC-2407",
+  "possible": [
+   "AYC2407"
+  ],
+  "file": "holdout/063.jpg",
+  "kind": "blur",
+  "batch": "AYC-2407",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 317,
+  "readExpiry": "01/2026",
+  "code": "JIN24-041",
+  "possible": [
+   "JIN24041"
+  ],
+  "file": "holdout/064.jpg",
+  "kind": "blur",
+  "batch": "JIN24-041",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 193,
+  "readExpiry": "01/2026",
+  "code": "S4H046",
+  "possible": [
+   "S4H046"
+  ],
+  "file": "holdout/065.jpg",
+  "kind": "blur",
+  "batch": "S4H046",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 193,
+  "readExpiry": "06/2025",
+  "code": "DP2143",
+  "possible": [
+   "DP2143"
+  ],
+  "file": "holdout/066.jpg",
+  "kind": "blur",
+  "batch": "DP2143",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 243,
+  "readExpiry": "04/2026",
+  "code": "AL-92",
+  "possible": [
+   "AL92"
+  ],
+  "file": "holdout/067.jpg",
+  "kind": "blur",
+  "batch": "AL-92",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 207,
+  "readExpiry": "07/2026",
+  "code": "P25L262",
+  "possible": [
+   "P25L262"
+  ],
+  "file": "holdout/068.jpg",
+  "kind": "blur",
+  "batch": "P25L262",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 271,
+  "readExpiry": "10/2026",
+  "code": "S3BX05",
+  "possible": [
+   "S3BX05"
+  ],
+  "file": "holdout/069.jpg",
+  "kind": "blur",
+  "batch": "S3BX05",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 474,
+  "readExpiry": "05/2026",
+  "code": "T7-240266",
+  "possible": [],
+  "file": "holdout/070.jpg",
+  "kind": "blur",
+  "batch": "T-240266",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 482,
+  "readExpiry": "12/2027",
+  "code": "EWG594582",
+  "possible": [],
+  "file": "holdout/071.jpg",
+  "kind": "blur",
+  "batch": "EWG594582",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 707,
+  "readExpiry": "03/2026",
+  "code": "WK938072",
+  "possible": [],
+  "file": "holdout/072.jpg",
+  "kind": "blur",
+  "batch": "WK938072",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 481,
+  "readExpiry": "12/2025",
+  "code": "UJ20907",
+  "possible": [],
+  "file": "holdout/073.jpg",
+  "kind": "blur",
+  "batch": "UJ20907",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 555,
+  "readExpiry": "01/2026",
+  "code": "VEC45924",
+  "possible": [],
+  "file": "holdout/074.jpg",
+  "kind": "blur",
+  "batch": "VEC45924",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 501,
+  "readExpiry": "01/2026",
+  "code": "H322056",
+  "possible": [],
+  "file": "holdout/075.jpg",
+  "kind": "blur",
+  "batch": "H322056",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 691,
+  "readExpiry": "06/2025",
+  "code": "LM759545S",
+  "possible": [],
+  "file": "holdout/076.jpg",
+  "kind": "blur",
+  "batch": "LM759545",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 658,
+  "readExpiry": "04/2026",
+  "code": "UM211716",
+  "possible": [],
+  "file": "holdout/077.jpg",
+  "kind": "blur",
+  "batch": "UM211716",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 700,
+  "readExpiry": "07/2026",
+  "code": "WSS871111",
+  "possible": [],
+  "file": "holdout/078.jpg",
+  "kind": "blur",
+  "batch": "WSS871111",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 565,
+  "readExpiry": "10/2026",
+  "code": "TL273108",
+  "possible": [],
+  "file": "holdout/079.jpg",
+  "kind": "blur",
+  "batch": "TL273108",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 439,
+  "readExpiry": "05/2026",
+  "code": "P692737",
+  "possible": [],
+  "file": "holdout/080.jpg",
+  "kind": "blur",
+  "batch": "P692737",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 502,
+  "readExpiry": "12/2027",
+  "code": "CJR379735",
+  "possible": [],
+  "file": "holdout/081.jpg",
+  "kind": "blur",
+  "batch": "CJR379735",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 603,
+  "readExpiry": "03/2026",
+  "code": "AB813061",
+  "possible": [],
+  "file": "holdout/082.jpg",
+  "kind": "blur",
+  "batch": "AB813061",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 558,
+  "readExpiry": "12/2023",
+  "code": "G482940",
+  "possible": [],
+  "file": "holdout/083.jpg",
+  "kind": "blur",
+  "batch": "G482940",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 560,
+  "readExpiry": "01/2026",
+  "code": "BT47891",
+  "possible": [],
+  "file": "holdout/084.jpg",
+  "kind": "blur",
+  "batch": "BT47891",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 599,
+  "readExpiry": "01/2026",
+  "code": "MM337745",
+  "possible": [],
+  "file": "holdout/085.jpg",
+  "kind": "blur",
+  "batch": "MM337745",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 615,
+  "readExpiry": "06/2025",
+  "code": "W103631",
+  "possible": [],
+  "file": "holdout/086.jpg",
+  "kind": "blur",
+  "batch": "W103631",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 602,
+  "readExpiry": "04/2026",
+  "code": "LK85305",
+  "possible": [],
+  "file": "holdout/087.jpg",
+  "kind": "blur",
+  "batch": "LK85305",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 508,
+  "readExpiry": "07/2026",
+  "code": "NF605039",
+  "possible": [],
+  "file": "holdout/088.jpg",
+  "kind": "blur",
+  "batch": "NF605039",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 565,
+  "readExpiry": "10/2026",
+  "code": "K703312",
+  "possible": [],
+  "file": "holdout/089.jpg",
+  "kind": "blur",
+  "batch": "K703312",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "MATCH",
+  "ms": 522,
+  "readExpiry": "01/2027",
+  "code": "G25B016",
+  "possible": [
+   "G25B016"
+  ],
+  "file": "holdout/090.jpg",
+  "kind": "dots",
+  "batch": "G25B016",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 590,
+  "readExpiry": "",
+  "code": "MD23H23",
+  "possible": [
+   "MD23H23"
+  ],
+  "file": "holdout/091.jpg",
+  "kind": "dots",
+  "batch": "MD23H23",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 828,
+  "readExpiry": "",
+  "code": "SC42/048M/24",
+  "possible": [
+   "SC42048M24"
+  ],
+  "file": "holdout/092.jpg",
+  "kind": "dots",
+  "batch": "SC42/048M/24",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 560,
+  "readExpiry": "",
+  "code": "TEW-14808",
+  "possible": [],
+  "file": "holdout/093.jpg",
+  "kind": "dots",
+  "batch": "IEW-1480B",
+  "listed": true,
+  "correct": false
+ },
+ {
+  "v": "MATCH",
+  "ms": 559,
+  "readExpiry": "01/2027",
+  "code": "P25L269",
+  "possible": [
+   "P25L269"
+  ],
+  "file": "holdout/094.jpg",
+  "kind": "dots",
+  "batch": "P25L269",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "CHECK AGAIN",
+  "ms": 959,
+  "readExpiry": "",
+  "code": "",
+  "possible": [],
+  "file": "holdout/095.jpg",
+  "kind": "dots",
+  "batch": "T-2672",
+  "listed": true,
+  "correct": false
+ },
+ {
+  "v": "MATCH",
+  "ms": 656,
+  "readExpiry": "08/2025",
+  "code": "CG23-0372F",
+  "possible": [
+   "CG230372F"
+  ],
+  "file": "holdout/096.jpg",
+  "kind": "dots",
+  "batch": "CG23-0372F",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "CHECK AGAIN",
+  "ms": 17493,
+  "readExpiry": "",
+  "code": "",
+  "possible": [],
+  "file": "holdout/097.jpg",
+  "kind": "dots",
+  "batch": "VHI034047",
+  "listed": true,
+  "correct": false
+ },
+ {
+  "v": "CHECK AGAIN",
+  "ms": 53476,
+  "readExpiry": "",
+  "code": "",
+  "possible": [],
+  "file": "holdout/098.jpg",
+  "kind": "dots",
+  "batch": "P24L189",
+  "listed": true,
+  "correct": false
+ },
+ {
+  "v": "CHECK AGAIN",
+  "ms": 50390,
+  "readExpiry": "",
+  "code": "",
+  "possible": [],
+  "file": "holdout/099.jpg",
+  "kind": "dots",
+  "batch": "MD23H12",
+  "listed": true,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 515,
+  "readExpiry": "",
+  "code": "G25B617",
+  "possible": [],
+  "file": "holdout/100.jpg",
+  "kind": "dots",
+  "batch": "G25B017",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 430,
+  "readExpiry": "07/2025",
+  "code": "FNJ151331",
+  "possible": [],
+  "file": "holdout/101.jpg",
+  "kind": "dots",
+  "batch": "FNJ151331",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 393,
+  "readExpiry": "",
+  "code": "DJ/73314",
+  "possible": [],
+  "file": "holdout/102.jpg",
+  "kind": "dots",
+  "batch": "DJ773314",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "CHECK AGAIN",
+  "ms": 10780,
+  "readExpiry": "",
+  "code": "",
+  "possible": [],
+  "file": "holdout/103.jpg",
+  "kind": "dots",
+  "batch": "HF692695",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 921,
+  "readExpiry": "01/2027",
+  "code": "TTR855332",
+  "possible": [],
+  "file": "holdout/104.jpg",
+  "kind": "dots",
+  "batch": "TTR855332",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "CHECK AGAIN",
+  "ms": 15759,
+  "readExpiry": "",
+  "code": "",
+  "possible": [],
+  "file": "holdout/105.jpg",
+  "kind": "dots",
+  "batch": "V111829",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "CHECK AGAIN",
+  "ms": 866,
+  "readExpiry": "",
+  "code": "",
+  "possible": [],
+  "file": "holdout/106.jpg",
+  "kind": "dots",
+  "batch": "VFC467737",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 571,
+  "readExpiry": "",
+  "code": "179883",
+  "possible": [],
+  "file": "holdout/107.jpg",
+  "kind": "dots",
+  "batch": "J79883",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 417,
+  "readExpiry": "",
+  "code": "JB4326/0",
+  "possible": [],
+  "file": "holdout/108.jpg",
+  "kind": "dots",
+  "batch": "JB432670",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 552,
+  "readExpiry": "07/2025",
+  "code": "AKH474436",
+  "possible": [],
+  "file": "holdout/109.jpg",
+  "kind": "dots",
+  "batch": "AKH474436",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 465,
+  "readExpiry": "",
+  "code": "UEF288983",
+  "possible": [],
+  "file": "holdout/110.jpg",
+  "kind": "dots",
+  "batch": "UEF289993",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 434,
+  "readExpiry": "",
+  "code": "R91508",
+  "possible": [],
+  "file": "holdout/111.jpg",
+  "kind": "dots",
+  "batch": "R915087",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 386,
+  "readExpiry": "",
+  "code": "BK1189",
+  "possible": [],
+  "file": "holdout/112.jpg",
+  "kind": "dots",
+  "batch": "BK118966",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 410,
+  "readExpiry": "",
+  "code": "2/9086",
+  "possible": [],
+  "file": "holdout/113.jpg",
+  "kind": "dots",
+  "batch": "M279086",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 576,
+  "readExpiry": "01/2027",
+  "code": "H758223",
+  "possible": [],
+  "file": "holdout/114.jpg",
+  "kind": "dots",
+  "batch": "H758223",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 417,
+  "readExpiry": "",
+  "code": "TJ915531",
+  "possible": [],
+  "file": "holdout/115.jpg",
+  "kind": "dots",
+  "batch": "TJ915531",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "CHECK AGAIN",
+  "ms": 2013,
+  "readExpiry": "",
+  "code": "",
+  "possible": [],
+  "file": "holdout/116.jpg",
+  "kind": "dots",
+  "batch": "TMC618934",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "CHECK AGAIN",
+  "ms": 15432,
+  "readExpiry": "",
+  "code": "",
+  "possible": [],
+  "file": "holdout/117.jpg",
+  "kind": "dots",
+  "batch": "JL644193",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 438,
+  "readExpiry": "10/2026",
+  "code": "FRAS49465",
+  "possible": [],
+  "file": "holdout/118.jpg",
+  "kind": "dots",
+  "batch": "FRA949465",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "CHECK AGAIN",
+  "ms": 1993,
+  "readExpiry": "",
+  "code": "",
+  "possible": [],
+  "file": "holdout/119.jpg",
+  "kind": "dots",
+  "batch": "CC931871",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "MATCH",
+  "ms": 351,
+  "readExpiry": "09/2027",
+  "code": "SC-15114",
+  "possible": [
+   "SC15114"
+  ],
+  "file": "holdout/120.jpg",
+  "kind": "perspective",
+  "batch": "SC-15114",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 331,
+  "readExpiry": "01/2027",
+  "code": "P25L265",
+  "possible": [
+   "P25L265"
+  ],
+  "file": "holdout/121.jpg",
+  "kind": "perspective",
+  "batch": "P25L265",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 340,
+  "readExpiry": "08/2025",
+  "code": "ACP-738A",
+  "possible": [
+   "ACP738A"
+  ],
+  "file": "holdout/122.jpg",
+  "kind": "perspective",
+  "batch": "ACP-738A",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 359,
+  "readExpiry": "07/2029",
+  "code": "SB48/001M/24",
+  "possible": [
+   "SB48001M24"
+  ],
+  "file": "holdout/123.jpg",
+  "kind": "perspective",
+  "batch": "SB48/001M/24",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 390,
+  "readExpiry": "07/2029",
+  "code": "SC25/048M/24",
+  "possible": [
+   "SC25048M24"
+  ],
+  "file": "holdout/124.jpg",
+  "kind": "perspective",
+  "batch": "SC25/048M/24",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 584,
+  "readExpiry": "07/2026",
+  "code": "CLT-214A",
+  "possible": [
+   "CLT214A"
+  ],
+  "file": "holdout/125.jpg",
+  "kind": "perspective",
+  "batch": "CLT-214A",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 286,
+  "readExpiry": "07/2025",
+  "code": "1172",
+  "possible": [
+   "1172"
+  ],
+  "file": "holdout/126.jpg",
+  "kind": "perspective",
+  "batch": "1172",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 352,
+  "readExpiry": "11/2026",
+  "code": "GD24L-27H",
+  "possible": [
+   "GD24L27H"
+  ],
+  "file": "holdout/127.jpg",
+  "kind": "perspective",
+  "batch": "GD24L-27H",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 351,
+  "readExpiry": "10/2027",
+  "code": "KT-071",
+  "possible": [
+   "KT071"
+  ],
+  "file": "holdout/128.jpg",
+  "kind": "perspective",
+  "batch": "KT-071",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "MATCH",
+  "ms": 339,
+  "readExpiry": "02/2027",
+  "code": "L25Y2002",
+  "possible": [
+   "L25Y2002"
+  ],
+  "file": "holdout/129.jpg",
+  "kind": "perspective",
+  "batch": "L25Y2002",
+  "listed": true,
+  "correct": true
+ },
+ {
+  "v": "NEAR MATCH",
+  "ms": 329,
+  "readExpiry": "09/2027",
+  "code": "SC-15116",
+  "possible": [
+   "SC15114"
+  ],
+  "file": "holdout/130.jpg",
+  "kind": "perspective",
+  "batch": "SC-15116",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 373,
+  "readExpiry": "01/2027",
+  "code": "H770871",
+  "possible": [],
+  "file": "holdout/131.jpg",
+  "kind": "perspective",
+  "batch": "H770871",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 861,
+  "readExpiry": "08/2025",
+  "code": "GDH653901",
+  "possible": [],
+  "file": "holdout/132.jpg",
+  "kind": "perspective",
+  "batch": "GDH653901",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 379,
+  "readExpiry": "07/2029",
+  "code": "MP667620",
+  "possible": [],
+  "file": "holdout/133.jpg",
+  "kind": "perspective",
+  "batch": "MP667620",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 327,
+  "readExpiry": "07/2029",
+  "code": "GG767394",
+  "possible": [],
+  "file": "holdout/134.jpg",
+  "kind": "perspective",
+  "batch": "GG767394",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 349,
+  "readExpiry": "07/2026",
+  "code": "DGM694348",
+  "possible": [],
+  "file": "holdout/135.jpg",
+  "kind": "perspective",
+  "batch": "DGM694348",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 347,
+  "readExpiry": "07/2025",
+  "code": "BP532287",
+  "possible": [],
+  "file": "holdout/136.jpg",
+  "kind": "perspective",
+  "batch": "BP532287",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 381,
+  "readExpiry": "11/2026",
+  "code": "TK17436",
+  "possible": [],
+  "file": "holdout/137.jpg",
+  "kind": "perspective",
+  "batch": "TK17436",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 356,
+  "readExpiry": "10/2027",
+  "code": "H395991",
+  "possible": [],
+  "file": "holdout/138.jpg",
+  "kind": "perspective",
+  "batch": "H395991",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 1606,
+  "readExpiry": "02/2027",
+  "code": "DHP355589",
+  "possible": [],
+  "file": "holdout/139.jpg",
+  "kind": "perspective",
+  "batch": "DHP355589",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 392,
+  "readExpiry": "09/2027",
+  "code": "LJU957968",
+  "possible": [],
+  "file": "holdout/140.jpg",
+  "kind": "perspective",
+  "batch": "LJU957968",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 439,
+  "readExpiry": "01/2027",
+  "code": "VD521686",
+  "possible": [],
+  "file": "holdout/141.jpg",
+  "kind": "perspective",
+  "batch": "VD521686",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 339,
+  "readExpiry": "08/2025",
+  "code": "D944399",
+  "possible": [],
+  "file": "holdout/142.jpg",
+  "kind": "perspective",
+  "batch": "D944399",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 425,
+  "readExpiry": "07/2029",
+  "code": "WB16486",
+  "possible": [],
+  "file": "holdout/143.jpg",
+  "kind": "perspective",
+  "batch": "WB16486",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 407,
+  "readExpiry": "07/2029",
+  "code": "GUD832468",
+  "possible": [],
+  "file": "holdout/144.jpg",
+  "kind": "perspective",
+  "batch": "GUD832468",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 474,
+  "readExpiry": "07/2026",
+  "code": "CNS226755",
+  "possible": [],
+  "file": "holdout/145.jpg",
+  "kind": "perspective",
+  "batch": "CNS226755",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 377,
+  "readExpiry": "07/2025",
+  "code": "SW691381",
+  "possible": [],
+  "file": "holdout/146.jpg",
+  "kind": "perspective",
+  "batch": "SW691381",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 390,
+  "readExpiry": "11/2026",
+  "code": "B68131",
+  "possible": [],
+  "file": "holdout/147.jpg",
+  "kind": "perspective",
+  "batch": "B68131",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 424,
+  "readExpiry": "10/2027",
+  "code": "SC728062",
+  "possible": [],
+  "file": "holdout/148.jpg",
+  "kind": "perspective",
+  "batch": "SC728062",
+  "listed": false,
+  "correct": false
+ },
+ {
+  "v": "NOT LISTED",
+  "ms": 349,
+  "readExpiry": "02/2027",
+  "code": "CLH722988",
+  "possible": [],
+  "file": "holdout/149.jpg",
+  "kind": "perspective",
+  "batch": "CLH722988",
+  "listed": false,
+  "correct": false
+ }
+]

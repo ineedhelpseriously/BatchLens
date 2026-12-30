@@ -10,6 +10,7 @@ function sample(batch){
 let monitor
 let stream,elapsed=0,requestId=0
 function camera(){
+ if(run)return head('Scan medicine')+`<div class="capture"><video id="video" playsinline muted autoplay></video><div class="frame" id="guide">Opening camera…</div></div><p>Frame the batch and expiry. Hold steady for three frames.</p>${btn('snap','Capture','camera','primary')}${btn('open','Restart camera','refresh-cw')}`
  return head('Scan medicine')+`<div class="capture"><video id="video" playsinline muted autoplay></video><div class="frame" id="guide">Opening camera…</div></div>
  <b>${t(12)}</b><small>Use even light. Frame BATCH and EXP or a GS1 QR code.</small>
  <input type="file" id="gallery" accept="image/*" hidden><div class="row">${btn('gallery','Gallery','image')}${btn('snap','Capture','camera','primary')}${btn('torch','','flashlight','round')}</div>${btn('open','Restart camera','refresh-cw')}${btn('manual','Enter batch manually','keyboard','outline')}${btn('strip','Scan demo blister photo','image','outline')}<small>Illustrative pack only. Confirm every character against the image.</small>${btn('code:0','Try H2 QR','qr-code')}${btn('code:1','Try GS1 QR','qr-code')}${btn('sample:0','Try a sample label','scan-text')}`
@@ -30,7 +31,7 @@ async function torch(){
 }
 function snap(){
  const v=$('video');if(!v.videoWidth)return show('Choose a photo or allow camera access')
- return burst(v)
+ fieldCapture();return burst(v)
 }
 // Estimate local paper brightness so reflections do not erase faint ink.
 function inkMask(canvas){
@@ -120,7 +121,7 @@ async function capture(src){
  finally{busy=false}
 }
 function demo(){
- return head('Five sample scans')+card(`<p>Five synthetic labels · live local OCR. Demo checks appear in your history.</p><img id="example" class="photo" alt="Sample batch label" src="${sample(samples[0])}"><a href="cards.html" target="_blank" rel="noopener">Open printable scan cards ↗</a><div id="times" class="stack"></div>${btn('run','Run again','refresh-cw','outline')}${btn('history','View scan history','history')}`)
+ return head('Five sample scans')+card(`<p>Five synthetic labels · live local OCR. Demo checks appear in your history.</p><img id="example" class="photo" alt="Sample batch label" src="${sample(samples[0])}"><a href="cards.html" target="_blank" rel="noopener">Open printable scan cards ↗</a><div id="times" class="stack"></div>${btn('field','Five-pack camera trial','camera','primary')}${btn('run','Run again','refresh-cw','outline')}${btn('history','View scan history','history')}`)
 }
 async function runFive(){
  busy=true;$('times').innerHTML='';let times=[]

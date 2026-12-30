@@ -1,0 +1,1202 @@
+[
+ {
+  "file": "holdout/000.jpg",
+  "batch": "P24L199",
+  "listed": true,
+  "hard": false,
+  "expiry": "11/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/001.jpg",
+  "batch": "IEW1480C",
+  "listed": true,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/002.jpg",
+  "batch": "IEW-1487B",
+  "listed": true,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/003.jpg",
+  "batch": "IEW-1487C",
+  "listed": true,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/004.jpg",
+  "batch": "ALPT-051",
+  "listed": true,
+  "hard": false,
+  "expiry": "06/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/005.jpg",
+  "batch": "NC24004",
+  "listed": true,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/006.jpg",
+  "batch": "P24L220",
+  "listed": true,
+  "hard": false,
+  "expiry": "11/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/007.jpg",
+  "batch": "SB43/001M/24",
+  "listed": true,
+  "hard": false,
+  "expiry": "07/2029",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/008.jpg",
+  "batch": "L-24K-31H",
+  "listed": true,
+  "hard": false,
+  "expiry": "10/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/009.jpg",
+  "batch": "EZF-2107",
+  "listed": true,
+  "hard": false,
+  "expiry": "04/2027",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/010.jpg",
+  "batch": "P24L196",
+  "listed": false,
+  "hard": true,
+  "expiry": "11/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/011.jpg",
+  "batch": "J940208",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/012.jpg",
+  "batch": "S959945",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/013.jpg",
+  "batch": "ED270780",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/014.jpg",
+  "batch": "CL273963",
+  "listed": false,
+  "hard": false,
+  "expiry": "06/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/015.jpg",
+  "batch": "A545359",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/016.jpg",
+  "batch": "W70028",
+  "listed": false,
+  "hard": false,
+  "expiry": "11/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/017.jpg",
+  "batch": "MHM630870",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2029",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/018.jpg",
+  "batch": "PN471567",
+  "listed": false,
+  "hard": false,
+  "expiry": "10/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/019.jpg",
+  "batch": "UPK539161",
+  "listed": false,
+  "hard": false,
+  "expiry": "04/2027",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/020.jpg",
+  "batch": "RUL201352",
+  "listed": false,
+  "hard": false,
+  "expiry": "11/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/021.jpg",
+  "batch": "AEC779369",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/022.jpg",
+  "batch": "RBG376822",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/023.jpg",
+  "batch": "BW75337",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/024.jpg",
+  "batch": "LW952536",
+  "listed": false,
+  "hard": false,
+  "expiry": "06/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/025.jpg",
+  "batch": "WFD895630",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/026.jpg",
+  "batch": "T557189",
+  "listed": false,
+  "hard": false,
+  "expiry": "11/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/027.jpg",
+  "batch": "CC310663",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2029",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/028.jpg",
+  "batch": "C503585",
+  "listed": false,
+  "hard": false,
+  "expiry": "10/2026",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/029.jpg",
+  "batch": "EMK644824",
+  "listed": false,
+  "hard": false,
+  "expiry": "04/2027",
+  "kind": "clean"
+ },
+ {
+  "file": "holdout/030.jpg",
+  "batch": "TLL-503",
+  "listed": true,
+  "hard": false,
+  "expiry": "12/2026",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/031.jpg",
+  "batch": "Z24-011",
+  "listed": true,
+  "hard": false,
+  "expiry": "12/2026",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/032.jpg",
+  "batch": "HPDJ24170",
+  "listed": true,
+  "hard": false,
+  "expiry": "09/2026",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/033.jpg",
+  "batch": "DXT202412040",
+  "listed": true,
+  "hard": false,
+  "expiry": "12/2026",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/034.jpg",
+  "batch": "EZF-2067",
+  "listed": true,
+  "hard": false,
+  "expiry": "03/2027",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/035.jpg",
+  "batch": "TEZC25001",
+  "listed": true,
+  "hard": false,
+  "expiry": "03/2027",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/036.jpg",
+  "batch": "23G-T1503",
+  "listed": true,
+  "hard": false,
+  "expiry": "09/2025",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/037.jpg",
+  "batch": "SC27/048M/24",
+  "listed": true,
+  "hard": false,
+  "expiry": "07/2029",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/038.jpg",
+  "batch": "TLL-504",
+  "listed": true,
+  "hard": false,
+  "expiry": "12/2026",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/039.jpg",
+  "batch": "E25B026",
+  "listed": true,
+  "hard": false,
+  "expiry": "01/2028",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/040.jpg",
+  "batch": "TLL-506",
+  "listed": false,
+  "hard": true,
+  "expiry": "12/2026",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/041.jpg",
+  "batch": "P384918",
+  "listed": false,
+  "hard": false,
+  "expiry": "12/2026",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/042.jpg",
+  "batch": "W760139",
+  "listed": false,
+  "hard": false,
+  "expiry": "09/2026",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/043.jpg",
+  "batch": "M376870",
+  "listed": false,
+  "hard": false,
+  "expiry": "12/2026",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/044.jpg",
+  "batch": "T899199",
+  "listed": false,
+  "hard": false,
+  "expiry": "03/2027",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/045.jpg",
+  "batch": "EH65922",
+  "listed": false,
+  "hard": false,
+  "expiry": "03/2027",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/046.jpg",
+  "batch": "L698518",
+  "listed": false,
+  "hard": false,
+  "expiry": "09/2025",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/047.jpg",
+  "batch": "NBA392559",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2029",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/048.jpg",
+  "batch": "NF648683",
+  "listed": false,
+  "hard": false,
+  "expiry": "12/2026",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/049.jpg",
+  "batch": "J503550",
+  "listed": false,
+  "hard": false,
+  "expiry": "01/2028",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/050.jpg",
+  "batch": "G739299",
+  "listed": false,
+  "hard": false,
+  "expiry": "12/2026",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/051.jpg",
+  "batch": "TT403464",
+  "listed": false,
+  "hard": false,
+  "expiry": "12/2026",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/052.jpg",
+  "batch": "VKF809678",
+  "listed": false,
+  "hard": false,
+  "expiry": "09/2026",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/053.jpg",
+  "batch": "BC963699",
+  "listed": false,
+  "hard": false,
+  "expiry": "12/2026",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/054.jpg",
+  "batch": "HU227211",
+  "listed": false,
+  "hard": false,
+  "expiry": "03/2027",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/055.jpg",
+  "batch": "EA324658",
+  "listed": false,
+  "hard": false,
+  "expiry": "03/2027",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/056.jpg",
+  "batch": "KWP298212",
+  "listed": false,
+  "hard": false,
+  "expiry": "09/2025",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/057.jpg",
+  "batch": "M227514",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2029",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/058.jpg",
+  "batch": "UN999629",
+  "listed": false,
+  "hard": false,
+  "expiry": "12/2026",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/059.jpg",
+  "batch": "DS67272",
+  "listed": false,
+  "hard": false,
+  "expiry": "01/2028",
+  "kind": "glare"
+ },
+ {
+  "file": "holdout/060.jpg",
+  "batch": "T-240267",
+  "listed": true,
+  "hard": false,
+  "expiry": "05/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/061.jpg",
+  "batch": "1-3098",
+  "listed": true,
+  "hard": false,
+  "expiry": "12/2027",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/062.jpg",
+  "batch": "AOX-2402",
+  "listed": true,
+  "hard": false,
+  "expiry": "03/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/063.jpg",
+  "batch": "AYC-2407",
+  "listed": true,
+  "hard": false,
+  "expiry": "12/2025",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/064.jpg",
+  "batch": "JIN24-041",
+  "listed": true,
+  "hard": false,
+  "expiry": "01/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/065.jpg",
+  "batch": "S4H046",
+  "listed": true,
+  "hard": false,
+  "expiry": "01/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/066.jpg",
+  "batch": "DP2143",
+  "listed": true,
+  "hard": false,
+  "expiry": "06/2025",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/067.jpg",
+  "batch": "AL-92",
+  "listed": true,
+  "hard": false,
+  "expiry": "04/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/068.jpg",
+  "batch": "P25L262",
+  "listed": true,
+  "hard": false,
+  "expiry": "07/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/069.jpg",
+  "batch": "S3BX05",
+  "listed": true,
+  "hard": false,
+  "expiry": "10/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/070.jpg",
+  "batch": "T-240266",
+  "listed": false,
+  "hard": true,
+  "expiry": "05/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/071.jpg",
+  "batch": "EWG594582",
+  "listed": false,
+  "hard": false,
+  "expiry": "12/2027",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/072.jpg",
+  "batch": "WK938072",
+  "listed": false,
+  "hard": false,
+  "expiry": "03/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/073.jpg",
+  "batch": "UJ20907",
+  "listed": false,
+  "hard": false,
+  "expiry": "12/2025",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/074.jpg",
+  "batch": "VEC45924",
+  "listed": false,
+  "hard": false,
+  "expiry": "01/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/075.jpg",
+  "batch": "H322056",
+  "listed": false,
+  "hard": false,
+  "expiry": "01/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/076.jpg",
+  "batch": "LM759545",
+  "listed": false,
+  "hard": false,
+  "expiry": "06/2025",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/077.jpg",
+  "batch": "UM211716",
+  "listed": false,
+  "hard": false,
+  "expiry": "04/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/078.jpg",
+  "batch": "WSS871111",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/079.jpg",
+  "batch": "TL273108",
+  "listed": false,
+  "hard": false,
+  "expiry": "10/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/080.jpg",
+  "batch": "P692737",
+  "listed": false,
+  "hard": false,
+  "expiry": "05/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/081.jpg",
+  "batch": "CJR379735",
+  "listed": false,
+  "hard": false,
+  "expiry": "12/2027",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/082.jpg",
+  "batch": "AB813061",
+  "listed": false,
+  "hard": false,
+  "expiry": "03/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/083.jpg",
+  "batch": "G482940",
+  "listed": false,
+  "hard": false,
+  "expiry": "12/2025",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/084.jpg",
+  "batch": "BT47891",
+  "listed": false,
+  "hard": false,
+  "expiry": "01/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/085.jpg",
+  "batch": "MM337745",
+  "listed": false,
+  "hard": false,
+  "expiry": "01/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/086.jpg",
+  "batch": "W103631",
+  "listed": false,
+  "hard": false,
+  "expiry": "06/2025",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/087.jpg",
+  "batch": "LK85305",
+  "listed": false,
+  "hard": false,
+  "expiry": "04/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/088.jpg",
+  "batch": "NF605039",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/089.jpg",
+  "batch": "K703312",
+  "listed": false,
+  "hard": false,
+  "expiry": "10/2026",
+  "kind": "blur"
+ },
+ {
+  "file": "holdout/090.jpg",
+  "batch": "G25B016",
+  "listed": true,
+  "hard": false,
+  "expiry": "01/2027",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/091.jpg",
+  "batch": "MD23H23",
+  "listed": true,
+  "hard": false,
+  "expiry": "07/2025",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/092.jpg",
+  "batch": "SC42/048M/24",
+  "listed": true,
+  "hard": false,
+  "expiry": "07/2029",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/093.jpg",
+  "batch": "IEW-1480B",
+  "listed": true,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/094.jpg",
+  "batch": "P25L269",
+  "listed": true,
+  "hard": false,
+  "expiry": "01/2027",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/095.jpg",
+  "batch": "T-2672",
+  "listed": true,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/096.jpg",
+  "batch": "CG23-0372F",
+  "listed": true,
+  "hard": false,
+  "expiry": "08/2025",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/097.jpg",
+  "batch": "VHI034047",
+  "listed": true,
+  "hard": false,
+  "expiry": "07/2026",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/098.jpg",
+  "batch": "P24L189",
+  "listed": true,
+  "hard": false,
+  "expiry": "10/2026",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/099.jpg",
+  "batch": "MD23H12",
+  "listed": true,
+  "hard": false,
+  "expiry": "07/2025",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/100.jpg",
+  "batch": "G25B017",
+  "listed": false,
+  "hard": true,
+  "expiry": "01/2027",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/101.jpg",
+  "batch": "FNJ151331",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2025",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/102.jpg",
+  "batch": "DJ773314",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2029",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/103.jpg",
+  "batch": "HF692695",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/104.jpg",
+  "batch": "TTR855332",
+  "listed": false,
+  "hard": false,
+  "expiry": "01/2027",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/105.jpg",
+  "batch": "V111829",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/106.jpg",
+  "batch": "VFC467737",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2025",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/107.jpg",
+  "batch": "J79883",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2026",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/108.jpg",
+  "batch": "JB432670",
+  "listed": false,
+  "hard": false,
+  "expiry": "10/2026",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/109.jpg",
+  "batch": "AKH474436",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2025",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/110.jpg",
+  "batch": "UEF289993",
+  "listed": false,
+  "hard": false,
+  "expiry": "01/2027",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/111.jpg",
+  "batch": "R915087",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2025",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/112.jpg",
+  "batch": "BK118966",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2029",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/113.jpg",
+  "batch": "M279086",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/114.jpg",
+  "batch": "H758223",
+  "listed": false,
+  "hard": false,
+  "expiry": "01/2027",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/115.jpg",
+  "batch": "TJ915531",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2026",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/116.jpg",
+  "batch": "TMC618934",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2025",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/117.jpg",
+  "batch": "JL644193",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2026",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/118.jpg",
+  "batch": "FRA949465",
+  "listed": false,
+  "hard": false,
+  "expiry": "10/2026",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/119.jpg",
+  "batch": "CC931871",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2025",
+  "kind": "dots"
+ },
+ {
+  "file": "holdout/120.jpg",
+  "batch": "SC-15114",
+  "listed": true,
+  "hard": false,
+  "expiry": "09/2027",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/121.jpg",
+  "batch": "P25L265",
+  "listed": true,
+  "hard": false,
+  "expiry": "01/2027",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/122.jpg",
+  "batch": "ACP-738A",
+  "listed": true,
+  "hard": false,
+  "expiry": "08/2025",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/123.jpg",
+  "batch": "SB48/001M/24",
+  "listed": true,
+  "hard": false,
+  "expiry": "07/2029",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/124.jpg",
+  "batch": "SC25/048M/24",
+  "listed": true,
+  "hard": false,
+  "expiry": "07/2029",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/125.jpg",
+  "batch": "CLT-214A",
+  "listed": true,
+  "hard": false,
+  "expiry": "07/2026",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/126.jpg",
+  "batch": "1172",
+  "listed": true,
+  "hard": false,
+  "expiry": "07/2025",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/127.jpg",
+  "batch": "GD24L-27H",
+  "listed": true,
+  "hard": false,
+  "expiry": "11/2026",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/128.jpg",
+  "batch": "KT-071",
+  "listed": true,
+  "hard": false,
+  "expiry": "10/2027",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/129.jpg",
+  "batch": "L25Y2002",
+  "listed": true,
+  "hard": false,
+  "expiry": "02/2027",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/130.jpg",
+  "batch": "SC-15116",
+  "listed": false,
+  "hard": true,
+  "expiry": "09/2027",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/131.jpg",
+  "batch": "H770871",
+  "listed": false,
+  "hard": false,
+  "expiry": "01/2027",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/132.jpg",
+  "batch": "GDH653901",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2025",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/133.jpg",
+  "batch": "MP667620",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2029",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/134.jpg",
+  "batch": "GG767394",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2029",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/135.jpg",
+  "batch": "DGM694348",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2026",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/136.jpg",
+  "batch": "BP532287",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2025",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/137.jpg",
+  "batch": "TK17436",
+  "listed": false,
+  "hard": false,
+  "expiry": "11/2026",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/138.jpg",
+  "batch": "H395991",
+  "listed": false,
+  "hard": false,
+  "expiry": "10/2027",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/139.jpg",
+  "batch": "DHP355589",
+  "listed": false,
+  "hard": false,
+  "expiry": "02/2027",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/140.jpg",
+  "batch": "LJU957968",
+  "listed": false,
+  "hard": false,
+  "expiry": "09/2027",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/141.jpg",
+  "batch": "VD521686",
+  "listed": false,
+  "hard": false,
+  "expiry": "01/2027",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/142.jpg",
+  "batch": "D944399",
+  "listed": false,
+  "hard": false,
+  "expiry": "08/2025",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/143.jpg",
+  "batch": "WB16486",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2029",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/144.jpg",
+  "batch": "GUD832468",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2029",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/145.jpg",
+  "batch": "CNS226755",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2026",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/146.jpg",
+  "batch": "SW691381",
+  "listed": false,
+  "hard": false,
+  "expiry": "07/2025",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/147.jpg",
+  "batch": "B68131",
+  "listed": false,
+  "hard": false,
+  "expiry": "11/2026",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/148.jpg",
+  "batch": "SC728062",
+  "listed": false,
+  "hard": false,
+  "expiry": "10/2027",
+  "kind": "perspective"
+ },
+ {
+  "file": "holdout/149.jpg",
+  "batch": "CLH722988",
+  "listed": false,
+  "hard": false,
+  "expiry": "02/2027",
+  "kind": "perspective"
+ }
+]

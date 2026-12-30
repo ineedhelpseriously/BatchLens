@@ -145,19 +145,83 @@ Clinic|केंद्र|केंद्र
 Today|आज|आज
 stock reminders|साठा सूचना|स्टॉक सूचनाएँ
 (optional)|(ऐच्छिक)|(वैकल्पिक)
+Five-pack camera trial|पाच पॅकची कॅमेरा चाचणी|पाँच पैक का कैमरा परीक्षण
+Begin camera trial|कॅमेरा चाचणी सुरू करा|कैमरा परीक्षण शुरू करें
+Camera trial|कॅमेरा चाचणी|कैमरा परीक्षण
+Scan two listed and three unlisted packs. Start each timer at capture and stop it on confirmation. Retries count. Use only the camera during this run.|यादीतील दोन व बाहेरील तीन पॅक स्कॅन करा. फोटो ते पुष्टी हा वेळ पुन्हा केलेल्या प्रयत्नांसह मोजला जातो. फक्त कॅमेरा वापरा.|सूची के दो और बाहर के तीन पैक स्कैन करें। फ़ोटो से पुष्टि तक समय में दोबारा किए प्रयास भी शामिल हैं। केवल कैमरा इस्तेमाल करें।
+Includes confirmation time. Connection status is a browser hint, not proof of airplane mode.|पुष्टीचा वेळ समाविष्ट आहे. ब्राउझरची स्थिती विमान मोडचा पुरावा नाही.|पुष्टि का समय शामिल है। ब्राउज़र की स्थिति एयरप्लेन मोड का प्रमाण नहीं है।
+Frame the batch and expiry. Hold steady for three frames.|बॅच व मुदत चौकटीत ठेवा. तीन फोटो होईपर्यंत स्थिर रहा.|बैच और समाप्ति फ़्रेम में रखें। तीन तस्वीरों तक स्थिर रहें।
+Open printable scan cards ↗|छपाईसाठी कार्डे उघडा ↗|प्रिंट करने के लिए कार्ड खोलें ↗
+Next pack|पुढील पॅक|अगला पैक
+Exit trial|चाचणी थांबवा|परीक्षण बंद करें
+Count as unresolved|अनिश्चित म्हणून मोजा|अनिर्णीत गिनें
+See trial results|चाचणी निकाल पाहा|परीक्षण नतीजे देखें
+Run again|पुन्हा चालवा|फिर चलाएँ
+Try H2 QR|H2 QR वापरा|H2 QR आज़माएँ
+Try GS1 QR|GS1 QR वापरा|GS1 QR आज़माएँ
+Apply July 2024|जुलै २०२४ लागू करा|जुलाई २०२४ लागू करें
+Restore full ledger|पूर्ण यादी परत आणा|पूरी सूची बहाल करें
+Correct or clear the invalid expiry|चुकीची मुदत दुरुस्त करा किंवा काढा|गलत समाप्ति तारीख सुधारें या हटाएँ
+Enter pharmacist review notes first|आधी फार्मासिस्टची नोंद लिहा|पहले फार्मासिस्ट की टिप्पणी दर्ज करें
+Stock updated|साठा अद्यतनित|स्टॉक अपडेट हुआ
+Already saved|आधीच जतन केले|पहले से सहेजा गया
+Saved to clinic stock|केंद्राच्या साठ्यात जतन केले|केंद्र के स्टॉक में सहेजा गया
+Report copied|अहवाल कॉपी केला|रिपोर्ट कॉपी हो गई
+Profile saved|प्रोफाइल जतन केले|प्रोफ़ाइल सहेजी गई
+Speech unavailable|आवाज उपलब्ध नाही|आवाज़ उपलब्ध नहीं
+Check installed speech voices|उपकरणावरील आवाज तपासा|इंस्टॉल की गई आवाज़ें जाँचें
+Update unavailable. Using local records.|अद्यतन उपलब्ध नाही. स्थानिक नोंदी वापरत आहोत.|अपडेट उपलब्ध नहीं। स्थानीय रिकॉर्ड इस्तेमाल हो रहे हैं।
+Reading labels…|लेबले वाचत आहे…|लेबल पढ़ रहे हैं…
+Readings differ. Verify the batch and expiry on the pack.|वाचन वेगळे आहे. पॅकवरील बॅच आणि मुदत तपासा.|रीडिंग अलग हैं। पैक पर बैच और समाप्ति जाँचें।
+Readings differ. Retake the photo in even light.|वाचन वेगळे आहे. समान प्रकाशात पुन्हा फोटो घ्या.|रीडिंग अलग हैं। समान रोशनी में फिर फ़ोटो लें।
+Illustration only. The printed product differs from the historical batch record.|हे उदाहरण आहे. छापलेले औषध नोंदीपेक्षा वेगळे आहे.|यह उदाहरण है। छपी दवा पुराने रिकॉर्ड से अलग है।
+Illustrative pack only. Confirm every character against the image.|नमुना पॅक. प्रतिमेतील प्रत्येक अक्षर तपासा.|नमूना पैक। तस्वीर से हर अक्षर मिलाएँ।
+Five synthetic labels · live local OCR. Demo checks appear in your history.|पाच कृत्रिम लेबले · स्थानिक OCR. तपासणी इतिहासात दिसेल.|पाँच कृत्रिम लेबल · स्थानीय OCR। जाँच इतिहास में दिखेगी।
+Tilt the foil away from direct light.|थेट प्रकाश टाळण्यासाठी पट्टी वाकवा.|सीधी रोशनी से स्ट्रिप को दूर झुकाएँ।
+Fill the frame with the printed batch line.|बॅचची ओळ पूर्ण चौकटीत घ्या.|बैच की पंक्ति पूरे फ़्रेम में लें।
+Outer boxes often have sharper print contrast.|खोक्यावरील छपाई अधिक स्पष्ट असू शकते.|बाहरी डिब्बे पर छपाई अधिक साफ़ हो सकती है।
+Use the original carton or ask a pharmacist.|मूळ खोका वापरा किंवा फार्मासिस्टला विचारा.|मूल डिब्बा लें या फार्मासिस्ट से पूछें।
+Label details conflict. Check the expiry, product and maker.|माहिती जुळत नाही. मुदत, औषध आणि उत्पादक तपासा.|विवरण अलग हैं। समाप्ति, दवा और निर्माता जाँचें।
+Receipt and pharmacist review are recorded separately. Demo entries are stored on this device.|प्राप्ती आणि तपासणी स्वतंत्रपणे नोंदली जाते. नोंदी या उपकरणावर राहतात.|प्राप्ति और समीक्षा अलग दर्ज होती हैं। रिकॉर्ड इसी डिवाइस पर रहते हैं।
+Replay from June, save JDJS403, then apply July. Saved stock is rechecked for all three simulated sites.|जूनपासून सुरू करा, JDJS403 जतन करा आणि जुलै लागू करा. तिन्ही केंद्रांचा साठा पुन्हा तपासला जाईल.|जून से शुरू करें, JDJS403 सहेजें और जुलाई लागू करें। तीनों केंद्रों का स्टॉक फिर जाँचा जाएगा।
+Images are processed locally and discarded when replaced or closed. Checks and notes stay in this browser. Avoid patient information.|चित्रे स्थानिक पातळीवर वाचली जातात. तपासण्या व नोंदी याच ब्राउझरमध्ये राहतात. रुग्णाची माहिती लिहू नका.|तस्वीरें स्थानीय रूप से पढ़ी जाती हैं। जाँच और टिप्पणियाँ इसी ब्राउज़र में रहती हैं। मरीज़ की जानकारी न लिखें।
+Scan a medicine package|औषधाचे पॅक स्कॅन करा|दवा का पैक स्कैन करें
+Capture the batch and expiry, then verify the text before checking.|बॅच व मुदत वाचा आणि मजकूर तपासा.|बैच और समाप्ति पढ़कर विवरण की पुष्टि करें।
+Set up your profile|प्रोफाइल तयार करा|प्रोफ़ाइल बनाएँ
+Offline alerts|ऑफलाइन सूचना|ऑफ़लाइन अलर्ट
+Check character|अक्षर तपासा|अक्षर जाँचें
+New ledger hit|नवीन यादीत जुळले|नई सूची में मिलान
+Review needed|तपासणी आवश्यक|समीक्षा आवश्यक
+review pending|तपासणी प्रलंबित|समीक्षा लंबित
+Expires within 30 days|३० दिवसांत मुदत संपते|३० दिनों में समाप्त
+pending review|प्रलंबित तपासणी|लंबित समीक्षा
+open|प्रलंबित|लंबित
+month end|महिनाअखेर|माह का अंत
+records|नोंदी|रिकॉर्ड
+frames agree|फोटो जुळले|तस्वीरें मेल खाती हैं
+unresolved|अनिश्चित|अनिर्णीत
+Median|मध्यक|माध्यिका
+Verified|सत्यापित|सत्यापित
+Offline PDF|ऑफलाइन PDF|ऑफ़लाइन PDF
+Flashlight unavailable on this device|फ्लॅश उपलब्ध नाही|फ्लैश उपलब्ध नहीं
+Choose a photo or allow camera access|फोटो निवडा किंवा कॅमेरा परवानगी द्या|फ़ोटो चुनें या कैमरा अनुमति दें
+Could not read image|प्रतिमा वाचता आली नाही|तस्वीर नहीं पढ़ पाए
+Medicine name|औषधाचे नाव|दवा का नाम
+Name on package|पॅकवरील नाव|पैक पर नाम
+Manufacturer on label|लेबलवरील उत्पादक|लेबल पर निर्माता
 Notifications unavailable|सूचना उपलब्ध नाहीत|सूचनाएँ उपलब्ध नहीं`.split('\n').map(line=>{const a=line.split('|');return [a[0],a]}))
 function tr(s){return dictionary.get(s)?.[state.lang]||s}
 function localize(raw){
  if(!state.lang)return raw
  if(dictionary.has(raw.trim()))return raw.replace(raw.trim(),tr(raw.trim()))
- return raw.replace(/Good morning|Good afternoon|Good evening|Historical demo|Historical selection|Saved stock|Notifications|Review stock|Expiry date ahead|Expiry not read|Expires this month|Expires today|Expired|Quarantined|Pending|Reviewed|Resolved|Clinic|Today|\(optional\)/g,tr)
+ return raw.replace(/Check character|New ledger hit|Review needed|review pending|Expires within 30 days|pending review|\bopen\b|month end|records|frames agree|unresolved|Median|Verified|Offline PDF|Camera trial|Reading label…|Good morning|Good afternoon|Good evening|Historical demo|Historical selection|Saved stock|Notifications|Review stock|Expiry date ahead|Expiry not read|Expires this month|Expires today|Expired|Quarantined|Pending|Reviewed|Resolved|Clinic|Today|\(optional\)/g,tr)
 }
 function translateTree(root){
  if(!state.lang)return
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
  while(walker.nextNode()){
   const n=walker.currentNode
-  if(n.parentElement.closest('textarea,code,option,script,style,h3,a'))continue
+  if(n.parentElement.closest('textarea,code,option,script,style,h3'))continue
   const v=localize(n.data)
   if(v!==n.data)n.data=v
  }
