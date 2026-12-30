@@ -2,8 +2,7 @@
 
 <p align="center">
 <a href="https://ineedhelpseriously.github.io/BatchLens/"><img src="https://img.shields.io/badge/Open_live_demo-006B63?style=for-the-badge" alt="Open live demo"></a>
-<a href="https://ineedhelpseriously.github.io/BatchLens/BatchLens.mp4"><img src="https://img.shields.io/badge/Watch_demo_3m56s-123B54?style=for-the-badge" alt="Watch the demo"></a>
-<a href="https://ineedhelpseriously.github.io/BatchLens/brag.mp4"><img src="https://img.shields.io/badge/Trailer_20s-006B63?style=for-the-badge" alt="20-second trailer"></a>
+<a href="https://cdn.jsdelivr.net/gh/ineedhelpseriously/BatchLens@ed4b000/docs/BatchLens.mp4"><img src="https://img.shields.io/badge/Watch_demo_3m56s-123B54?style=for-the-badge" alt="Watch the demo"></a>
 </p>
 
 <p align="center"><a href="#try-it">Try it</a> · <a href="#the-recheck">Clinic replay</a> · <a href="#evidence">Results</a> · <a href="#data">Data</a> · <a href="#setup">Setup</a> · <a href="#limitations">Limits</a></p>

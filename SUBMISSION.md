@@ -10,7 +10,7 @@ A single misread zero can hide a medicine alert. BatchLens lets pharmacists and 
 https://ineedhelpseriously.github.io/BatchLens/
 
 **Demo video · 3 minutes 56 seconds · captions and original instrumental music**  
-https://ineedhelpseriously.github.io/BatchLens/BatchLens.mp4
+https://cdn.jsdelivr.net/gh/ineedhelpseriously/BatchLens@ed4b000/docs/BatchLens.mp4
 
 **Source, setup and evidence**  
 https://github.com/ineedhelpseriously/BatchLens
