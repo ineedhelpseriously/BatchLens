@@ -42,6 +42,30 @@ function decodePack(c){
  const g=q.getContext('2d');g.drawImage(c,0,0,q.width,q.height)
  try{
   const code=jsQR(g.getImageData(0,0,q.width,q.height).data,q.width,q.height)
-  return code?gs1(code.data):null
+  return code?(gs1(code.data)||h2(code.data)):null
  }catch{return null}
 }
+function h2(text){
+ // Accept explicitly named fields only, never follow a link or render raw markup.
+ if(typeof text!=='string'||text.length>4096)return null
+ const fields=Object.create(null)
+ try{
+  const pairs=text.trim().startsWith('{')?Object.entries(JSON.parse(text)):
+   /^https?:/i.test(text)?[...new URL(text).searchParams]:
+   text.split(/[;|\r\n]+/).map(line=>line.match(/^\s*([^:=]+)[:=](.*)$/)?.slice(1)).filter(Boolean)
+  for(const [name,val] of pairs){
+   if(typeof val!=='string'&&typeof val!=='number')continue
+   const key=norm(name),value=String(val).trim()
+   if(fields[key]&&fields[key]!==value)return null
+   fields[key]=value
+  }
+ }catch{return null}
+ const get=(...keys)=>keys.map(k=>fields[k]).find(Boolean)||''
+ const batch=get('BATCH','BATCHNO','BATCHNUMBER','BN','LOTNO').toUpperCase()
+ const expiry=get('EXP','EXPDATE','EXPIRY','EXPIRYDATE','DATEOFEXPIRY','EXPIRATIONDATE')
+ const product=get('GENERICNAME','PROPERANDGENERICNAME','DRUGNAME','PRODUCTNAME','BRANDNAME','BRAND')
+ const maker=get('NAMEOFMANUFACTURER','MANUFACTURER','MANUFACTURERNAME','MFGBY','MANUFACTUREDBY','NAMEANDADDRESSOFTHEMANUFACTURER')
+ if(!/^[A-Z0-9./-]{4,30}$/.test(batch)||!/[0-9]/.test(batch)||!parseExpiry(expiry)||!(product||maker))return null
+ return {batch,expiry,product:product.slice(0,120),maker:maker.slice(0,120),method:'H2 fields QR'}
+}
+

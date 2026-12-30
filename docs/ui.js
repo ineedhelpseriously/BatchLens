@@ -9,7 +9,7 @@ state.logs??=[[],[],[]];state.name??='Priya';state.role??='ASHA worker';state.cl
 const logs=()=>state.logs[state.site],pending=()=>stock().filter(x=>x.open)
 let page='home',trail=[],filter=0,tab=0,current,draft={},photo='',ready=false,timer,step=0
 const show=s=>{clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3500)}
-const version=()=>months[state.month]+' 2024 · '+rows.length+' records'
+const version=()=>['Jun 2024','Jul 2024','Jun 2025'][state.month]+' · '+rows.length+' records'
 const meta=()=>esc(state.clinic)+' · Clinic '+'ABC'[state.site]
 function refresh(){
  rows=data.filter(r=>state.month===2||['May 2024','Jun 2024','Jul 2024'].slice(0,state.month+2).includes(r.source.slice(0,8)))
@@ -66,7 +66,7 @@ function entry(){
  while(i<a.length&&a[i]==b[i])i++
  return head(confirm?'Confirm label details':'Enter batch manually')+`<form id="entry" class="card stack">
  ${photo==='images/camera_blister_preview.jpg'?'<small>Illustration only. The printed product differs from the historical batch record.</small>':''}${photo?`<img class="photo" src="${photo}" alt="Captured package">`:''}
- ${draft.alternative?'<b>Two OCR reads disagree. Check every character.</b>':''}<div id="dateCheck" aria-live="polite">${expiryCard(draft.expiry)}</div>
+ ${draft.alternative?'<b>Readings differ. Verify the batch and expiry on the pack.</b>':''}${confirm&&draft.method?'<small>'+esc(draft.method)+'</small>':''}<div id="dateCheck"  aria-live="polite">${expiryCard(draft.expiry)}</div>
  ${confirm?'<b>Verify batch and EXP against the pack. Check the product and maker before relying on a code match.</b>':''}
  ${v===1&&a.length===b.length?`<div class="notice v1">Check character ${i+1} · ${a[i]} or ${b[i]}? ${btn('correct','Use '+b[i])}</div>`:''}
  ${['batch','product','maker','expiry'].map((k,i)=>`<label>${t(14+[0,2,3,1][i])}${i?' (optional)':''}<input name="${k}" id="${k}" maxlength="120" placeholder="${['e.g. JDJS403','Name on package','Manufacturer on label','MM/YYYY'][i]}" value="${esc(draft[k]||'').replaceAll('"','&quot;')}" ${i?'':'required'}></label>`).join('')}
@@ -74,7 +74,8 @@ function entry(){
  <button class="primary" type="submit">${icon('search')}${t(11)}</button>${btn('scan',confirm?'Rescan':'Use camera','camera')}</form>`
 }
 function detail(r){
- return `<div><h3>${esc(r.product)}</h3><p>Batch <code>${esc(r.batch)}</code> · EXP ${esc(r.expiry)}</p><p>${esc(r.maker)}</p><p>${esc(r.reason)}</p><p>${r.source.startsWith('Aug')?'Suspected spurious · label claim only':'Not of Standard Quality'}</p><a href="${r.url}#page=${r.page}" target="_blank" rel="noopener">CDSCO · ${r.source} · p. ${r.page} ↗</a></div>`
+ const file='bulletins/'+encodeURIComponent(r.source.replaceAll(' ','-'))+'.pdf'
+ return `<div><h3>${esc(r.product)}</h3><p>Batch <code>${esc(r.batch)}</code> · EXP ${esc(r.expiry)}</p><p>${esc(r.maker)}</p><p>${esc(r.reason)}</p><p>${r.source.startsWith('Aug')?'Suspected spurious · label claim only':'Not of Standard Quality'}</p><a href="${r.url}#page=${r.page}" target="_blank" rel="noopener">CDSCO · ${r.source} · p. ${r.page} ↗</a><br><a href="${file}#page=${r.page}" target="_blank" rel="noopener">Offline PDF · p. ${r.page}</a></div>`
 }
 function result(){
  const x=current,[v,hits]=match(x),a=norm(x.batch),b=norm(hits[0]?.batch||'')
@@ -86,7 +87,7 @@ function result(){
  ${btn('save',v<2?'Add to review log':t(13),'bookmark','primary')}${btn('speak','Read aloud','volume-2')}${btn('scan','Scan another medicine','camera')}${btn('share','Share report','arrow-right')}`
 }
 function unreadable(){
- return head('Scan guidance')+card(`<h2>We need a clearer reading</h2>${draft.alternative?'<b>Two OCR reads disagree. Retake the photo in even light.</b>':''}${photo==='images/camera_blister_preview.jpg'?'<small>Illustration only. The printed product differs from the historical batch record.</small>':''}${photo?`<img class="photo" src="${photo}" alt="Last capture">`:''}${expiryCard(draft.expiry)}<p>${t(7)}</p><b>Reduce reflections</b>Tilt the foil away from direct light.<b>Move closer</b>Fill the frame with the printed batch line.<b>Check for missing characters</b>Use the original carton or ask a pharmacist.${btn('scan','Try again','camera','primary')}${btn('edit','Enter manually','keyboard')}`)
+ return head('Scan guidance')+card(`<h2>We need a clearer reading</h2>${draft.alternative?'<b>Readings differ. Retake the photo in even light.</b>':''}${photo==='images/camera_blister_preview.jpg'?'<small>Illustration only. The printed product differs from the historical batch record.</small>':''}${photo?`<img class="photo" src="${photo}" alt="Last capture">`:''}${expiryCard(draft.expiry)}<p>${t(7)}</p><b>Reduce reflections</b>Tilt the foil away from direct light.<b>Move closer</b>Fill the frame with the printed batch line.<b>Check for missing characters</b>Use the original carton or ask a pharmacist.${btn('scan','Try again','camera','primary')}${btn('edit','Enter manually','keyboard')}`)
 }
 
 function historyView(){
@@ -134,7 +135,7 @@ function welcome(){
  return card(`<h1>BatchLens</h1><b>Scan. Verify. Protect.</b>${languages()}<img class="photo crop" src="images/onboarding_scan_illustration.jpg"><small>Step ${step+1} of 3</small>${['<h2>Scan a medicine package</h2>Capture the batch and expiry, then verify the text before checking.','<h2>Set up your profile</h2>'+profile(),'<h2>Offline alerts</h2>'+version()+' · '+t(6)][step]}${btn('tip',step===2?'Start verifying medicines':'Next','arrow-right','primary')}${btn('home','Go to dashboard')}`)
 }
 function clinic(){
- return head('Clinic simulation')+card(`<h2>${version()}</h2><p>Replay from June, save JDJS403, then apply July. Saved stock is rechecked for all three simulated sites.</p>${state.stock.map((s,i)=>`<div class="row">${btn('site:'+i,'Clinic '+'ABC'[i],state.site===i?'check':'')}${s.filter(x=>x.open).length} open ${state.ack[i]===state.month?'Received':btn('ack:'+i,'Confirm receipt')}</div>`).join('')}${state.month<2?btn('next','Apply next month','refresh-cw','primary'):''}${btn('reset','Replay from June') }${btn('review','Review current clinic')}<small>Replaying changes the active ledger and resets receipts on this device.</small>`)
+ return head('Clinic simulation')+card(`<h2>${version()}</h2><p>Replay from June, save JDJS403, then apply July. Saved stock is rechecked for all three simulated sites.</p>${state.stock.map((s,i)=>`<div class="row">${btn('site:'+i,'Clinic '+'ABC'[i],state.site===i?'check':'')}${s.filter(x=>x.open).length} open ${state.ack[i]===state.month?'Received':btn('ack:'+i,'Confirm receipt')}</div>`).join('')}${state.month<2?btn('next',state.month===0?'Apply July 2024':'Restore full ledger','refresh-cw','primary'):''}${btn('reset','Replay from June') }${btn('review','Review current clinic')}<small>Replaying changes the active ledger and resets receipts on this device.</small>`)
 }
 function save(x){
  let old=stock().find(y=>y.batch===x.batch&&y.product===x.product&&y.maker===x.maker&&y.expiry===x.expiry)
@@ -171,7 +172,7 @@ document.onsubmit=e=>{
  const start=performance.now(),x=Object.fromEntries(new FormData(e.target))
  x.batch=x.batch.trim().toUpperCase()
  if(x.expiry&&!parseExpiry(x.expiry)){show('Correct or clear the invalid expiry');$('expiry').focus();return}
- match(x);record(x,page==='confirm'&&photo&&elapsed?(draft.method==='GS1 QR'?'GS1 QR':'OCR confirmed'):'Manual',page==='confirm'&&photo&&elapsed?elapsed:Math.max(1,Math.round(performance.now()-start)))
+ match(x);record(x,page==='confirm'&&photo&&elapsed?(draft.method||'OCR confirmed'):'Manual',page==='confirm'&&photo&&elapsed?elapsed:Math.max(1,Math.round(performance.now()-start)))
  go(current.v===3?'unreadable':'result')
  if(state.voice)speak()
 }
@@ -214,6 +215,7 @@ document.onclick=async e=>{
  case 'snap':return snap()
  case 'gallery':return $('gallery').click()
  case 'torch':return torch()
+ case 'code':return capture('images/code-'+i+'.png')
  case 'strip':return capture('images/camera_blister_preview.jpg')
  case 'sample':return capture(sample(samples[i]))
  case 'run':return runFive()
@@ -241,7 +243,7 @@ document.addEventListener('visibilitychange',()=>{
  if(!document.hidden&&(['result','home'].includes(page)||(page==='alerts'&&tab===1)))render()
  if(!document.hidden&&$('dateCheck'))$('dateCheck').innerHTML=expiryCard($('expiry').value)
 })
-const cacheKey='batchlens-suite-5'
+const cacheKey='batchlens-suite-6'
 boot()
 
 

@@ -1,7 +1,7 @@
 from pathlib import Path
 import json, re, urllib.request, urllib.parse, pymupdf
 base='https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2018/UploadAlertsFiles/'
-sources={'May 2024 NSQ':'NSQ may-2024 CDSCO Labs.pdf','Jun 2024 NSQ':'NSQ ALERT FOR THE MONTH OF JUNE-2024.pdf','Jul 2024 NSQ':'NSQ ALERT FOR THE MONTH OF JUly-2024.pdf','Aug 2024 bulletin':'List of Drugs  declared as spurious.pdf'}
+sources={'May 2024 NSQ':'NSQ may-2024 CDSCO Labs.pdf','Jun 2024 NSQ':'NSQ ALERT FOR THE MONTH OF JUNE-2024.pdf','Jul 2024 NSQ':'NSQ ALERT FOR THE MONTH OF JUly-2024.pdf','Aug 2024 bulletin':'List of Drugs  declared as spurious.pdf','Jun 2025 NSQ':'CDSCO NSQ june25.pdf'}
 def pages():
     Path('cache').mkdir(exist_ok=True)
     for name,file in sources.items():
@@ -38,6 +38,11 @@ def extract():
                     if value: records[-1][key]+=' '+value
                 continue
             batch=''.join(batch.split())
+            if name=='Jun 2025 NSQ' and batch.startswith('B.no:'):
+                for code in batch[5:].split(','):
+                    if re.fullmatch(r'[A-Za-z0-9./-]{4,30}',code):
+                        records.append(dict(source=name,url=url,page=page,batch=code,product=product,expiry=expiry,maker=maker,reason=reason))
+                continue
             if not re.fullmatch(r'\d+\.?',no) or not re.fullmatch(r'[A-Za-z0-9./-]{4,30}',batch) or not product: continue
             records.append(dict(source=name,url=url,page=page,batch=batch,product=product,expiry=expiry,maker=maker,reason=reason))
     return records

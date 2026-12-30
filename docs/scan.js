@@ -12,7 +12,7 @@ let stream,elapsed=0,requestId=0
 function camera(){
  return head('Scan medicine')+`<div class="capture"><video id="video" playsinline muted autoplay></video><div class="frame" id="guide">Opening camera…</div></div>
  <b>${t(12)}</b><small>Use even light. Frame BATCH and EXP or a GS1 QR code.</small>
- <input type="file" id="gallery" accept="image/*" hidden><div class="row">${btn('gallery','Gallery','image')}${btn('snap','Capture','camera','primary')}${btn('torch','','flashlight','round')}</div>${btn('open','Restart camera','refresh-cw')}${btn('manual','Enter batch manually','keyboard','outline')}${btn('strip','Scan demo blister photo','image','outline')}<small>Illustrative pack only. Confirm every character against the image.</small>${btn('sample:0','Try a sample label','scan-text')}`
+ <input type="file" id="gallery" accept="image/*" hidden><div class="row">${btn('gallery','Gallery','image')}${btn('snap','Capture','camera','primary')}${btn('torch','','flashlight','round')}</div>${btn('open','Restart camera','refresh-cw')}${btn('manual','Enter batch manually','keyboard','outline')}${btn('strip','Scan demo blister photo','image','outline')}<small>Illustrative pack only. Confirm every character against the image.</small>${btn('code:0','Try H2 QR','qr-code')}${btn('code:1','Try GS1 QR','qr-code')}${btn('sample:0','Try a sample label','scan-text')}`
 }
 function stopCamera(){clearInterval(monitor);requestId++;stream?.getTracks().forEach(t=>t.stop());stream=null}
 async function openCamera(){
@@ -30,8 +30,7 @@ async function torch(){
 }
 function snap(){
  const v=$('video');if(!v.videoWidth)return show('Choose a photo or allow camera access')
- const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0)
- capture(c.toDataURL('image/jpeg',.96))
+ return burst(v)
 }
 // Estimate local paper brightness so reflections do not erase faint ink.
 function inkMask(canvas){
@@ -76,6 +75,11 @@ async function recognize(src){
  if(qr){elapsed=Math.round(performance.now()-start);return qr}
  worker??=await Tesseract.createWorker('eng',1,{workerPath:url+'worker.min.js',corePath:url+'tesseract-core-lstm.wasm.js',langPath:url.slice(0,-1),workerBlobURL:false})
  await worker.setParameters({tessedit_pageseg_mode:'6'})
+ const flat=rectify(c)
+ if(flat){
+  const found=readLabel((await worker.recognize(flat)).data.text)
+  if(found.batch&&found.expiry&&match(found)[0]!==3){elapsed=Math.round(performance.now()-start);return {...found,method:'Rectified OCR'}}
+ }
  const resized=ratio===1?null:c.toDataURL('image/jpeg',.96)
  const half=Math.floor(c.height/2)
  const bottom={rectangle:{left:0,top:half,width:c.width,height:c.height-half}}
@@ -99,6 +103,13 @@ async function recognize(src){
    if(match(result)[0]===2)result.batch=''
   }else if(valid&&retry.expiry&&!result.expiry)result.expiry=retry.expiry
  }
+ if(!result.batch&&!result.alternative){
+  const base=flat||c
+  for(const turns of (base.width>base.height?[2,1,3]:[1,3,2])){
+   const found=readLabel((await worker.recognize(rotateLabel(base,turns))).data.text)
+   if(match(found)[0]!==3){result={...found,method:'Rotated OCR'};break}
+  }
+ }
  elapsed=Math.round(performance.now()-start)
  return result
 }
@@ -109,7 +120,7 @@ async function capture(src){
  finally{busy=false}
 }
 function demo(){
- return head('Five sample scans')+card(`<p>Five synthetic labels · live local OCR. Demo checks appear in your history.</p><img id="example" class="photo" alt="Sample batch label" src="${sample(samples[0])}"><div id="times" class="stack"></div>${btn('run','Run again','refresh-cw','outline')}${btn('history','View scan history','history')}`)
+ return head('Five sample scans')+card(`<p>Five synthetic labels · live local OCR. Demo checks appear in your history.</p><img id="example" class="photo" alt="Sample batch label" src="${sample(samples[0])}"><a href="cards.html" target="_blank" rel="noopener">Open printable scan cards ↗</a><div id="times" class="stack"></div>${btn('run','Run again','refresh-cw','outline')}${btn('history','View scan history','history')}`)
 }
 async function runFive(){
  busy=true;$('times').innerHTML='';let times=[]
