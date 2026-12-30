@@ -1,0 +1,36 @@
+name: Offline clinic demo
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test tools
+        run: npm install --no-save --ignore-scripts playwright@1.66.1 qrcode@1.5.4
+      - name: Exercise the Pages build with Chrome
+        shell: pwsh
+        run: |
+          $server = Start-Process python -ArgumentList '-m http.server 8792 --bind 127.0.0.1 --directory docs' -PassThru -WindowStyle Hidden
+          try {
+            Start-Sleep -Seconds 2
+            foreach ($case in 'expiry','vision','features','workflow','field','') {
+              $file = if ($case) { "$case.test.cjs" } else { "test.cjs" }
+              node $file
+              if ($LASTEXITCODE -ne 0) { throw "Failure in $file" }
+            }
+          } finally {
+            Stop-Process -Id $server.Id -ErrorAction SilentlyContinue
+          }
