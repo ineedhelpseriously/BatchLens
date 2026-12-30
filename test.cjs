@@ -62,11 +62,12 @@ await click('settings');await click('clinic');await click('reset');await click('
 assert.match(await body(),/1 open.*Received/s)
 await p.reload()
 await click('review');assert.match(await body(),/JDJS403/)
-await click('alerts');await p.fill('#search','JDJS403');assert.equal(await p.locator('details').count(),1)
+await click('alerts');await p.fill('#search','JDJS403');assert.equal(await p.locator('#items details').count(),1)
 await click('home');await click('welcome');await click('tip');await click('tip');await click('tip')
 assert.deepEqual(errors,[])
 console.log('Dashboard, camera, OCR, manual results, review, recheck, offline reload and onboarding passed')
 }finally{await browser.close()}
 })()
+
 
 

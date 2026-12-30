@@ -19,7 +19,7 @@ with connect() as db:
     db.executemany('INSERT INTO alerts VALUES (?,?,?,?,?,?,?,?)',[tuple(r[k] for k in keys) for r in records])
     db.execute('CREATE INDEX batches ON alerts(batch)')
 
-@app.get('/alerts.json')
+
 @app.get('/api/alerts')
 def alerts(q:str=Query('',max_length=100),source:str=''):
     with connect() as db:

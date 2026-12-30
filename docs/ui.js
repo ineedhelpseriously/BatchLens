@@ -12,7 +12,7 @@ const show=s=>{clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=fa
 const version=()=>months[state.month]+' 2024 · '+rows.length+' records'
 const meta=()=>esc(state.clinic)+' · Clinic '+'ABC'[state.site]
 function refresh(){
- rows=data.filter(r=>months.indexOf(r.source.slice(0,3))<=state.month)
+ rows=data.filter(r=>state.month===2||['May 2024','Jun 2024','Jul 2024'].slice(0,state.month+2).includes(r.source.slice(0,8)))
  persist()
 }
 function update(m){
@@ -27,6 +27,7 @@ function chrome(){
  document.body.classList.toggle('large',!!state.large)
  $('top').innerHTML=`<div class="wrap">${btn('home','BatchLens','scan-line','brand')}<div class="flex"><span id="status" class="badge">${icon('shield-check')}${ready?'Offline ready':'Preparing…'}</span>${btn('notifications',alertsCount()?`<span class="dot">${alertsCount()}</span>`:'','bell','round')}${btn('settings','<img src="images/avatar_priya.jpg" class="avatar" alt="Demo profile">','','round')}</div></div>`
  $('nav').innerHTML=['Home','Alerts','Scan','History','Settings'].map((s,i)=>btn(s.toLowerCase(),s,['house','bell','camera','history','settings'][i],i==2?'center':page===s.toLowerCase()?'on':'')).join('')
+ sendReminders()
  const bell=document.querySelector('[data-do="notifications"]')
  bell.setAttribute('aria-label','Notifications ('+alertsCount()+')')
  all('button[data-do]').forEach(b=>{if(!b.textContent&&!b.hasAttribute('aria-label'))b.setAttribute('aria-label',b.dataset.do)})
@@ -116,7 +117,7 @@ function inbox(){
  return card(`<h2>Clinic ${'ABC'[state.site]} · Saved stock</h2><small>Open reviews and expiry dates within 30 days, including overdue dates.</small>${list.map(({x,i,reasons,urgent})=>`<div class="notice v${urgent?0:1} stack"><div class="flex">${icon(urgent?'circle-alert':'triangle-alert')}<b>${esc(x.batch)}</b></div>${reasons.map(esc).join('<br>')}${btn((x.open?'queue:':'siteAlert:')+i,x.open?'Open review':'Check details','arrow-right','outline')}</div>`).join('')||'<p>No reminders for this clinic.</p>'}${btn('clinic','Clinic updates','database')}`)
 }
 function alerts(){
- return head('Alert database')+`<p>CDSCO · ${version()} · Historical selection</p>`+tabs('tab:',['Alert ledger','Notifications ('+alertsCount()+')'],tab)+(tab?inbox():searchbar(['All','NSQ','Spurious'])+`<div class="card" id="items">${items()}</div>`)
+ return head('Alert database')+`<p>CDSCO · ${version()} · Historical selection</p>`+tabs('tab:',['Alert ledger','Notifications ('+alertsCount()+')'],tab)+(tab?inbox():stockSummary()+searchbar(['All','NSQ','Spurious'])+`<div class="card" id="items">${items()}</div>`)
 }
 function stage(x){return x.stage??(x.open?0:2)}
 function review(){
@@ -127,7 +128,7 @@ function profile(){
 }
 const languages=()=>tabs('lang:',['English','मराठी','हिन्दी'],state.lang)
 function settings(){
- return head('Settings & offline')+card(`<div class="flex"><img class="avatar" src="images/avatar_priya.jpg"><div><h2>${esc(state.name)}</h2><small>${esc(state.role)} · ${meta()}</small></div></div><details><summary>Edit demo profile</summary>${profile()}</details>`)+card(`<h2>Language & accessibility</h2>${languages()}<small>Applies to batch fields, verdicts and voice guidance.</small>${['voice','large'].map((k,i)=>`<label class="row">${i?'Large high-contrast text':'Voice guidance'}<input type="checkbox" id="${k}" ${state[k]?'checked':''}></label>`).join('')}`)+card(`<h2>Offline models & storage</h2><p>English OCR · ${ready?'Offline ready':'Preparing files'}<br>CDSCO · ${version()}</p>${btn('sync','Update offline database','refresh-cw','primary')}${btn('clinic','Clinic simulation','database','outline')}${btn('csv','Export clinic scans','download')}<details><summary>On-device privacy</summary><p>Images are processed locally and discarded when replaced or closed. Checks and notes stay in this browser. Avoid patient information.</p></details>${btn('welcome','Help & setup','circle-help')}`)
+ return head('Settings & offline')+card(`<div class="flex"><img class="avatar" src="images/avatar_priya.jpg"><div><h2>${esc(state.name)}</h2><small>${esc(state.role)} · ${meta()}</small></div></div><details><summary>Edit demo profile</summary>${profile()}</details>`)+card(`<h2>Language & accessibility</h2>${languages()}<small>Applies to batch fields, verdicts and voice guidance.</small>${['voice','large','notify'].map((k,i)=>`<label class="row">${['Voice guidance','Large high-contrast text','Device notifications'][i]}<input type="checkbox" id="${k}" ${state[k]?'checked':''}></label>`).join('')}`)+card(`<h2>Offline models & storage</h2><p>English OCR · ${ready?'Offline ready':'Preparing files'}<br>CDSCO · ${version()}</p>${btn('sync','Update offline database','refresh-cw','primary')}${btn('clinic','Clinic simulation','database','outline')}${btn('csv','Export clinic scans','download')}<details><summary>On-device privacy</summary><p>Images are processed locally and discarded when replaced or closed. Checks and notes stay in this browser. Avoid patient information.</p></details>${btn('welcome','Help & setup','circle-help')}`)
 }
 function welcome(){
  return card(`<h1>BatchLens</h1><b>Scan. Verify. Protect.</b>${languages()}<img class="photo crop" src="images/onboarding_scan_illustration.jpg"><small>Step ${step+1} of 3</small>${['<h2>Scan a medicine package</h2>Capture the batch and expiry, then verify the text before checking.','<h2>Set up your profile</h2>'+profile(),'<h2>Offline alerts</h2>'+version()+' · '+t(6)][step]}${btn('tip',step===2?'Start verifying medicines':'Next','arrow-right','primary')}${btn('home','Go to dashboard')}`)
@@ -149,7 +150,7 @@ function record(x,method,ms){
 }
 function speak(){
  if(!window.speechSynthesis)return show('Speech unavailable')
- const v=match(current)[0],u=new SpeechSynthesisUtterance(t(v)+'. '+t(v+4)+'. '+expiryInfo(current.expiry).label)
+ const v=match(current)[0],u=new SpeechSynthesisUtterance(t(v)+'. '+t(v+4)+'. '+tr(expiryInfo(current.expiry).label))
  u.lang=['en-IN','mr-IN','hi-IN'][state.lang];u.onerror=()=>show('Check installed speech voices');speechSynthesis.speak(u)
 }
 function csv(){
@@ -160,6 +161,7 @@ function csv(){
 document.oninput=e=>{if(e.target.id==='expiry')$('dateCheck').innerHTML=expiryCard(e.target.value);if(e.target.id==='search')$('items').innerHTML=items(e.target.value)}
 document.onchange=e=>{
  const id=e.target.id
+ if(id==='notify')return notificationChoice(e.target.checked)
  if(['large','voice'].includes(id)){state[id]=e.target.checked;persist();chrome()}
  if(id==='gallery'&&e.target.files.length)capture(URL.createObjectURL(e.target.files[0]))
  if(id==='attach'&&e.target.files.length)photo=URL.createObjectURL(e.target.files[0])
@@ -169,7 +171,7 @@ document.onsubmit=e=>{
  const start=performance.now(),x=Object.fromEntries(new FormData(e.target))
  x.batch=x.batch.trim().toUpperCase()
  if(x.expiry&&!parseExpiry(x.expiry)){show('Correct or clear the invalid expiry');$('expiry').focus();return}
- match(x);record(x,page==='confirm'&&photo&&elapsed?'OCR confirmed':'Manual',page==='confirm'&&photo&&elapsed?elapsed:Math.max(1,Math.round(performance.now()-start)))
+ match(x);record(x,page==='confirm'&&photo&&elapsed?(draft.method==='GS1 QR'?'GS1 QR':'OCR confirmed'):'Manual',page==='confirm'&&photo&&elapsed?elapsed:Math.max(1,Math.round(performance.now()-start)))
  go(current.v===3?'unreadable':'result')
  if(state.voice)speak()
 }
@@ -220,22 +222,11 @@ document.onclick=async e=>{
  }
  persist();render()
 }
-async function sync(){
- try{
- const reg=await navigator.serviceWorker.getRegistration()
- await reg?.update()
- const r=await fetch('alerts.json?latest='+Date.now(),{cache:'no-store'})
- if(!r.ok)throw Error()
- const fresh=await r.json()
- if(!Array.isArray(fresh)||!fresh.length||fresh.some(x=>!x.batch||!x.source||!x.url?.startsWith('https://cdsco.gov.in/')))throw Error()
- const cache=await caches.open(cacheKey)
- await cache.put('alerts.json',new Response(JSON.stringify(fresh)))
- data=fresh;update(2);render();show('Updated · '+rows.length+' records · stock rechecked')
- }catch{show('Update unavailable. Using local records.')}
-}
 async function boot(){
  try{
- data=await (await fetch('alerts.json')).json();if(!data.length)throw Error()
+ const pkg=await verified(await fetch('release.json'));data=pkg.records;revision=pkg.revision
+ const inboxLink=location.hash.match(/^#inbox-([012])$/)
+ if(inboxLink){state.site=Number(inboxLink[1]);page='alerts';tab=1;window.history.replaceState(null,'',location.pathname)}
  update(state.month);render()
  }catch{$('view').textContent='Ledger unavailable. Reconnect and reload.';return}
  try{
@@ -243,14 +234,15 @@ async function boot(){
  await navigator.serviceWorker.ready
  ready=await caches.has(cacheKey)
  chrome()
- if(page==='home')render()
+ if(page==='home')render();scheduleUpdates()
  }catch{$('status').textContent='Online only'}
 }
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden&&(['result','home'].includes(page)||(page==='alerts'&&tab===1)))render()
  if(!document.hidden&&$('dateCheck'))$('dateCheck').innerHTML=expiryCard($('expiry').value)
 })
-const cacheKey='batchlens-suite-4'
+const cacheKey='batchlens-suite-5'
 boot()
+
 
 

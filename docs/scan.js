@@ -7,19 +7,20 @@ function sample(batch){
  return c.toDataURL()
 }
 
+let monitor
 let stream,elapsed=0,requestId=0
 function camera(){
  return head('Scan medicine')+`<div class="capture"><video id="video" playsinline muted autoplay></video><div class="frame" id="guide">Opening camera…</div></div>
- <b>${t(12)}</b><small>Use even light. Keep the BATCH and EXP lines in focus.</small>
+ <b>${t(12)}</b><small>Use even light. Frame BATCH and EXP or a GS1 QR code.</small>
  <input type="file" id="gallery" accept="image/*" hidden><div class="row">${btn('gallery','Gallery','image')}${btn('snap','Capture','camera','primary')}${btn('torch','','flashlight','round')}</div>${btn('open','Restart camera','refresh-cw')}${btn('manual','Enter batch manually','keyboard','outline')}${btn('strip','Scan demo blister photo','image','outline')}<small>Illustrative pack only. Confirm every character against the image.</small>${btn('sample:0','Try a sample label','scan-text')}`
 }
-function stopCamera(){requestId++;stream?.getTracks().forEach(t=>t.stop());stream=null}
+function stopCamera(){clearInterval(monitor);requestId++;stream?.getTracks().forEach(t=>t.stop());stream=null}
 async function openCamera(){
  stopCamera();const id=requestId
  try{
  let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920}}})
  if(id!==requestId){s.getTracks().forEach(t=>t.stop());return}
- stream=s;$('video').srcObject=s;$('guide').textContent=''
+ stream=s;$('video').srcObject=s;$('guide').textContent='';monitor=setInterval(checkFrame,600)
  }catch{if(id===requestId)$('guide').textContent='Camera unavailable. Allow camera access or choose a photo.'}
 }
 async function torch(){
@@ -51,7 +52,7 @@ function inkMask(canvas){
    const l=Math.max(0,x-15),r=Math.min(w,x+16)
    const mean=(sum[b*(w+1)+r]-sum[t*(w+1)+r]-sum[b*(w+1)+l]+sum[t*(w+1)+l])/((r-l)*(b-t))
    const i=y*w+x,k=4*i
-   const ink=grey[i]<mean-6
+   const ink=grey[i]<mean-5
    im.data[k]=im.data[k+1]=im.data[k+2]=ink?0:255
   }
  }
@@ -59,13 +60,11 @@ function inkMask(canvas){
  const out=document.createElement('canvas')
  out.width=w;out.height=h
  const g=out.getContext('2d')
- g.filter='blur(1.1px)';g.drawImage(canvas,0,0)
+ g.filter='blur(1.55px) contrast(450%)';g.drawImage(canvas,0,0)
  return out
 }
 async function recognize(src){
  const start=performance.now(),url=new URL('vendor/',location.href).href
- worker??=await Tesseract.createWorker('eng',1,{workerPath:url+'worker.min.js',corePath:url+'tesseract-core-lstm.wasm.js',langPath:url.slice(0,-1),workerBlobURL:false})
- await worker.setParameters({tessedit_pageseg_mode:'6'})
  const image=new Image()
  image.src=src
  await image.decode()
@@ -73,6 +72,10 @@ async function recognize(src){
  const ratio=Math.min(1,2000/Math.max(image.width,image.height))
  c.width=Math.round(image.width*ratio);c.height=Math.round(image.height*ratio)
  c.getContext('2d').drawImage(image,0,0,c.width,c.height)
+ const qr=decodePack(c)
+ if(qr){elapsed=Math.round(performance.now()-start);return qr}
+ worker??=await Tesseract.createWorker('eng',1,{workerPath:url+'worker.min.js',corePath:url+'tesseract-core-lstm.wasm.js',langPath:url.slice(0,-1),workerBlobURL:false})
+ await worker.setParameters({tessedit_pageseg_mode:'6'})
  const resized=ratio===1?null:c.toDataURL('image/jpeg',.96)
  const half=Math.floor(c.height/2)
  const bottom={rectangle:{left:0,top:half,width:c.width,height:c.height-half}}
@@ -87,7 +90,10 @@ async function recognize(src){
  if(match(result)[0]!==0||!result.expiry){
   const retry=readLabel((await worker.recognize(inkMask(c))).data.text)
   const valid=match(retry)[0]!==3
-  if(valid&&match(result)[0]===3)result=retry
+  if(valid&&retry.expiry&&c.width>c.height){
+   if(result.batch&&result.batch!==retry.batch)retry.alternative=result.batch
+   result=retry
+  }else if(valid&&match(result)[0]===3)result=retry
   else if(valid&&retry.batch!==result.batch){
    result.alternative=retry.batch
    if(match(result)[0]===2)result.batch=''
@@ -120,3 +126,26 @@ async function runFive(){
 }
 window.addEventListener('pagehide',stopCamera)
 
+
+function frameAdvice(a,w){
+ let bright=0,mid=0,sum=0,edges=0,n=0
+ for(let i=4*w;i<a.length-4*w;i+=4){
+  const v=a[i+1]
+  sum+=v;n++
+  if(v>250)bright++
+  if(v>50&&v<210)mid++
+  if(Math.abs(v-a[i+5])>32)edges++
+ }
+ if(sum/n<48)return 'More light needed'
+ if(bright/n>.15&&mid/n>.12)return 'Tilt to reduce glare'
+ if(edges/n<.016)return 'Move closer and hold steady'
+ return ''
+}
+function checkFrame(){
+ const video=$('video')
+ if(!video?.videoWidth||busy)return
+ const c=document.createElement('canvas');c.width=192;c.height=108
+ const ctx=c.getContext('2d')
+ ctx.drawImage(video,video.videoWidth*.08,video.videoHeight*.2,video.videoWidth*.84,video.videoHeight*.6,0,0,192,108)
+ $('guide').textContent=frameAdvice(ctx.getImageData(0,0,192,108).data,192)
+}

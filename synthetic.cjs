@@ -5,7 +5,7 @@ const design=['clean','glare','blur','dot-matrix']
 const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'')
 const root='synthetic'
 fs.mkdirSync(root,{recursive:true})
-const listed=ledger.filter(x=>/^\d{2}\/\d{4}$/.test(x.expiry)&&x.batch.length<=10)
+const listed=ledger.filter(x=>!x.source.startsWith('May')&&/^\d{2}\/\d{4}$/.test(x.expiry)&&x.batch.length<=10)
 const cases=[]
 for(let j=0;j<4;j++){
  for(let n=0;n<35;n++){
